@@ -32,7 +32,7 @@ Kicker.DashboardWindow {
         }
         if (launcher.searching) {
             launcher.clearSearch();
-        } else if (!quick.back()) {
+        } else if (!quick.back() && !systemMonitor.back()) {
             close();
         }
     }
@@ -45,6 +45,7 @@ Kicker.DashboardWindow {
             }
         } else {
             quick.reset();
+            systemMonitor.detail = "";
             side.contentY = 0;
         }
     }
@@ -129,7 +130,8 @@ Kicker.DashboardWindow {
 
                         QuickSettings {
                             id: quick
-                            visible: hasContent
+                            // En pantallas bajas, la lista de aplicaciones necesita el alto.
+                            visible: hasContent && !(systemMonitor.tight && systemMonitor.detail !== "")
                             Layout.fillHeight: settingOpen
                             controls: win.controls
                             pages: win.pages

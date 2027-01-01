@@ -14,11 +14,29 @@ Rectangle {
     property real fraction: 0
     property color arcColor: Kirigami.Theme.highlightColor
 
+    // Con detalle: al hacer clic abre algo más.
+    property bool opens: false
+    signal clicked()
+
     readonly property real inset: Kirigami.Units.gridUnit * 0.4
 
     radius: Kirigami.Units.gridUnit * 0.7 * Plasmoid.configuration.cornerRoundness / 100
     color: Qt.alpha(Kirigami.Theme.textColor, 0.06)
 
+    PC3.AbstractButton {
+        id: button
+        anchors.fill: parent
+        visible: gauge.opens
+        text: i18n("Applications using the most: %1", gauge.title)
+        onClicked: gauge.clicked()
+        background: Rectangle {
+            radius: gauge.radius
+            color: Qt.alpha(Kirigami.Theme.textColor, button.pressed ? 0.12 : button.hovered ? 0.06 : 0)
+            border.width: button.visualFocus ? 2 : 0
+            border.color: Kirigami.Theme.focusColor
+        }
+        PC3.ToolTip { text: parent.text }
+    }
     RowLayout {
         anchors.fill: parent
         anchors.margins: gauge.inset
@@ -84,6 +102,14 @@ Rectangle {
                 maximumLineCount: 2
                 elide: Text.ElideRight
             }
+        }
+        Kirigami.Icon {
+            // En un espacio angosto, el lugar es para el texto.
+            visible: gauge.opens && gauge.width > Kirigami.Units.gridUnit * 12
+            Layout.preferredWidth: Kirigami.Units.iconSizes.small
+            Layout.preferredHeight: Kirigami.Units.iconSizes.small
+            source: "go-next-symbolic"
+            opacity: 0.6
         }
     }
 }

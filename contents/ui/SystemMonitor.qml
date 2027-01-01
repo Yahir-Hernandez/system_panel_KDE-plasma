@@ -17,10 +17,24 @@ Panel {
     property int interval: 2000
     signal done()
 
+    // Detalle abierto: "usage", "memory", "gpu_usage" o nada
+    property string detail: ""
+    // Devuelve false si ya no hay a dónde volver.
+    function back(): bool {
+        if (detail === "") {
+            return false;
+        }
+        if (!(topLoader.item?.cancel() ?? false)) {
+            detail = "";
+        }
+        return true;
+    }
+
     readonly property var show: Plasmoid.configuration
+    readonly property bool gpuVisible: show.showGpu && gpu !== null
     readonly property bool disksVisible: show.showDisks && diskTotal.number > 0
     readonly property bool batteryVisible: show.showBattery && batteryLoader.status === Loader.Ready && batteryLoader.item.available
-    readonly property bool hasContent: show.showCpu || show.showMemory || disksVisible || batteryVisible || show.showNetwork
+    readonly property bool hasContent: show.showCpu || show.showMemory || gpuVisible || disksVisible || batteryVisible || show.showNetwork
 
     function usageColor(fraction: real): color {
         return fraction > 0.9 ? Kirigami.Theme.negativeTextColor
@@ -44,6 +58,19 @@ Panel {
     Reading { id: down; sensorId: "network/all/download"; enabled: monitor.active && monitor.show.showNetwork }
     Reading { id: up; sensorId: "network/all/upload"; enabled: monitor.active && monitor.show.showNetwork }
 
+    // Con dos tarjetas (integrada y dedicada) se muestra la que más trabaja.
+    component Gpu: QtObject {
+        required property int number
+        readonly property string path: "gpu/gpu" + number
+        readonly property bool on: monitor.active && monitor.show.showGpu
+        readonly property Reading usage: Reading { sensorId: path + "/usage"; enabled: on }
+        readonly property Reading used: Reading { sensorId: path + "/usedVram"; enabled: on }
+        readonly property Reading total: Reading { sensorId: path + "/totalVram"; enabled: on }
+        readonly property Reading temperature: Reading { sensorId: path + "/temperature"; enabled: on }
+    }
+    readonly property list<Gpu> gpus: [Gpu { number: 0 }, Gpu { number: 1 }]
+    readonly property Gpu gpu: Array.from(gpus).filter(card => card.usage.ready).sort((a, b) => b.usage.number - a.usage.number)[0] ?? null
+
     readonly property real memFraction: memTotal.number > 0 ? memUsed.number / memTotal.number : 0
     readonly property real diskFraction: diskTotal.number > 0 ? diskUsed.number / diskTotal.number : 0
 
@@ -52,7 +79,10 @@ Panel {
     property bool tight: false
     readonly property real tileHeight: Kirigami.Units.gridUnit * (tight ? 2.4 : 2.9)
     readonly property real headerHeight: tight ? 0 : Kirigami.Units.gridUnit * 1.7 + column.spacing
-    readonly property int tiles: show.showCpu + show.showMemory + disksVisible + batteryVisible
+    readonly property int tiles: show.showCpu + show.showMemory + gpuVisible + disksVisible + batteryVisible
+    // Con un número impar, el último ocupa el renglón.
+    readonly property string last: batteryVisible ? "battery" : disksVisible ? "disks" : gpuVisible ? "gpu" : show.showMemory ? "memory" : "cpu"
+    function span(name: string): int { return tiles % 2 === 1 && last === name ? 2 : 1; }
     readonly property int rows: Math.ceil(tiles / 2)
     // La gráfica de red solo sale si cabe sin empujar a lo demás.
     property bool graphVisible: false
@@ -71,13 +101,34 @@ Panel {
 
         RowLayout {
             Layout.fillWidth: true
-            visible: !monitor.tight
+            visible: !monitor.tight || monitor.detail !== ""
             Layout.maximumHeight: Kirigami.Units.gridUnit * 1.7
             Layout.minimumHeight: Layout.maximumHeight
             SectionTitle {
+                visible: monitor.detail === ""
                 Layout.fillWidth: true
                 text: i18n("System monitor")
             }
+            PC3.ToolButton {
+                visible: monitor.detail !== ""
+                icon.name: "go-previous"
+                text: i18n("Back")
+                display: PC3.AbstractButton.IconOnly
+                onClicked: monitor.detail = ""
+                PC3.ToolTip { text: parent.text }
+            }
+            Repeater {
+                model: [["usage", i18n("CPU")], ["memory", i18n("Memory")], ["gpu_usage", i18n("GPU")]]
+                SectionChip {
+                    required property var modelData
+                    Layout.fillHeight: true
+                    visible: monitor.detail !== "" && (modelData[0] !== "gpu_usage" || monitor.gpuVisible)
+                    text: modelData[1]
+                    selected: monitor.detail === modelData[0]
+                    onClicked: monitor.detail = modelData[0]
+                }
+            }
+            Item { visible: monitor.detail !== ""; Layout.fillWidth: true }
             Loader {
                 id: openLoader
                 source: "controls/OpenMonitorButton.qml"
@@ -91,7 +142,7 @@ Panel {
 
         GridLayout {
             id: grid
-            visible: monitor.tiles > 0
+            visible: monitor.tiles > 0 && monitor.detail === ""
             Layout.fillWidth: true
             Layout.fillHeight: true
             Layout.maximumHeight: monitor.rows * Kirigami.Units.gridUnit * 7
@@ -108,7 +159,9 @@ Panel {
             }
             Tile {
                 visible: monitor.show.showCpu
-                Layout.columnSpan: monitor.tiles === 1 ? 2 : 1
+                Layout.columnSpan: monitor.span("cpu")
+                opens: true
+                onClicked: monitor.detail = "usage"
                 title: i18n("CPU")
                 fraction: cpu.number / 100
                 arcColor: monitor.usageColor(fraction)
@@ -116,15 +169,31 @@ Panel {
             }
             Tile {
                 visible: monitor.show.showMemory
-                Layout.columnSpan: !monitor.batteryVisible && !monitor.disksVisible && monitor.tiles % 2 ? 2 : 1
+                Layout.columnSpan: monitor.span("memory")
+                opens: true
+                onClicked: monitor.detail = "memory"
                 title: i18n("Memory")
                 fraction: monitor.memFraction
                 arcColor: monitor.usageColor(fraction)
                 detail: memTotal.number > 0 ? i18nc("used of total", "%1 of %2", monitor.bytes(memUsed.value), monitor.bytes(memTotal.value)) : ""
             }
             Tile {
+                visible: monitor.gpuVisible
+                Layout.columnSpan: monitor.span("gpu")
+                opens: true
+                onClicked: monitor.detail = "gpu_usage"
+                title: i18n("GPU")
+                fraction: (monitor.gpu?.usage.number ?? 0) / 100
+                arcColor: monitor.usageColor(fraction)
+                detail: {
+                    const card = monitor.gpu;
+                    return !card ? "" : card.total.number > 0 ? i18nc("used of total", "%1 of %2", monitor.bytes(card.used.value), monitor.bytes(card.total.value))
+                         : card.temperature.number > 0 ? i18n("%1 °C", Math.round(card.temperature.number)) : "";
+                }
+            }
+            Tile {
                 visible: monitor.disksVisible
-                Layout.columnSpan: !monitor.batteryVisible && monitor.tiles % 2 ? 2 : 1
+                Layout.columnSpan: monitor.span("disks")
                 title: i18n("Disks")
                 fraction: monitor.diskFraction
                 arcColor: monitor.usageColor(fraction)
@@ -136,14 +205,25 @@ Panel {
                 Layout.fillHeight: true
                 Layout.minimumHeight: monitor.tileHeight
                 visible: monitor.batteryVisible
-                // Con un número impar, el último ocupa el renglón.
-                Layout.columnSpan: monitor.tiles % 2 + 1
+                Layout.columnSpan: monitor.span("battery")
                 source: "controls/BatteryGauge.qml"
             }
         }
+        Loader {
+            id: topLoader
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+            Layout.minimumHeight: 0
+            Layout.preferredHeight: 0
+            visible: monitor.detail !== ""
+            active: visible && monitor.active
+            source: "controls/TopApps.qml"
+            Binding { target: topLoader.item; property: "by"; value: monitor.detail; when: topLoader.item !== null && monitor.detail !== "" }
+            Binding { target: topLoader.item; property: "active"; value: monitor.active; when: topLoader.item !== null }
+        }
         NetworkGraph {
             id: network
-            visible: monitor.show.showNetwork
+            visible: monitor.show.showNetwork && monitor.detail === ""
             Layout.fillWidth: true
             Layout.fillHeight: monitor.graphVisible
             graphVisible: monitor.graphVisible
@@ -154,7 +234,7 @@ Panel {
         }
         // Lo que sobra queda abajo.
         Item {
-            visible: !monitor.graphVisible
+            visible: !monitor.graphVisible && monitor.detail === ""
             Layout.fillHeight: true
             Layout.preferredHeight: 0
         }

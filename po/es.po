@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: System Panel\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 03:41+0000\n"
+"POT-Creation-Date: 2027-01-01 18:39+0000\n"
 "PO-Revision-Date: 2026-12-31 17:00-0600\n"
 "Last-Translator: Yahir Hernandez\n"
 "Language-Team: Spanish\n"
@@ -16,12 +16,12 @@ msgstr ""
 msgid "Window"
 msgstr "Ventana"
 
-#: contents/config/config.qml:12 contents/ui/QuickSettings.qml:79
-#: contents/ui/QuickSettings.qml:84
+#: contents/config/config.qml:12 contents/ui/QuickSettings.qml:89
+#: contents/ui/QuickSettings.qml:94
 msgid "Quick settings"
 msgstr "Ajustes rápidos"
 
-#: contents/config/config.qml:17 contents/ui/SystemMonitor.qml:79
+#: contents/config/config.qml:17 contents/ui/SystemMonitor.qml:110
 msgid "System monitor"
 msgstr "Monitor del sistema"
 
@@ -86,7 +86,7 @@ msgid "Choose…"
 msgstr "Elegir…"
 
 #: contents/ui/ConfigGeneral.qml:42 contents/ui/ConfigTray.qml:67
-#: contents/ui/SearchResults.qml:146
+#: contents/ui/SearchResults.qml:146 contents/ui/controls/SoundPage.qml:200
 msgid "Applications"
 msgstr "Aplicaciones"
 
@@ -160,7 +160,7 @@ msgstr "Usar animaciones"
 msgid "Top bar"
 msgstr "Barra superior"
 
-#: contents/ui/ConfigGeneral.qml:107 contents/ui/ConfigMonitor.qml:17
+#: contents/ui/ConfigGeneral.qml:107 contents/ui/ConfigMonitor.qml:18
 msgid "Show:"
 msgstr "Mostrar:"
 
@@ -223,9 +223,10 @@ msgstr "Micrófono en uso"
 msgid "Battery low, at:"
 msgstr "Batería baja, al:"
 
-#: contents/ui/ConfigIsland.qml:43 contents/ui/Gauge.qml:63
+#: contents/ui/ConfigIsland.qml:43 contents/ui/Gauge.qml:81
 #: contents/ui/SliderRow.qml:60 contents/ui/controls/BatteryStatus.qml:28
 #: contents/ui/controls/BrightnessStatus.qml:27
+#: contents/ui/controls/TopApps.qml:244
 #: contents/ui/controls/VolumeStatus.qml:15
 #, javascript-format
 msgid "%1%"
@@ -255,32 +256,38 @@ msgstr "Controles:"
 msgid "Open when hovering the System Panel icon"
 msgstr "Abrir al pasar el cursor sobre el icono de System Panel"
 
-#: contents/ui/ConfigMonitor.qml:17 contents/ui/SystemMonitor.qml:112
+#: contents/ui/ConfigMonitor.qml:18 contents/ui/SystemMonitor.qml:121
+#: contents/ui/SystemMonitor.qml:165
 msgid "CPU"
 msgstr "CPU"
 
-#: contents/ui/ConfigMonitor.qml:18 contents/ui/SystemMonitor.qml:120
+#: contents/ui/ConfigMonitor.qml:19 contents/ui/SystemMonitor.qml:121
+#: contents/ui/SystemMonitor.qml:175
 msgid "Memory"
 msgstr "Memoria"
 
-#: contents/ui/ConfigMonitor.qml:19 contents/ui/SystemMonitor.qml:128
+#: contents/ui/ConfigMonitor.qml:20
+msgid "GPU, if the computer reports it"
+msgstr "GPU, si el equipo la reporta"
+
+#: contents/ui/ConfigMonitor.qml:21 contents/ui/SystemMonitor.qml:197
 msgid "Disks"
 msgstr "Discos"
 
-#: contents/ui/ConfigMonitor.qml:20 contents/ui/ConfigOrder.qml:25
+#: contents/ui/ConfigMonitor.qml:22 contents/ui/ConfigOrder.qml:25
 #: contents/ui/controls/BatteryStatus.qml:26
 msgid "Battery"
 msgstr "Batería"
 
-#: contents/ui/ConfigMonitor.qml:21 contents/ui/NetworkGraph.qml:54
+#: contents/ui/ConfigMonitor.qml:23 contents/ui/NetworkGraph.qml:54
 msgid "Network"
 msgstr "Red"
 
-#: contents/ui/ConfigMonitor.qml:24
+#: contents/ui/ConfigMonitor.qml:26
 msgid "Update every:"
 msgstr "Actualizar cada:"
 
-#: contents/ui/ConfigMonitor.qml:27
+#: contents/ui/ConfigMonitor.qml:29
 msgid "%1 second"
 msgid_plural "%1 seconds"
 msgstr[0] "%1 segundo"
@@ -379,6 +386,10 @@ msgstr "Mostrar los iconos de aplicaciones abiertas"
 msgid "Visible applications:"
 msgstr "Aplicaciones visibles:"
 
+#: contents/ui/Gauge.qml:30
+msgid "Applications using the most: %1"
+msgstr "Aplicaciones que más consumen: %1"
+
 #: contents/ui/Island.qml:334
 msgid "Battery low"
 msgstr "Batería baja"
@@ -403,7 +414,7 @@ msgstr "USB desconectado"
 msgid "Networks"
 msgstr "Redes"
 
-#: contents/ui/KdePageNames.qml:9
+#: contents/ui/KdePageNames.qml:9 contents/ui/QuickSettings.qml:116
 msgid "Sound"
 msgstr "Sonido"
 
@@ -464,13 +475,21 @@ msgstr "Bajada"
 msgid "Up"
 msgstr "Subida"
 
-#: contents/ui/QuickSettings.qml:91
+#: contents/ui/QuickSettings.qml:101
 msgid "More settings"
 msgstr "Más ajustes"
 
-#: contents/ui/QuickSettings.qml:98
+#: contents/ui/QuickSettings.qml:108 contents/ui/SystemMonitor.qml:115
 msgid "Back"
 msgstr "Volver"
+
+#: contents/ui/QuickSettings.qml:126
+msgid "All sound settings"
+msgstr "Todos los ajustes de sonido"
+
+#: contents/ui/QuickSettings.qml:238
+msgid "Output and volume of each application"
+msgstr "Salida y volumen de cada aplicación"
 
 #: contents/ui/ResultAnswer.qml:56
 msgid "Copied"
@@ -498,22 +517,28 @@ msgstr "Lugares"
 
 #: contents/ui/SearchResults.qml:198
 msgid "File search is turned off in KDE, so only recent files show up."
-msgstr "La búsqueda de archivos está apagada en KDE, así que solo salen los recientes."
+msgstr ""
+"La búsqueda de archivos está apagada en KDE, así que solo salen los "
+"recientes."
 
 #: contents/ui/SearchResults.qml:204
 msgid "Turn on…"
 msgstr "Encender…"
 
-#: contents/ui/SystemMonitor.qml:115
+#: contents/ui/SystemMonitor.qml:121 contents/ui/SystemMonitor.qml:185
+msgid "GPU"
+msgstr "GPU"
+
+#: contents/ui/SystemMonitor.qml:168 contents/ui/SystemMonitor.qml:191
 msgid "%1 °C"
 msgstr "%1 °C"
 
-#: contents/ui/SystemMonitor.qml:123
+#: contents/ui/SystemMonitor.qml:178 contents/ui/SystemMonitor.qml:190
 msgctxt "used of total"
 msgid "%1 of %2"
 msgstr "%1 de %2"
 
-#: contents/ui/SystemMonitor.qml:131
+#: contents/ui/SystemMonitor.qml:200
 msgid "%1 free"
 msgstr "%1 libres"
 
@@ -733,17 +758,80 @@ msgstr "Ahorro de energía"
 msgid "Balanced"
 msgstr "Equilibrado"
 
-#: contents/ui/controls/UsbStatus.qml:21
-msgid "Storage device"
-msgstr "Dispositivo de almacenamiento"
+#: contents/ui/controls/SoundPage.qml:113
+msgid "Unknown application"
+msgstr "Aplicación desconocida"
 
+#: contents/ui/controls/SoundPage.qml:135
+msgid "Output"
+msgstr "Salida"
+
+#: contents/ui/controls/SoundPage.qml:205
+msgid "Applications show up here while they play sound."
+msgstr "Las aplicaciones aparecen aquí mientras suenan."
+
+#: contents/ui/controls/SoundPage.qml:232
+msgctxt "application: what it is playing"
+msgid "%1: %2"
+msgstr "%1: %2"
+
+#: contents/ui/controls/SoundPage.qml:242
 #: contents/ui/controls/VolumeSlider.qml:9
 msgid "Unmute"
 msgstr "Activar sonido"
 
+#: contents/ui/controls/SoundPage.qml:242
 #: contents/ui/controls/VolumeSlider.qml:9
 msgid "Mute"
 msgstr "Silenciar"
+
+#: contents/ui/controls/TopApps.qml:55
+msgid "%1 could not be closed"
+msgstr "No se pudo cerrar %1"
+
+#: contents/ui/controls/TopApps.qml:150
+msgid "Plasma and services"
+msgstr "Plasma y servicios"
+
+#: contents/ui/controls/TopApps.qml:233
+msgid "Close %1? Unsaved changes are lost."
+msgstr "¿Cerrar %1? Se pierde lo que no guardaste."
+
+#: contents/ui/controls/TopApps.qml:259
+msgid "Closing…"
+msgstr "Cerrando…"
+
+#: contents/ui/controls/TopApps.qml:259
+msgid "Not responding"
+msgstr "No responde"
+
+#: contents/ui/controls/TopApps.qml:269
+msgid "Close %1"
+msgstr "Cerrar %1"
+
+#: contents/ui/controls/TopApps.qml:278
+msgid "Close"
+msgstr "Cerrar"
+
+#: contents/ui/controls/TopApps.qml:283
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: contents/ui/controls/TopApps.qml:288
+msgid "Force to close"
+msgstr "Forzar cierre"
+
+#: contents/ui/controls/TopApps.qml:298
+msgid "Reading applications…"
+msgstr "Leyendo las aplicaciones…"
+
+#: contents/ui/controls/TopApps.qml:298
+msgid "This system does not report usage by application."
+msgstr "Este sistema no informa el consumo por aplicación."
+
+#: contents/ui/controls/UsbStatus.qml:21
+msgid "Storage device"
+msgstr "Dispositivo de almacenamiento"
 
 #: contents/ui/controls/VolumeStatus.qml:15
 msgid "Muted"
