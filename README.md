@@ -2,6 +2,10 @@
 
 Plasmoide para KDE Plasma 6 que abre un panel de control a pantalla completa: menú de aplicaciones, ajustes rápidos y monitor del sistema. Toma los colores, los iconos y la fuente del tema que tengas puesto.
 
+![Ventana completa de System Panel](capturas/ventana.jpg)
+
+**Contenido:** [Qué incluye](#qué-incluye) · [Versiones compatibles](#versiones-compatibles) · [Componentes](#componentes-que-usa) · [Instalar](#instalar) · [Actualizar, regresar y quitar](#actualizar-regresar-y-quitar) · [Problemas frecuentes](#problemas-frecuentes) · [Teclado](#teclado) · [Personalizar](#personalizar) · [Código](#código) · [Publicar](#publicar) · [Licencia](#licencia)
+
 ## Qué incluye
 
 - **Aplicaciones:** favoritas, categorías y un buscador por secciones: cuentas y conversiones (Intro copia el resultado), aplicaciones, páginas de Preferencias del sistema, archivos y carpetas. Los archivos salen del índice de KDE; si está apagado, el buscador ofrece encenderlo. Clic derecho para agregar o quitar favoritas.
@@ -15,15 +19,89 @@ Plasmoide para KDE Plasma 6 que abre un panel de control a pantalla completa: me
 
 Cada control aparece solo si el equipo lo tiene. Los sensores se leen únicamente con el panel abierto.
 
-## Instalar
+![Isla dinámica sobre el panel](capturas/isla.jpg)
+
+## Versiones compatibles
+
+| Parte | Mínima | Probado en |
+|---|---|---|
+| KDE Plasma | 6.4 | 6.4.5, 6.7.5 y 6.8.4 |
+| KDE Frameworks | 6.14 | 6.17, 6.29 y 6.33 |
+| Qt y QML (Qt Quick) | 6.8 | 6.9.2, 6.11.2 y 6.12.1 |
+
+- La mínima la marca Plasma 6.4: desde ahí existen los componentes de QML que usa el plasmoide. Las mínimas de Frameworks y Qt son las que pide el propio Plasma 6.4.
+- Cada versión de Plasma se probó con las de Frameworks y Qt de la misma posición: 6.4.5 con 6.17 y 6.9.2, y así las demás.
+- En una versión anterior a la 6.4, Plasma muestra un aviso de que hay que actualizarlo en lugar del plasmoide. No funciona en Plasma 5.
+- Está hecho solo con QML y JavaScript: no se compila nada y sirve en cualquier arquitectura.
+
+Para ver tus versiones abre **Preferencias del sistema → Acerca de este sistema**, o en una terminal:
 
 ```bash
+plasmashell --version   # Plasma
+kinfo                   # Plasma, Frameworks y Qt, junto con el equipo (viene con kinfocenter)
+```
+
+## Componentes que usa
+
+La ventana, el menú de aplicaciones, la música, las notificaciones y el menú de sesión usan solo `plasma-workspace` y lo que él mismo instala, así que están en cualquier Plasma. Lo demás depende de estos paquetes, que una instalación completa ya trae; si falta uno, desaparece ese control y el resto sigue funcionando. Los nombres de los paquetes son los de Ubuntu y Debian; en KDE neon y otras distribuciones pueden cambiar.
+
+| Para | Paquete |
+|---|---|
+| Volumen, salidas de sonido y volumen por aplicación | `plasma-pa` |
+| Wi-Fi | `plasma-nm` |
+| Bluetooth | `bluedevil` |
+| Batería, perfil de energía, brillo y mantener activo | `powerdevil` |
+| Monitor del sistema y aplicaciones que más consumen | `ksystemstats` |
+| Conversión de unidades y monedas en el buscador | `plasma-runners-addons` |
+| Búsqueda de archivos | `baloo6` |
+
+La lista de aplicaciones que más consumen necesita además que la sesión de Plasma corra con systemd, que es lo normal en KDE neon, Ubuntu, Fedora y Arch.
+
+## Instalar
+
+No hace falta `sudo`: se instala solo para tu usuario, en `~/.local/share/plasma/plasmoids/com.github.yahir.systempanel`.
+
+### Desde git
+
+```bash
+git clone https://github.com/Yahir-Hernandez/system_panel_KDE-plasma.git
+cd system_panel_KDE-plasma
 ./instalar.sh
 ```
 
-Guarda una copia de la versión anterior, conserva tu configuración y la carpeta `.git` si existe y reinicia Plasma. Para regresar a la versión anterior, usa `./volver.sh`.
+`instalar.sh` guarda una copia de la versión anterior, conserva tu configuración y la carpeta `.git` si existe, y reinicia Plasma.
 
-Si es la primera vez: clic derecho en el panel, **Añadir o gestionar elementos gráficos**, y busca *System Panel*.
+### Desde un archivo `.plasmoid`
+
+```bash
+kpackagetool6 --type Plasma/Applet --install system-panel-VERSIÓN.plasmoid
+```
+
+También se puede desde el escritorio: clic derecho en el panel, **Añadir o gestionar elementos gráficos**, **Obtener nuevos elementos gráficos**, **Instalar elemento gráfico desde un archivo local**.
+
+### Ponerlo en el panel
+
+La primera vez: clic derecho en el panel, **Añadir o gestionar elementos gráficos**, busca *System Panel* y arrástralo al panel.
+
+## Actualizar, regresar y quitar
+
+| Acción | Con git | Con el archivo `.plasmoid` |
+|---|---|---|
+| Actualizar | `git pull && ./instalar.sh` | `kpackagetool6 --type Plasma/Applet --upgrade system-panel-VERSIÓN.plasmoid` y reiniciar Plasma |
+| Regresar a la versión anterior | `./volver.sh` | `--upgrade` con el archivo anterior |
+| Quitar | `kpackagetool6 --type Plasma/Applet --remove com.github.yahir.systempanel` | El mismo comando |
+
+Para reiniciar Plasma sin cerrar sesión: `systemctl --user restart plasma-plasmashell.service`.
+
+Las copias que hace `instalar.sh` quedan en `~/.local/state/system-panel`.
+
+## Problemas frecuentes
+
+- **Falta un control, como el Wi-Fi o el brillo:** el equipo no lo tiene o falta su paquete; revisa [Componentes](#componentes-que-usa).
+- **Sigue saliendo la versión anterior:** reinicia Plasma con el comando de arriba.
+- **El buscador no encuentra archivos:** enciende el índice desde el aviso del mismo buscador, o en **Preferencias del sistema → Búsqueda de archivos**.
+- **Plasma 6.4 o 6.5 se cierra al abrir el detalle de CPU o memoria en una máquina virtual sin tarjeta gráfica:** es un fallo de esas versiones de Plasma, corregido en la 6.6.
+- **Otra cosa:** avisa en [Issues](https://github.com/Yahir-Hernandez/system_panel_KDE-plasma/issues) con tus versiones y lo que muestre `journalctl --user -b -t plasmashell | grep systempanel`.
 
 ## Teclado
 
@@ -64,6 +142,13 @@ Cada página tiene **Restaurar valores**. El atajo de teclado se pone en la pág
 | `contents/ui/Config*.qml` | Páginas de configuración |
 | `contents/ui/controls/` | Un archivo por control; si falta un componente de Plasma, solo desaparece ese control |
 | `po/` | Traducciones; `po/actualizar.sh` las regenera |
+| `capturas/` | Imágenes de este documento |
 | `prototipo/` | Prototipo HTML original |
 
-Requiere Plasma 6. Licencia LGPL-2.0-or-later.
+## Publicar
+
+`./empaquetar.sh` crea `system-panel-VERSIÓN.plasmoid`, el archivo que se sube a KDE Store. Antes hay que subir el número de versión en `metadata.json`.
+
+## Licencia
+
+LGPL 2.0 o posterior; el texto está en [LICENSE](LICENSE).
