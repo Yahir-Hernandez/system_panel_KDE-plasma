@@ -34,7 +34,7 @@ Rectangle {
         return (hours > 0 ? hours + ":" + pad(minutes) : minutes) + ":" + pad(total % 60);
     }
 
-    implicitHeight: content.implicitHeight + Kirigami.Units.gridUnit * 1.4
+    implicitHeight: content.implicitHeight + Kirigami.Units.gridUnit * 1.1
     radius: Kirigami.Units.gridUnit * 0.9 * Plasmoid.configuration.cornerRoundness / 100
     color: Qt.alpha(Kirigami.Theme.textColor, 0.07)
 
@@ -76,7 +76,7 @@ Rectangle {
     component RoundButton: PC3.AbstractButton {
         id: button
         property bool emphasized: true
-        implicitWidth: Kirigami.Units.gridUnit * 2.2
+        implicitWidth: Kirigami.Units.gridUnit * 2
         implicitHeight: implicitWidth
         opacity: enabled ? (emphasized ? 1 : 0.55) : 0.3
         Accessible.name: text
@@ -119,15 +119,15 @@ Rectangle {
 
     ColumnLayout {
         id: content
-        anchors { left: parent.left; right: parent.right; verticalCenter: parent.verticalCenter; margins: Kirigami.Units.gridUnit * 0.7 }
-        spacing: Kirigami.Units.smallSpacing * 1.5
+        anchors { left: parent.left; right: parent.right; verticalCenter: parent.verticalCenter; margins: Kirigami.Units.gridUnit * 0.55 }
+        spacing: Kirigami.Units.smallSpacing
 
         RowLayout {
             Layout.fillWidth: true
-            spacing: Kirigami.Units.gridUnit * 0.7
+            spacing: Kirigami.Units.gridUnit * 0.6
 
             Kirigami.ShadowedRectangle {
-                implicitWidth: Kirigami.Units.gridUnit * (card.hasTrack ? 3.2 : 2)
+                implicitWidth: Kirigami.Units.gridUnit * (card.hasTrack ? 2.7 : 1.8)
                 implicitHeight: implicitWidth
                 radius: Kirigami.Units.gridUnit * 0.5 * Math.min(1, Plasmoid.configuration.cornerRoundness / 100)
                 color: Qt.alpha(Kirigami.Theme.textColor, 0.1)
@@ -145,6 +145,44 @@ Rectangle {
                     source: card.art
                     sourceSize: Qt.size(192, 192)
                     fillMode: Image.PreserveAspectCrop
+                }
+                // Barras que se mueven mientras suena, en una esquina de la portada
+                Rectangle {
+                    anchors { right: parent.right; bottom: parent.bottom; margins: 2 }
+                    visible: card.playing
+                    width: bars.width + 8
+                    height: Kirigami.Units.gridUnit * 0.9
+                    radius: height / 2
+                    color: "#a0000000"
+                    Row {
+                        id: bars
+                        anchors.centerIn: parent
+                        spacing: 2
+                        Repeater {
+                            model: [0.6, 1, 0.75]
+                            Item {
+                                id: bar
+                                required property real modelData
+                                required property int index
+                                property real phase: 0.6
+                                width: 2
+                                height: Kirigami.Units.gridUnit * 0.55
+                                Rectangle {
+                                    anchors.centerIn: parent
+                                    width: parent.width
+                                    height: parent.height * bar.modelData * bar.phase
+                                    radius: 1
+                                    color: "white"
+                                }
+                                SequentialAnimation on phase {
+                                    running: card.playing && card.animated
+                                    loops: Animation.Infinite
+                                    NumberAnimation { to: 1; duration: 260 + bar.index * 75; easing.type: Easing.InOutSine }
+                                    NumberAnimation { to: 0.35; duration: 320 + bar.index * 60; easing.type: Easing.InOutSine }
+                                }
+                            }
+                        }
+                    }
                 }
             }
             ColumnLayout {
@@ -172,60 +210,63 @@ Rectangle {
                 }
                 HoverHandler { enabled: card.hasTrack && card.player.canRaise; cursorShape: Qt.PointingHandCursor }
             }
-            // La fila 0 de mpris es «el reproductor más reciente»; las demás, cada uno.
+            SkipButton {
+                visible: card.hasTrack
+                backwards: true
+                text: i18n("Previous track")
+                enabled: card.player?.canGoPrevious ?? false
+                onClicked: card.player.Previous()
+            }
             RoundButton {
-                visible: mpris.players > 1
-                text: i18n("Switch player")
-                contentItem: Item { Kirigami.Icon { anchors.centerIn: parent; width: Kirigami.Units.iconSizes.small; height: width; source: "exchange-positions-symbolic"; isMask: true; color: Kirigami.Theme.textColor } }
-                onClicked: {
-                    // La fila 0 repite uno de los demás: se salta el que ya se ve.
-                    const before = card.player;
-                    for (let i = 0; i < mpris.players && card.player === before; ++i) {
-                        mpris.currentIndex = mpris.currentIndex % mpris.players + 1;
+                visible: card.hasTrack
+                text: card.playing ? i18n("Pause") : i18n("Play")
+                enabled: card.player ? (card.playing ? card.player.canPause : card.player.canPlay) : false
+                onClicked: card.player.PlayPause()
+                contentItem: Item {
+                    Row {
+                        anchors.centerIn: parent
+                        visible: card.playing
+                        spacing: Kirigami.Units.gridUnit * 0.28
+                        Repeater {
+                            model: 2
+                            Rectangle { width: Kirigami.Units.gridUnit * 0.34; height: Kirigami.Units.gridUnit * 1.15; radius: 2; color: Kirigami.Theme.textColor }
+                        }
+                    }
+                    Triangle {
+                        anchors.centerIn: parent
+                        anchors.horizontalCenterOffset: 2
+                        visible: !card.playing
+                        width: Kirigami.Units.gridUnit * 1.05
+                        height: Kirigami.Units.gridUnit * 1.15
                     }
                 }
             }
-            // Barras que se mueven mientras suena
-            Row {
+            SkipButton {
                 visible: card.hasTrack
-                spacing: 2
-                Repeater {
-                    model: [0.45, 0.8, 1, 0.65, 0.9, 0.5]
-                    Item {
-                        id: bar
-                        required property real modelData
-                        required property int index
-                        property real phase: 0.35
-                        width: 2
-                        height: Kirigami.Units.gridUnit
-                        Rectangle {
-                            anchors.centerIn: parent
-                            width: parent.width
-                            height: parent.height * bar.modelData * bar.phase
-                            radius: 1
-                            color: Kirigami.Theme.textColor
-                            opacity: 0.8
-                        }
-                        SequentialAnimation on phase {
-                            running: card.playing && card.animated
-                            loops: Animation.Infinite
-                            NumberAnimation { to: 1; duration: 260 + bar.index * 55; easing.type: Easing.InOutSine }
-                            NumberAnimation { to: 0.3; duration: 320 + bar.index * 40; easing.type: Easing.InOutSine }
-                        }
-                    }
-                }
+                text: i18n("Next track")
+                enabled: card.player?.canGoNext ?? false
+                onClicked: card.player.Next()
             }
         }
 
         RowLayout {
             Layout.fillWidth: true
-            visible: card.length > 0
-            spacing: Kirigami.Units.smallSpacing * 2
+            visible: card.hasTrack
+            spacing: Kirigami.Units.smallSpacing
 
             component Time: PC3.Label {
                 Layout.preferredWidth: Math.max(implicitWidth, Kirigami.Units.gridUnit * 2)
                 font: Kirigami.Theme.smallFont
                 opacity: 0.8
+            }
+            RoundButton {
+                implicitWidth: Kirigami.Units.gridUnit * 1.5
+                readonly property int mode: card.player?.shuffle ?? 0
+                visible: mode !== Mpris.ShuffleStatus.Unknown
+                emphasized: mode === Mpris.ShuffleStatus.On
+                text: i18n("Shuffle")
+                contentItem: Item { Kirigami.Icon { anchors.centerIn: parent; width: Kirigami.Units.iconSizes.small; height: width; source: "media-playlist-shuffle"; isMask: true; color: Kirigami.Theme.textColor } }
+                onClicked: card.player.shuffle = emphasized ? Mpris.ShuffleStatus.Off : Mpris.ShuffleStatus.On
             }
             Time { text: card.time(seek.shown * card.length) }
             Item {
@@ -261,77 +302,27 @@ Rectangle {
                 }
             }
             Time { text: "-" + card.time((1 - seek.shown) * card.length); horizontalAlignment: Text.AlignRight }
-        }
-
-        RowLayout {
-            Layout.fillWidth: true
-            visible: card.hasTrack
-            uniformCellSizes: true
-
-            component Cell: Item {
-                default property alias content: cell.data
-                Layout.fillWidth: true
-                implicitHeight: Kirigami.Units.gridUnit * 2.2
-                Item { id: cell; anchors.centerIn: parent; width: childrenRect.width; height: childrenRect.height }
+            RoundButton {
+                implicitWidth: Kirigami.Units.gridUnit * 1.5
+                readonly property int mode: card.player?.loopStatus ?? 0
+                visible: mode !== Mpris.LoopStatus.Unknown
+                emphasized: mode > Mpris.LoopStatus.None
+                text: mode === Mpris.LoopStatus.Track ? i18n("Repeat track") : i18n("Repeat")
+                contentItem: Item { Kirigami.Icon { anchors.centerIn: parent; width: Kirigami.Units.iconSizes.small; height: width; source: parent.parent.mode === Mpris.LoopStatus.Track ? "media-playlist-repeat-song" : "media-playlist-repeat"; isMask: true; color: Kirigami.Theme.textColor } }
+                onClicked: card.player.loopStatus = mode === Mpris.LoopStatus.None ? Mpris.LoopStatus.Playlist : mode === Mpris.LoopStatus.Playlist ? Mpris.LoopStatus.Track : Mpris.LoopStatus.None
             }
-            Cell {
-                RoundButton {
-                    readonly property int mode: card.player?.shuffle ?? 0
-                    visible: mode !== Mpris.ShuffleStatus.Unknown
-                    emphasized: mode === Mpris.ShuffleStatus.On
-                    text: i18n("Shuffle")
-                    contentItem: Item { Kirigami.Icon { anchors.centerIn: parent; width: Kirigami.Units.iconSizes.smallMedium; height: width; source: "media-playlist-shuffle"; isMask: true; color: Kirigami.Theme.textColor } }
-                    onClicked: card.player.shuffle = emphasized ? Mpris.ShuffleStatus.Off : Mpris.ShuffleStatus.On
-                }
-            }
-            Cell {
-                SkipButton {
-                    backwards: true
-                    text: i18n("Previous track")
-                    enabled: card.player?.canGoPrevious ?? false
-                    onClicked: card.player.Previous()
-                }
-            }
-            Cell {
-                RoundButton {
-                    text: card.playing ? i18n("Pause") : i18n("Play")
-                    enabled: card.player ? (card.playing ? card.player.canPause : card.player.canPlay) : false
-                    onClicked: card.player.PlayPause()
-                    contentItem: Item {
-                        Row {
-                            anchors.centerIn: parent
-                            visible: card.playing
-                            spacing: Kirigami.Units.gridUnit * 0.28
-                            Repeater {
-                                model: 2
-                                Rectangle { width: Kirigami.Units.gridUnit * 0.34; height: Kirigami.Units.gridUnit * 1.15; radius: 2; color: Kirigami.Theme.textColor }
-                            }
-                        }
-                        Triangle {
-                            anchors.centerIn: parent
-                            anchors.horizontalCenterOffset: 2
-                            visible: !card.playing
-                            width: Kirigami.Units.gridUnit * 1.05
-                            height: Kirigami.Units.gridUnit * 1.15
-                        }
+            // La fila 0 de mpris es «el reproductor más reciente»; las demás, cada uno.
+            RoundButton {
+                implicitWidth: Kirigami.Units.gridUnit * 1.5
+                visible: mpris.players > 1
+                text: i18n("Switch player")
+                contentItem: Item { Kirigami.Icon { anchors.centerIn: parent; width: Kirigami.Units.iconSizes.small; height: width; source: "exchange-positions-symbolic"; isMask: true; color: Kirigami.Theme.textColor } }
+                onClicked: {
+                    // La fila 0 repite uno de los demás: se salta el que ya se ve.
+                    const before = card.player;
+                    for (let i = 0; i < mpris.players && card.player === before; ++i) {
+                        mpris.currentIndex = mpris.currentIndex % mpris.players + 1;
                     }
-                }
-            }
-            Cell {
-                SkipButton {
-                    text: i18n("Next track")
-                    enabled: card.player?.canGoNext ?? false
-                    onClicked: card.player.Next()
-                }
-            }
-            Cell {
-                RoundButton {
-                    readonly property int mode: card.player?.loopStatus ?? 0
-                    visible: mode !== Mpris.LoopStatus.Unknown
-                    emphasized: mode > Mpris.LoopStatus.None
-                    text: mode === Mpris.LoopStatus.Track ? i18n("Repeat track") : i18n("Repeat")
-                    contentItem: Item { Kirigami.Icon { anchors.centerIn: parent; width: Kirigami.Units.iconSizes.smallMedium; height: width; source: parent.parent.mode === Mpris.LoopStatus.Track ? "media-playlist-repeat-song" : "media-playlist-repeat"; isMask: true; color: Kirigami.Theme.textColor } }
-                    onClicked: card.player.loopStatus = mode === Mpris.LoopStatus.None ? Mpris.LoopStatus.Playlist : mode === Mpris.LoopStatus.Playlist ? Mpris.LoopStatus.Track : Mpris.LoopStatus.None
                 }
             }
         }

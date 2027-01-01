@@ -24,5 +24,17 @@ Item {
         return charging ? i18n("%1, charging", text) : text;
     }
 
+    // Lo mismo sin el porcentaje, para el medidor que ya lo muestra.
+    readonly property string detail: {
+        if (battery.state === BatteryControlModel.FullyCharged) {
+            return i18n("Full");
+        }
+        if (remaining > 0) {
+            const time = KCoreAddons.Format.formatDuration(remaining, KCoreAddons.FormatTypes.HideSeconds);
+            return charging ? i18n("Full in %1 h", time) : i18n("%1 h left", time);
+        }
+        return charging ? i18n("Charging") : "";
+    }
+
     BatteryControlModel { id: battery }
 }

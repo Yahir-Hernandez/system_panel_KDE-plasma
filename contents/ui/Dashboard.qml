@@ -110,7 +110,7 @@ Kicker.DashboardWindow {
                     onDone: win.close()
                 }
 
-                // En pantallas bajas la columna derecha se desplaza en vez de cortarse.
+                // Solo en pantallas muy bajas se desplaza, en vez de cortarse.
                 Flickable {
                     id: side
                     visible: quick.hasContent || systemMonitor.hasContent
@@ -139,12 +139,15 @@ Kicker.DashboardWindow {
                             onDone: win.close()
                         }
 
+                        // El monitor ocupa el alto que dejan los ajustes, así que los
+                        // dos se ven completos sin desplazarse.
                         SystemMonitor {
                             id: systemMonitor
                             // Un ajuste abierto necesita todo el alto de la columna.
                             visible: hasContent && !quick.settingOpen
                             Layout.fillWidth: true
                             Layout.fillHeight: true
+                            tight: side.height < Kirigami.Units.gridUnit * 35
                             active: win.visible
                             interval: Plasmoid.configuration.refreshInterval * 1000
                             onDone: win.close()

@@ -9,7 +9,7 @@ SliderRow {
     iconToolTip: volume.muted ? i18n("Unmute") : i18n("Mute")
     dimmed: volume.muted
     level: volume.level
-    onMoved: value => { volume.sink.muted = false; volume.sink.volume = Math.round(value / 100 * volume.normal); }
+    onChanged: value => { volume.sink.muted = false; volume.sink.volume = Math.round(value / 100 * volume.normal); }
     onIconClicked: volume.sink.muted = !volume.sink.muted
 
     VolumeStatus { id: volume; visible: false }

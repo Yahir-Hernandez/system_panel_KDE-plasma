@@ -6,6 +6,7 @@ import ".."
 import org.kde.plasma.private.brightnesscontrolplugin
 
 ColumnLayout {
+    readonly property int count: screens.count
     readonly property bool available: control.isBrightnessAvailable && screens.count > 0
 
     ScreenBrightnessControl {
@@ -27,7 +28,7 @@ ColumnLayout {
             iconName: "brightness-high"
             from: 1
             level: maxBrightness > 0 ? Math.round(brightness / maxBrightness * 100) : 0
-            onMoved: value => control.setBrightness(displayName, Math.max(1, Math.round(value / 100 * maxBrightness)))
+            onChanged: value => control.setBrightness(displayName, Math.max(1, Math.round(value / 100 * maxBrightness)))
         }
     }
 }

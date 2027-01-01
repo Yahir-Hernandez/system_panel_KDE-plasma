@@ -4,7 +4,7 @@ import QtQml
 
 QtObject {
     readonly property var info: ({
-        "org.kde.plasma.networkmanagement": [i18n("Networks"), "network-wireless"],
+        "org.kde.plasma.networkmanagement": [i18n("Networks"), "network-wireless-signal-excellent"],
         "org.kde.plasma.bluetooth": [i18n("Bluetooth"), "network-bluetooth"],
         "org.kde.plasma.volume": [i18n("Sound"), "audio-volume-high"],
         "org.kde.plasma.brightness": [i18n("Brightness and color"), "video-display-brightness"],
