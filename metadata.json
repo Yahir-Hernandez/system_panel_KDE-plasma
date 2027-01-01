@@ -4,6 +4,7 @@
         "Authors": [
             { "Name": "Yahir Hernandez" }
         ],
+        "BugReportUrl": "https://github.com/Yahir-Hernandez/system_panel_KDE-plasma/issues",
         "Category": "System Information",
         "Description": "Full-screen control panel with an application menu, quick settings and a live system monitor",
         "Description[es]": "Panel de control a pantalla completa con menú de aplicaciones, ajustes rápidos y monitor del sistema en vivo",
@@ -11,9 +12,9 @@
         "Id": "com.github.yahir.systempanel",
         "License": "LGPL-2.0-or-later",
         "Name": "System Panel",
-        "Version": "2.8.0",
-        "Website": "https://github.com/Yahir-Hernandez/com.github.yahir.systempanel"
+        "Version": "2.8.1",
+        "Website": "https://github.com/Yahir-Hernandez/system_panel_KDE-plasma"
     },
-    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-API-Minimum-Version": "6.4",
     "X-Plasma-ContainmentType": "CustomEmbedded"
 }

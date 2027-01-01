@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: LGPL-2.0-or-later
 # Regresa a la versión que tenías antes de la última instalación.
 reiniciar_plasma() {
   echo "Reinicio Plasma; el panel desaparece unos segundos."

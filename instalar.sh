@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: LGPL-2.0-or-later
 # Instala System Panel para tu usuario. No usa sudo.
 set -euo pipefail
 if [ "$(id -u)" -eq 0 ]; then echo "Ejecútalo con tu usuario, sin sudo. No cambié nada."; exit 1; fi
@@ -20,7 +21,7 @@ fi
 mkdir -p "$destino"
 rm -rf "$destino/contents"
 # -f: reemplaza también los archivos que quedaron como solo lectura.
-for f in metadata.json contents po prototipo README.md instalar.sh volver.sh; do cp -Rf "$aqui/$f" "$destino/"; done
+for f in metadata.json contents po prototipo LICENSE README.md instalar.sh volver.sh; do cp -Rf "$aqui/$f" "$destino/"; done
 rm -rf "${XDG_CACHE_HOME:-$HOME/.cache}/plasmashell/qmlcache"
 
 # Desde la 2.3 Plasma guarda la configuración del panel en otro grupo. Se copia

@@ -8,7 +8,8 @@ import org.kde.plasma.private.kicker as Kicker
 ColumnLayout {
     id: group
 
-    required property SearchResults results
+    // Item: con su tipo, Qt 6.9 ve una dependencia circular y no abre la ventana.
+    required property Item results
     required property string runner
     property string title
     property int limit: 6
@@ -19,7 +20,7 @@ ColumnLayout {
     readonly property var matches: model.count > 0 ? model.modelForRow(0) : null
     readonly property int count: wanted && matches ? Math.min(limit, matches.count) : 0
     readonly property real cellWidth: Math.floor(results.columnWidth / columns)
-    readonly property bool querying: model.querying
+    readonly property bool querying: model.querying ?? false
     onCountChanged: results.refresh()
 
     function items(): list<Item> {

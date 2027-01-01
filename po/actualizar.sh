@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: LGPL-2.0-or-later
 # Regenera las traducciones: extrae los textos del QML y compila cada .po.
 set -euo pipefail
 cd "$(dirname "$0")/.."
