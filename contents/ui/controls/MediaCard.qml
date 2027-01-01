@@ -5,6 +5,7 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Shapes
+import ".."
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.components as PC3
 import org.kde.plasma.plasmoid
@@ -154,34 +155,11 @@ Rectangle {
                     height: Kirigami.Units.gridUnit * 0.9
                     radius: height / 2
                     color: "#a0000000"
-                    Row {
+                    SoundBars {
                         id: bars
                         anchors.centerIn: parent
-                        spacing: 2
-                        Repeater {
-                            model: [0.6, 1, 0.75]
-                            Item {
-                                id: bar
-                                required property real modelData
-                                required property int index
-                                property real phase: 0.6
-                                width: 2
-                                height: Kirigami.Units.gridUnit * 0.55
-                                Rectangle {
-                                    anchors.centerIn: parent
-                                    width: parent.width
-                                    height: parent.height * bar.modelData * bar.phase
-                                    radius: 1
-                                    color: "white"
-                                }
-                                SequentialAnimation on phase {
-                                    running: card.playing && card.animated
-                                    loops: Animation.Infinite
-                                    NumberAnimation { to: 1; duration: 260 + bar.index * 75; easing.type: Easing.InOutSine }
-                                    NumberAnimation { to: 0.35; duration: 320 + bar.index * 60; easing.type: Easing.InOutSine }
-                                }
-                            }
-                        }
+                        barHeight: Kirigami.Units.gridUnit * 0.55
+                        running: card.playing && card.animated
                     }
                 }
             }

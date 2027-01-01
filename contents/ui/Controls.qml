@@ -7,7 +7,7 @@ import QtQuick
 Item {
     id: controls
 
-    readonly property list<string> names: ["WifiControl", "BluetoothControl", "DoNotDisturbControl", "NightLightControl", "AwakeControl", "PowerProfileControl", "BatteryStatus", "VolumeStatus", "MicrophoneControl"]
+    readonly property list<string> names: ["WifiControl", "BluetoothControl", "DoNotDisturbControl", "NightLightControl", "AwakeControl", "PowerProfileControl", "BatteryStatus", "VolumeStatus", "BrightnessStatus", "MicrophoneControl"]
 
     property var backends: ({})
 
