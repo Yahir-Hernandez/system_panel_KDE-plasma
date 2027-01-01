@@ -13,6 +13,12 @@ Item {
     readonly property string title: i18n("Night Light")
     readonly property string status: !configured ? i18n("Not set up") : active ? i18n("On") : i18n("Paused")
     readonly property string kcm: "kcm_nightlight"
+    readonly property string middleHint: !configured ? "" : active ? i18n("Middle-click to suspend Night Light") : i18n("Middle-click to resume Night Light")
+    function middleClick(): void {
+        if (configured) {
+            toggle();
+        }
+    }
     // Sin configurar, el botón abre Preferencias y la ventana debe quitarse.
     readonly property bool closesWindow: !configured
 

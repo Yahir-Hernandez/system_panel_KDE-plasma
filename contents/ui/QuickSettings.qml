@@ -105,14 +105,10 @@ Panel {
             Layout.fillWidth: true
             text: quick.pages.info[setting.current]?.[0] ?? ""
         }
-        PC3.ToolButton {
-            readonly property var configureAction: setting.applet?.Plasmoid.internalAction("configure") ?? null
-            visible: quick.settingOpen && configureAction !== null && configureAction.enabled
-            icon.name: "configure"
-            text: i18n("Configure…")
-            display: PC3.AbstractButton.IconOnly
-            onClicked: { configureAction.trigger(); quick.done(); }
-            PC3.ToolTip { text: parent.text }
+        AppletActions {
+            visible: quick.settingOpen
+            applet: setting.applet
+            onDone: quick.done()
         }
         Item { visible: !quick.settingOpen && quick.more.length > 0; Layout.fillWidth: true }
     }

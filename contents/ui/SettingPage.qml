@@ -24,6 +24,7 @@ Item {
     function open(id: string): void {
         close();
         current = id;
+        pages.shown = id;
         const item = pages.find(id);
         if (item) {
             attach(item);
@@ -33,6 +34,9 @@ Item {
     }
     function close(): void {
         const old = applet;
+        if (current !== "" && pages.shown === current) {
+            pages.shown = "";
+        }
         applet = null;
         current = "";
         if (old) {

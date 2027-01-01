@@ -18,6 +18,8 @@ Item {
              : i18np("%1 device", "%1 devices", connected.length);
     }
     readonly property string kcm: "kcm_bluetooth"
+    readonly property string middleHint: active ? i18n("Middle-click to turn off Bluetooth") : i18n("Middle-click to turn on Bluetooth")
+    function middleClick(): void { toggle(); }
 
     function toggle(): void {
         const enable = !manager.bluetoothOperational;

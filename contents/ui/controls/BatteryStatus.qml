@@ -11,6 +11,15 @@ Item {
     readonly property bool available: battery.hasInternalBatteries
     readonly property bool active: available
     readonly property string iconName: "battery-" + String(Math.round(percent / 10) * 10).padStart(3, "0") + (charging ? "-charging" : "")
+    // Como en KDE, el clic central de este icono controla la suspensión.
+    property Item controls: null
+    readonly property Item related: controls?.backends.AwakeControl ?? null
+    readonly property string middleHint: related?.available ? related.middleHint : ""
+    function middleClick(): void {
+        if (related?.available) {
+            related.middleClick();
+        }
+    }
     readonly property string title: i18n("Battery")
     readonly property string status: {
         const text = i18n("%1%", percent);

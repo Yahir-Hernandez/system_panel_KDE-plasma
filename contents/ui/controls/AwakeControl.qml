@@ -13,6 +13,8 @@ Item {
     readonly property string iconName: "system-suspend-inhibited"
     readonly property string title: i18n("Keep Awake")
     readonly property string status: active ? i18n("Screen stays on") : i18n("Off")
+    readonly property string middleHint: active ? i18n("Middle-click to allow sleep again") : i18n("Middle-click to keep the computer awake")
+    function middleClick(): void { toggle(); }
     readonly property string kcm: "kcm_powerdevilprofilesconfig"
 
     function call(member: string, args: list<var>, signature: string): var {

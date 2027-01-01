@@ -57,7 +57,7 @@ ConfigPage {
             enabled: activeSettings.checked
             Kirigami.FormData.label: i18n("Icons:")
             Kirigami.FormData.labelAlignment: Qt.AlignTop
-            choices: ["DoNotDisturbControl", "AwakeControl", "NightLightControl", "PowerProfileControl", "BluetoothControl", "BatteryStatus", "WifiControl", "BrightnessStatus", "VolumeStatus"]
+            choices: ["org.kde.plasma.clipboard", "org.kde.plasma.notifications", "DoNotDisturbControl", "AwakeControl", "NightLightControl", "PowerProfileControl", "BluetoothControl", "BatteryStatus", "WifiControl", "BrightnessStatus", "VolumeStatus"]
             selected: page.cfg_trayItems
             onEdited: selected => page.cfg_trayItems = selected
         }

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: System Panel\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 02:34+0000\n"
+"POT-Creation-Date: 2027-01-01 03:05+0000\n"
 "PO-Revision-Date: 2026-12-31 17:00-0600\n"
 "Last-Translator: Yahir Hernandez\n"
 "Language-Team: Spanish\n"
@@ -64,6 +64,10 @@ msgstr "Quitar de favoritas"
 #: contents/ui/AppLauncher.qml:246
 msgid "Add to Favorites"
 msgstr "Agregar a favoritas"
+
+#: contents/ui/AppletActions.qml:35
+msgid "Configure…"
+msgstr "Configurar…"
 
 #: contents/ui/ConfigApps.qml:56
 msgid "%1 (closed)"
@@ -192,7 +196,7 @@ msgid "The song"
 msgstr "La canción"
 
 #: contents/ui/ConfigIsland.qml:23 contents/ui/ConfigOrder.qml:19
-#: contents/ui/controls/WifiControl.qml:12
+#: contents/ui/controls/WifiControl.qml:15
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
@@ -238,7 +242,7 @@ msgid "Disks"
 msgstr "Discos"
 
 #: contents/ui/ConfigMonitor.qml:20 contents/ui/ConfigOrder.qml:25
-#: contents/ui/controls/BatteryStatus.qml:14
+#: contents/ui/controls/BatteryStatus.qml:23
 msgid "Battery"
 msgstr "Batería"
 
@@ -276,7 +280,7 @@ msgstr "Perfil de energía"
 
 #: contents/ui/ConfigOrder.qml:26 contents/ui/ConfigQuickSettings.qml:27
 #: contents/ui/controls/BrightnessSliders.qml:27
-#: contents/ui/controls/BrightnessStatus.qml:10
+#: contents/ui/controls/BrightnessStatus.qml:19
 msgid "Brightness"
 msgstr "Brillo"
 
@@ -350,8 +354,8 @@ msgid "Visible applications:"
 msgstr "Aplicaciones visibles:"
 
 #: contents/ui/Gauge.qml:63 contents/ui/SliderRow.qml:60
-#: contents/ui/controls/BatteryStatus.qml:16
-#: contents/ui/controls/BrightnessStatus.qml:16
+#: contents/ui/controls/BatteryStatus.qml:25
+#: contents/ui/controls/BrightnessStatus.qml:25
 #: contents/ui/controls/VolumeStatus.qml:15
 #, javascript-format
 msgid "%1%"
@@ -430,10 +434,6 @@ msgstr "Más ajustes"
 msgid "Back"
 msgstr "Volver"
 
-#: contents/ui/QuickSettings.qml:112
-msgid "Configure…"
-msgstr "Configurar…"
-
 #: contents/ui/SystemMonitor.qml:115
 msgid "%1 °C"
 msgstr "%1 °C"
@@ -462,47 +462,55 @@ msgstr "No se apaga la pantalla"
 #: contents/ui/controls/AwakeControl.qml:15
 #: contents/ui/controls/BluetoothControl.qml:13
 #: contents/ui/controls/DoNotDisturbControl.qml:13
-#: contents/ui/controls/WifiControl.qml:13
+#: contents/ui/controls/WifiControl.qml:16
 msgid "Off"
 msgstr "Apagado"
 
-#: contents/ui/controls/AwakeControl.qml:38 contents/ui/main.qml:21
+#: contents/ui/controls/AwakeControl.qml:16
+msgid "Middle-click to allow sleep again"
+msgstr "Clic central para permitir la suspensión"
+
+#: contents/ui/controls/AwakeControl.qml:16
+msgid "Middle-click to keep the computer awake"
+msgstr "Clic central para mantener el equipo activo"
+
+#: contents/ui/controls/AwakeControl.qml:40 contents/ui/main.qml:21
 msgid "System Panel"
 msgstr "System Panel"
 
-#: contents/ui/controls/AwakeControl.qml:38
+#: contents/ui/controls/AwakeControl.qml:40
 msgid "Keep Awake is on"
 msgstr "«Mantener activo» está encendido"
 
-#: contents/ui/controls/BatteryStatus.qml:18
+#: contents/ui/controls/BatteryStatus.qml:27
 msgid "%1, full"
 msgstr "%1, llena"
 
-#: contents/ui/controls/BatteryStatus.qml:22
+#: contents/ui/controls/BatteryStatus.qml:31
 msgid "%1, full in %2 h"
 msgstr "%1, llena en %2 h"
 
-#: contents/ui/controls/BatteryStatus.qml:22
+#: contents/ui/controls/BatteryStatus.qml:31
 msgid "%1, %2 h left"
 msgstr "%1, quedan %2 h"
 
-#: contents/ui/controls/BatteryStatus.qml:24
+#: contents/ui/controls/BatteryStatus.qml:33
 msgid "%1, charging"
 msgstr "%1, cargando"
 
-#: contents/ui/controls/BatteryStatus.qml:30
+#: contents/ui/controls/BatteryStatus.qml:39
 msgid "Full"
 msgstr "Cargada"
 
-#: contents/ui/controls/BatteryStatus.qml:34
+#: contents/ui/controls/BatteryStatus.qml:43
 msgid "Full in %1 h"
 msgstr "Completa en %1 h"
 
-#: contents/ui/controls/BatteryStatus.qml:34
+#: contents/ui/controls/BatteryStatus.qml:43
 msgid "%1 h left"
 msgstr "Quedan %1 h"
 
-#: contents/ui/controls/BatteryStatus.qml:36
+#: contents/ui/controls/BatteryStatus.qml:45
 msgid "Charging"
 msgstr "Cargando"
 
@@ -518,14 +526,30 @@ msgid_plural "%1 devices"
 msgstr[0] "%1 dispositivo"
 msgstr[1] "%1 dispositivos"
 
-#: contents/ui/controls/BrightnessStatus.qml:17
+#: contents/ui/controls/BluetoothControl.qml:21
+msgid "Middle-click to turn off Bluetooth"
+msgstr "Clic central para apagar el Bluetooth"
+
+#: contents/ui/controls/BluetoothControl.qml:21
+msgid "Middle-click to turn on Bluetooth"
+msgstr "Clic central para encender el Bluetooth"
+
+#: contents/ui/controls/BrightnessStatus.qml:26
 msgctxt "screen name: brightness"
 msgid "%1: %2"
 msgstr "%1: %2"
 
-#: contents/ui/controls/BrightnessStatus.qml:22
+#: contents/ui/controls/BrightnessStatus.qml:31
 msgid "Scroll to adjust screen brightness"
 msgstr "Gira la rueda para ajustar el brillo"
+
+#: contents/ui/controls/DoNotDisturbControl.qml:15
+msgid "Middle-click to turn off Do Not Disturb"
+msgstr "Clic central para desactivar No molestar"
+
+#: contents/ui/controls/DoNotDisturbControl.qml:15
+msgid "Middle-click to turn on Do Not Disturb"
+msgstr "Clic central para activar No molestar"
 
 #: contents/ui/controls/MediaCard.qml:171
 msgid "Not playing"
@@ -583,6 +607,14 @@ msgstr "Sin configurar"
 msgid "Paused"
 msgstr "En pausa"
 
+#: contents/ui/controls/NightLightControl.qml:16
+msgid "Middle-click to suspend Night Light"
+msgstr "Clic central para pausar la luz nocturna"
+
+#: contents/ui/controls/NightLightControl.qml:16
+msgid "Middle-click to resume Night Light"
+msgstr "Clic central para reanudar la luz nocturna"
+
 #: contents/ui/controls/OpenMonitorButton.qml:9
 msgid "Open System Monitor"
 msgstr "Abrir el Monitor del sistema"
@@ -639,9 +671,29 @@ msgstr "Silenciado"
 msgid "Scroll to adjust volume"
 msgstr "Gira la rueda para ajustar el volumen"
 
-#: contents/ui/controls/WifiControl.qml:13
+#: contents/ui/controls/VolumeStatus.qml:17
+msgid "Middle-click to unmute"
+msgstr "Clic central para activar el sonido"
+
+#: contents/ui/controls/VolumeStatus.qml:17
+msgid "Middle-click to mute"
+msgstr "Clic central para silenciar"
+
+#: contents/ui/controls/WifiControl.qml:16
+msgid "Airplane Mode"
+msgstr "Modo avión"
+
+#: contents/ui/controls/WifiControl.qml:16
 msgid "Not connected"
 msgstr "Sin conexión"
+
+#: contents/ui/controls/WifiControl.qml:18
+msgid "Middle-click to turn off Airplane Mode"
+msgstr "Clic central para desactivar el modo avión"
+
+#: contents/ui/controls/WifiControl.qml:18
+msgid "Middle-click to turn on Airplane Mode"
+msgstr "Clic central para activar el modo avión"
 
 #: contents/ui/main.qml:22
 msgid "Applications, quick settings and system monitor"

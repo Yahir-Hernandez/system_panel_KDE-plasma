@@ -16,6 +16,8 @@ Item {
     KdePageNames { id: names }
 
     signal added(string id)
+    // El que está a la vista, en la ventana completa o en la pequeña
+    property string shown: ""
 
     visible: false
 
