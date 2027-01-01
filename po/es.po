@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: System Panel\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 02:21+0000\n"
+"POT-Creation-Date: 2027-01-01 02:34+0000\n"
 "PO-Revision-Date: 2026-12-31 17:00-0600\n"
 "Last-Translator: Yahir Hernandez\n"
 "Language-Team: Spanish\n"
@@ -26,6 +26,10 @@ msgid "System monitor"
 msgstr "Monitor del sistema"
 
 #: contents/config/config.qml:22
+msgid "Dynamic island"
+msgstr "Isla dinámica"
+
+#: contents/config/config.qml:27
 msgid "Panel icons"
 msgstr "Iconos del panel"
 
@@ -175,6 +179,52 @@ msgstr "Botón de Preferencias del sistema"
 msgid "Power button"
 msgstr "Botón de apagado"
 
+#: contents/ui/ConfigIsland.qml:20
+msgid "Use the dynamic island"
+msgstr "Usar la isla dinámica"
+
+#: contents/ui/ConfigIsland.qml:22
+msgid "Show it when this changes:"
+msgstr "Mostrarla cuando cambie:"
+
+#: contents/ui/ConfigIsland.qml:22
+msgid "The song"
+msgstr "La canción"
+
+#: contents/ui/ConfigIsland.qml:23 contents/ui/ConfigOrder.qml:19
+#: contents/ui/controls/WifiControl.qml:12
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#: contents/ui/ConfigIsland.qml:24 contents/ui/ConfigOrder.qml:20
+#: contents/ui/KdePageNames.qml:8 contents/ui/controls/BluetoothControl.qml:10
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#: contents/ui/ConfigIsland.qml:29
+msgid "Seconds on screen:"
+msgstr "Segundos en pantalla:"
+
+#: contents/ui/ConfigIsland.qml:35
+msgid "Position:"
+msgstr "Posición de los avisos:"
+
+#: contents/ui/ConfigIsland.qml:36
+msgid "Center of the panel"
+msgstr "Al centro del panel"
+
+#: contents/ui/ConfigIsland.qml:36
+msgid "Next to the icon"
+msgstr "Junto al icono"
+
+#: contents/ui/ConfigIsland.qml:40
+msgid "Controls:"
+msgstr "Controles:"
+
+#: contents/ui/ConfigIsland.qml:40
+msgid "Open when hovering the System Panel icon"
+msgstr "Abrir al pasar el cursor sobre el icono de System Panel"
+
 #: contents/ui/ConfigMonitor.qml:17 contents/ui/SystemMonitor.qml:112
 msgid "CPU"
 msgstr "CPU"
@@ -206,15 +256,6 @@ msgid_plural "%1 seconds"
 msgstr[0] "%1 segundo"
 msgstr[1] "%1 segundos"
 
-#: contents/ui/ConfigOrder.qml:19 contents/ui/controls/WifiControl.qml:12
-msgid "Wi-Fi"
-msgstr "Wi-Fi"
-
-#: contents/ui/ConfigOrder.qml:20 contents/ui/KdePageNames.qml:8
-#: contents/ui/controls/BluetoothControl.qml:10
-msgid "Bluetooth"
-msgstr "Bluetooth"
-
 #: contents/ui/ConfigOrder.qml:21
 #: contents/ui/controls/DoNotDisturbControl.qml:12
 msgid "Do Not Disturb"
@@ -233,20 +274,26 @@ msgstr "Mantener activo"
 msgid "Power Profile"
 msgstr "Perfil de energía"
 
-#: contents/ui/ConfigOrder.qml:26 contents/ui/ConfigQuickSettings.qml:26
+#: contents/ui/ConfigOrder.qml:26 contents/ui/ConfigQuickSettings.qml:27
+#: contents/ui/controls/BrightnessSliders.qml:27
+#: contents/ui/controls/BrightnessStatus.qml:10
+msgid "Brightness"
+msgstr "Brillo"
+
+#: contents/ui/ConfigOrder.qml:27 contents/ui/ConfigQuickSettings.qml:26
 #: contents/ui/controls/VolumeStatus.qml:14
 msgid "Volume"
 msgstr "Volumen"
 
-#: contents/ui/ConfigOrder.qml:27
+#: contents/ui/ConfigOrder.qml:28
 msgid "Microphone"
 msgstr "Micrófono"
 
-#: contents/ui/ConfigOrder.qml:63
+#: contents/ui/ConfigOrder.qml:64
 msgid "Move %1 up"
 msgstr "Subir %1"
 
-#: contents/ui/ConfigOrder.qml:72
+#: contents/ui/ConfigOrder.qml:73
 msgid "Move %1 down"
 msgstr "Bajar %1"
 
@@ -269,11 +316,6 @@ msgstr "Mostrar lo que se reproduce"
 #: contents/ui/ConfigQuickSettings.qml:26
 msgid "Sliders:"
 msgstr "Deslizadores:"
-
-#: contents/ui/ConfigQuickSettings.qml:27
-#: contents/ui/controls/BrightnessSliders.qml:27
-msgid "Brightness"
-msgstr "Brillo"
 
 #: contents/ui/ConfigQuickSettings.qml:29
 msgid "More settings:"
@@ -309,6 +351,7 @@ msgstr "Aplicaciones visibles:"
 
 #: contents/ui/Gauge.qml:63 contents/ui/SliderRow.qml:60
 #: contents/ui/controls/BatteryStatus.qml:16
+#: contents/ui/controls/BrightnessStatus.qml:16
 #: contents/ui/controls/VolumeStatus.qml:15
 #, javascript-format
 msgid "%1%"
@@ -423,7 +466,7 @@ msgstr "No se apaga la pantalla"
 msgid "Off"
 msgstr "Apagado"
 
-#: contents/ui/controls/AwakeControl.qml:38 contents/ui/main.qml:19
+#: contents/ui/controls/AwakeControl.qml:38 contents/ui/main.qml:21
 msgid "System Panel"
 msgstr "System Panel"
 
@@ -475,43 +518,52 @@ msgid_plural "%1 devices"
 msgstr[0] "%1 dispositivo"
 msgstr[1] "%1 dispositivos"
 
-#: contents/ui/controls/MediaCard.qml:193
+#: contents/ui/controls/BrightnessStatus.qml:17
+msgctxt "screen name: brightness"
+msgid "%1: %2"
+msgstr "%1: %2"
+
+#: contents/ui/controls/BrightnessStatus.qml:22
+msgid "Scroll to adjust screen brightness"
+msgstr "Gira la rueda para ajustar el brillo"
+
+#: contents/ui/controls/MediaCard.qml:171
 msgid "Not playing"
 msgstr "Sin reproducción"
 
-#: contents/ui/controls/MediaCard.qml:216
+#: contents/ui/controls/MediaCard.qml:194
 msgid "Previous track"
 msgstr "Pista anterior"
 
-#: contents/ui/controls/MediaCard.qml:222
+#: contents/ui/controls/MediaCard.qml:200
 msgid "Pause"
 msgstr "Pausar"
 
-#: contents/ui/controls/MediaCard.qml:222
+#: contents/ui/controls/MediaCard.qml:200
 msgid "Play"
 msgstr "Reproducir"
 
-#: contents/ui/controls/MediaCard.qml:246
+#: contents/ui/controls/MediaCard.qml:224
 msgid "Next track"
 msgstr "Pista siguiente"
 
-#: contents/ui/controls/MediaCard.qml:267
+#: contents/ui/controls/MediaCard.qml:245
 msgid "Shuffle"
 msgstr "Aleatorio"
 
-#: contents/ui/controls/MediaCard.qml:279
+#: contents/ui/controls/MediaCard.qml:257
 msgid "Position"
 msgstr "Posición"
 
-#: contents/ui/controls/MediaCard.qml:310
+#: contents/ui/controls/MediaCard.qml:288
 msgid "Repeat track"
 msgstr "Repetir pista"
 
-#: contents/ui/controls/MediaCard.qml:310
+#: contents/ui/controls/MediaCard.qml:288
 msgid "Repeat"
 msgstr "Repetir"
 
-#: contents/ui/controls/MediaCard.qml:318
+#: contents/ui/controls/MediaCard.qml:296
 msgid "Switch player"
 msgstr "Cambiar de reproductor"
 
@@ -583,10 +635,14 @@ msgstr "Silenciar"
 msgid "Muted"
 msgstr "Silenciado"
 
+#: contents/ui/controls/VolumeStatus.qml:16
+msgid "Scroll to adjust volume"
+msgstr "Gira la rueda para ajustar el volumen"
+
 #: contents/ui/controls/WifiControl.qml:13
 msgid "Not connected"
 msgstr "Sin conexión"
 
-#: contents/ui/main.qml:20
+#: contents/ui/main.qml:22
 msgid "Applications, quick settings and system monitor"
 msgstr "Aplicaciones, ajustes rápidos y monitor del sistema"

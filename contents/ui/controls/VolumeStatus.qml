@@ -13,4 +13,22 @@ Item {
     readonly property string iconName: !sink || muted || level === 0 ? "audio-volume-muted" : level < 34 ? "audio-volume-low" : level < 67 ? "audio-volume-medium" : "audio-volume-high"
     readonly property string title: i18n("Volume")
     readonly property string status: muted ? i18n("Muted") : i18n("%1%", level)
+    readonly property string wheelHint: i18n("Scroll to adjust volume")
+
+    // Las acciones de las teclas de volumen: respetan el paso y el máximo
+    // elegidos en Preferencias del sistema y muestran el mismo aviso.
+    property real pending: 0
+    function wheel(delta: real, small: bool): void {
+        if (pending * delta < 0) {
+            pending = 0;
+        }
+        // Un panel táctil manda muchos avances pequeños; 120 es una muesca.
+        pending += delta;
+        for (; pending >= 120; pending -= 120) {
+            small ? GlobalService.volumeUpSmall() : GlobalService.volumeUp();
+        }
+        for (; pending <= -120; pending += 120) {
+            small ? GlobalService.volumeDownSmall() : GlobalService.volumeDown();
+        }
+    }
 }

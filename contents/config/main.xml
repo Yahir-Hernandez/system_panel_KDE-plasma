@@ -39,13 +39,23 @@
 
         <!-- Bandeja junto al icono del panel -->
         <entry name="showActiveSettings" type="Bool"><default>true</default></entry>
-        <entry name="trayItems" type="StringList"><default>DoNotDisturbControl,AwakeControl,NightLightControl,PowerProfileControl,BluetoothControl,BatteryStatus,WifiControl,VolumeStatus</default></entry>
+        <entry name="trayItems" type="StringList"><default>DoNotDisturbControl,AwakeControl,NightLightControl,PowerProfileControl,BluetoothControl,BatteryStatus,WifiControl,BrightnessStatus,VolumeStatus</default></entry>
         <entry name="trayShowInactive" type="Bool"><default>false</default></entry>
         <entry name="showAppIcons" type="Bool"><default>true</default></entry>
         <entry name="hiddenApps" type="StringList"><default></default></entry>
         <entry name="trayIconSize" type="Int"><default>22</default><min>16</min><max>48</max></entry>
         <!-- Margen a cada lado de un icono, en píxeles -->
         <entry name="traySpacing" type="Int"><default>4</default><min>0</min><max>12</max></entry>
+
+        <!-- Isla dinámica -->
+        <entry name="islandEnabled" type="Bool"><default>true</default></entry>
+        <entry name="islandMusic" type="Bool"><default>true</default></entry>
+        <entry name="islandWifi" type="Bool"><default>true</default></entry>
+        <entry name="islandBluetooth" type="Bool"><default>true</default></entry>
+        <entry name="islandSeconds" type="Int"><default>4</default><min>2</min><max>15</max></entry>
+        <!-- Dónde salen los avisos: al centro del panel o junto al icono -->
+        <entry name="islandCentered" type="Bool"><default>true</default></entry>
+        <entry name="islandOnHover" type="Bool"><default>true</default></entry>
 
         <!-- Interno: ya se agregaron las favoritas iniciales -->
         <entry name="favoritesSeeded" type="Bool"><default>false</default></entry>

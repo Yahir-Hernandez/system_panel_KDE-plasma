@@ -16,8 +16,10 @@ ContainmentItem {
 
     Plasmoid.icon: Plasmoid.configuration.panelIcon || "utilities-system-monitor"
     Plasmoid.status: dashboard && dashboard.visible ? PlasmaCore.Types.RequiresAttentionStatus : PlasmaCore.Types.ActiveStatus
-    toolTipMainText: i18n("System Panel")
-    toolTipSubText: i18n("Applications, quick settings and system monitor")
+    // Con la isla en su lugar, la descripción solo estorbaría.
+    readonly property bool islandOnHover: islandLoader.status === Loader.Ready && Plasmoid.configuration.islandOnHover
+    toolTipMainText: islandOnHover ? "" : i18n("System Panel")
+    toolTipSubText: islandOnHover ? "" : i18n("Applications, quick settings and system monitor")
 
     // La ventana no es el popup de Plasma, así que el icono es la única representación.
     preferredRepresentation: fullRepresentation
@@ -49,6 +51,18 @@ ContainmentItem {
 
     Controls { id: controls }
     KdePages { id: pages; host: root }
+
+    property Item mainIcon: null
+    property bool mainIconHovered: false
+    Loader {
+        id: islandLoader
+        readonly property bool inPanel: Plasmoid.formFactor === PlasmaCore.Types.Horizontal || Plasmoid.formFactor === PlasmaCore.Types.Vertical
+        readonly property bool wanted: Plasmoid.configuration.islandEnabled && inPanel && root.mainIcon !== null
+        // Desde un archivo aparte: si le falta algo al equipo, solo desaparece la isla.
+        onWantedChanged: wanted ? setSource("Island.qml", { controls: controls, widget: root.mainIcon }) : setSource("")
+        Binding { target: islandLoader.item; property: "widgetHovered"; value: root.mainIconHovered; when: islandLoader.item !== null }
+        Binding { target: islandLoader.item; property: "blocked"; value: root.dashboard !== null && root.dashboard.visible; when: islandLoader.item !== null }
+    }
 
     Component {
         id: iconComponent
@@ -103,7 +117,8 @@ ContainmentItem {
                 }
                 property Item appTray: null
 
-                // Solo informan: un clic en cualquiera abre la ventana.
+                // Informan, y un clic en cualquiera abre la ventana. La rueda sobre el
+                // volumen o el brillo los ajusta, como en la bandeja de KDE.
                 Repeater {
                     model: Plasmoid.configuration.showActiveSettings ? Array.from(Plasmoid.configuration.trayItems) : []
                     TrayIcon {
@@ -116,11 +131,24 @@ ContainmentItem {
                         iconSize: iconArea.iconSize
                         source: backend?.iconName ?? ""
                         mainText: backend?.title ?? ""
-                        subText: backend?.status ?? ""
+                        subText: [backend?.status, backend?.wheelHint].filter(Boolean).join("\n")
+
+                        WheelHandler {
+                            enabled: parent.backend?.wheelHint !== undefined
+                            acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
+                            onWheel: event => {
+                                const delta = (event.inverted ? -1 : 1) * (event.angleDelta.y || -event.angleDelta.x);
+                                if (delta !== 0) {
+                                    parent.backend.wheel(delta, Boolean(event.modifiers & Qt.ShiftModifier));
+                                }
+                            }
+                        }
                     }
                 }
             }
             Kirigami.Icon {
+                Component.onCompleted: root.mainIcon = this
+                HoverHandler { onHoveredChanged: root.mainIconHovered = hovered }
                 anchors { right: parent.right; bottom: parent.bottom }
                 width: iconArea.inPanel ? iconArea.thickness : parent.width
                 height: iconArea.inPanel ? iconArea.thickness : parent.height

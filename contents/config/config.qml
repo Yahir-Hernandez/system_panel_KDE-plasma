@@ -19,6 +19,11 @@ ConfigModel {
         source: "ConfigMonitor.qml"
     }
     ConfigCategory {
+        name: i18n("Dynamic island")
+        icon: "preferences-desktop-notification"
+        source: "ConfigIsland.qml"
+    }
+    ConfigCategory {
         name: i18n("Panel icons")
         icon: "preferences-desktop-icons"
         source: "ConfigTray.qml"

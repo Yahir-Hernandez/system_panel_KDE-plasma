@@ -23,6 +23,7 @@ ColumnLayout {
         AwakeControl: [i18n("Keep Awake"), "system-suspend-inhibited"],
         PowerProfileControl: [i18n("Power Profile"), "speedometer"],
         BatteryStatus: [i18n("Battery"), "battery-080"],
+        BrightnessStatus: [i18n("Brightness"), "brightness-high"],
         VolumeStatus: [i18n("Volume"), "audio-volume-high"],
         MicrophoneControl: [i18n("Microphone"), "audio-input-microphone"]
     }, kde.info)

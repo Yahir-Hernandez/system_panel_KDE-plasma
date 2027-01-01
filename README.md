@@ -9,7 +9,8 @@ Plasmoide para KDE Plasma 6 que abre un panel de control a pantalla completa: me
 - **Más ajustes:** la segunda pestaña de ajustes rápidos. Redes, sonido, pantalla, notificaciones, portapapeles, discos, cajas fuertes, KDE Connect y otros, con los mismos controles que la bandeja de KDE y sin salir de la ventana.
 - **Música:** portada, avance y controles de lo que suene en cualquier reproductor o navegador compatible con MPRIS.
 - **Monitor del sistema:** CPU con temperatura, memoria, discos, batería y tráfico de red del último minuto.
-- **Bandeja en el panel:** junto al icono salen los ajustes activos (No molestar, mantener activo, luz nocturna, perfil de energía, Bluetooth, batería, Wi-Fi y volumen) y los iconos de las aplicaciones abiertas. Los ajustes solo informan y un clic abre la ventana; en las aplicaciones, clic izquierdo las abre y clic derecho muestra su menú.
+- **Bandeja en el panel:** junto al icono salen los ajustes activos (No molestar, mantener activo, luz nocturna, perfil de energía, Bluetooth, batería, Wi-Fi, brillo y volumen) y los iconos de las aplicaciones abiertas. Un clic en los ajustes abre la ventana, y la rueda del ratón sobre el volumen o el brillo los sube y baja; en las aplicaciones, clic izquierdo las abre y clic derecho muestra su menú.
+- **Isla dinámica:** una ventana pequeña pegada al panel que avisa al cambiar de canción, de red Wi-Fi o de Bluetooth. Con el cursor encima, o sobre el icono de System Panel, crece y muestra los controles de música, Wi-Fi, Bluetooth y volumen. No sale con No molestar encendido.
 - **Barra superior:** usuario, hora, fecha, Preferencias y el menú de energía y sesión.
 
 Cada control aparece solo si el equipo lo tiene. Los sensores se leen únicamente con el panel abierto.
@@ -40,6 +41,7 @@ Clic derecho en el icono, **Configurar System Panel**:
 - **Ventana:** icono del panel, tamaño y columnas de las aplicaciones, lado de los ajustes, opacidad, esquinas, animaciones y qué sale en la barra superior.
 - **Ajustes rápidos:** qué botones, deslizadores y páginas de «Más ajustes» se ven y en qué orden, y si sale la música.
 - **Monitor del sistema:** qué medidores se ven y cada cuánto se actualizan.
+- **Isla dinámica:** qué cambios avisa, cuántos segundos, en qué lugar y si se abre al pasar el cursor.
 - **Iconos del panel:** tamaño, separación, orden de los ajustes y aplicaciones visibles.
 
 Cada página tiene **Restaurar valores**. El atajo de teclado se pone en la página de atajos.
@@ -51,6 +53,7 @@ Cada página tiene **Restaurar valores**. El atajo de teclado se pone en la pág
 | `contents/ui/main.qml` | Icono del panel y bandeja |
 | `contents/ui/Controls.qml` | Estado de los ajustes, compartido por la ventana y la bandeja |
 | `contents/ui/AppTray.qml`, `AppMenu.qml` | Iconos de aplicaciones abiertas y sus menús |
+| `contents/ui/Island.qml` | Isla dinámica |
 | `contents/ui/Dashboard.qml` | Ventana completa y distribución |
 | `contents/ui/AppLauncher.qml` | Menú de aplicaciones |
 | `contents/ui/QuickSettings.qml` | Ajustes rápidos |
