@@ -51,12 +51,7 @@ Rectangle {
         RowLayout {
             Layout.fillWidth: true
             spacing: Kirigami.Units.gridUnit * 0.6
-            Kirigami.Icon {
-                Layout.preferredWidth: Kirigami.Units.iconSizes.small
-                Layout.preferredHeight: Kirigami.Units.iconSizes.small
-                source: "network-wired"
-            }
-            PC3.Label { Layout.fillWidth: true; text: i18n("Network"); elide: Text.ElideRight }
+            PC3.Label { Layout.fillWidth: true; text: i18n("Network"); font.weight: Font.DemiBold; elide: Text.ElideRight }
             Rate { swatch: Kirigami.Theme.highlightColor; name: i18n("Down"); value: network.download }
             Rate { swatch: Kirigami.Theme.textColor; name: i18n("Up"); value: network.upload }
         }

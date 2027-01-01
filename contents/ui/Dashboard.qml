@@ -127,6 +127,18 @@ Kicker.DashboardWindow {
                         height: side.contentHeight
                         spacing: win.gap
 
+                        QuickSettings {
+                            id: quick
+                            visible: hasContent
+                            Layout.fillHeight: settingOpen
+                            controls: win.controls
+                            pages: win.pages
+                            active: win.visible
+                            animated: win.animated
+                            Layout.fillWidth: true
+                            onDone: win.close()
+                        }
+
                         // El monitor ocupa el alto que dejan los ajustes, así que los
                         // dos se ven completos sin desplazarse.
                         SystemMonitor {
@@ -138,18 +150,6 @@ Kicker.DashboardWindow {
                             tight: side.height < Kirigami.Units.gridUnit * 35
                             active: win.visible
                             interval: Plasmoid.configuration.refreshInterval * 1000
-                            onDone: win.close()
-                        }
-
-                        QuickSettings {
-                            id: quick
-                            visible: hasContent
-                            Layout.fillHeight: settingOpen
-                            controls: win.controls
-                            pages: win.pages
-                            active: win.visible
-                            animated: win.animated
-                            Layout.fillWidth: true
                             onDone: win.close()
                         }
                     }

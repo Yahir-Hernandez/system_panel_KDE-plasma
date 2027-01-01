@@ -61,7 +61,7 @@ Rectangle {
             PC3.Label {
                 anchors.centerIn: parent
                 text: i18n("%1%", Math.round(gauge.fraction * 100))
-                font.pixelSize: Math.max(10, dial.size * 0.24)
+                font.pixelSize: Math.max(10, dial.size * (gauge.fraction >= 0.995 ? 0.21 : 0.24))
                 font.weight: Font.DemiBold
             }
         }

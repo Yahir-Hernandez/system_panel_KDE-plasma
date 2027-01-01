@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: System Panel\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 01:12+0000\n"
+"POT-Creation-Date: 2027-01-01 02:21+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -27,7 +27,7 @@ msgstr ""
 msgid "Quick settings"
 msgstr ""
 
-#: contents/config/config.qml:17 contents/ui/SystemMonitor.qml:73
+#: contents/config/config.qml:17 contents/ui/SystemMonitor.qml:79
 msgid "System monitor"
 msgstr ""
 
@@ -181,15 +181,15 @@ msgstr ""
 msgid "Power button"
 msgstr ""
 
-#: contents/ui/ConfigMonitor.qml:17 contents/ui/SystemMonitor.qml:106
+#: contents/ui/ConfigMonitor.qml:17 contents/ui/SystemMonitor.qml:112
 msgid "CPU"
 msgstr ""
 
-#: contents/ui/ConfigMonitor.qml:18 contents/ui/SystemMonitor.qml:114
+#: contents/ui/ConfigMonitor.qml:18 contents/ui/SystemMonitor.qml:120
 msgid "Memory"
 msgstr ""
 
-#: contents/ui/ConfigMonitor.qml:19 contents/ui/SystemMonitor.qml:122
+#: contents/ui/ConfigMonitor.qml:19 contents/ui/SystemMonitor.qml:128
 msgid "Disks"
 msgstr ""
 
@@ -198,7 +198,7 @@ msgstr ""
 msgid "Battery"
 msgstr ""
 
-#: contents/ui/ConfigMonitor.qml:21 contents/ui/NetworkGraph.qml:59
+#: contents/ui/ConfigMonitor.qml:21 contents/ui/NetworkGraph.qml:54
 msgid "Network"
 msgstr ""
 
@@ -313,7 +313,7 @@ msgstr ""
 msgid "Visible applications:"
 msgstr ""
 
-#: contents/ui/Gauge.qml:63 contents/ui/SliderRow.qml:41
+#: contents/ui/Gauge.qml:63 contents/ui/SliderRow.qml:60
 #: contents/ui/controls/BatteryStatus.qml:16
 #: contents/ui/controls/VolumeStatus.qml:15
 #, javascript-format
@@ -377,11 +377,11 @@ msgctxt "Download/Upload, then a speed"
 msgid "%1 %2/s"
 msgstr ""
 
-#: contents/ui/NetworkGraph.qml:60
+#: contents/ui/NetworkGraph.qml:55
 msgid "Down"
 msgstr ""
 
-#: contents/ui/NetworkGraph.qml:61
+#: contents/ui/NetworkGraph.qml:56
 msgid "Up"
 msgstr ""
 
@@ -397,16 +397,16 @@ msgstr ""
 msgid "Configure…"
 msgstr ""
 
-#: contents/ui/SystemMonitor.qml:109
+#: contents/ui/SystemMonitor.qml:115
 msgid "%1 °C"
 msgstr ""
 
-#: contents/ui/SystemMonitor.qml:117
+#: contents/ui/SystemMonitor.qml:123
 msgctxt "used of total"
 msgid "%1 of %2"
 msgstr ""
 
-#: contents/ui/SystemMonitor.qml:125
+#: contents/ui/SystemMonitor.qml:131
 msgid "%1 free"
 msgstr ""
 

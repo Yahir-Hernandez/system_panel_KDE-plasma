@@ -12,7 +12,7 @@ PC3.AbstractButton {
     // Las que son un interruptor no abren una página.
     property bool opensPage: true
 
-    implicitHeight: Kirigami.Units.gridUnit * 2
+    implicitHeight: Kirigami.Units.gridUnit * 1.85
     padding: Kirigami.Units.gridUnit * 0.4
 
     background: Rectangle {
