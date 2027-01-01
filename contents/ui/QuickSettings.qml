@@ -1,0 +1,246 @@
+// SPDX-License-Identifier: LGPL-2.0-or-later
+//
+// Ajustes rápidos. La sección tiene tres páginas que se deslizan: los botones,
+// «Más ajustes» y el ajuste de KDE que esté abierto.
+import QtQuick
+import QtQuick.Layouts
+import org.kde.kirigami as Kirigami
+import org.kde.plasma.components as PC3
+import org.kde.plasma.plasmoid
+
+Panel {
+    id: quick
+    required property Controls controls
+    required property KdePages pages
+    property bool active: false
+    property bool animated: true
+    signal done()
+
+    property int page: 0
+    // Página a la que regresa el botón de volver
+    property int origin: 1
+    readonly property bool settingOpen: page === 2
+
+    // Ajuste de KDE que corresponde a cada botón
+    readonly property var related: ({
+        WifiControl: "org.kde.plasma.networkmanagement",
+        BluetoothControl: "org.kde.plasma.bluetooth",
+        DoNotDisturbControl: "org.kde.plasma.notifications",
+        NightLightControl: "org.kde.plasma.brightness",
+        AwakeControl: "org.kde.kscreen",
+        PowerProfileControl: "org.kde.plasma.battery"
+    })
+    readonly property var installed: installedLoader.status === Loader.Ready ? Array.from(installedLoader.item.names) : []
+    readonly property var more: Array.from(Plasmoid.configuration.morePages).filter(id => id === "MicrophoneControl" ? microphone !== null : pages.info[id] && installed.includes(id))
+    readonly property Item microphone: controls.backends.MicrophoneControl?.available ? controls.backends.MicrophoneControl : null
+
+    readonly property bool cardsVisible: Array.from(Plasmoid.configuration.quickCards).some(name => controls.backends[name]?.available ?? false)
+    readonly property bool mediaVisible: Plasmoid.configuration.showMedia && media.status === Loader.Ready
+    readonly property bool volumeVisible: Plasmoid.configuration.showVolume && volume.status === Loader.Ready && volume.item.available
+    readonly property bool brightnessVisible: Plasmoid.configuration.showBrightness && brightness.status === Loader.Ready && brightness.item.available
+    readonly property bool hasContent: cardsVisible || mediaVisible || volumeVisible || brightnessVisible || more.length > 0
+
+    function openSetting(id: string): void {
+        origin = page;
+        page = 2;
+        setting.open(id);
+    }
+    // Devuelve false si ya no hay a dónde volver.
+    function back(): bool {
+        if (page === 0) {
+            return false;
+        }
+        const target = page === 2 ? origin : 0;
+        setting.close();
+        page = target;
+        return true;
+    }
+    function reset(): void {
+        setting.close();
+        page = 0;
+    }
+
+    implicitHeight: header.height + body.implicitHeight + Kirigami.Units.gridUnit * 2.75
+    clip: true
+
+    // Se carga con la primera apertura de la ventana, no con Plasma.
+    Loader { id: installedLoader; source: "InstalledPages.qml"; visible: false }
+
+    RowLayout {
+        id: header
+        anchors { left: parent.left; right: parent.right; top: parent.top; margins: Kirigami.Units.gridUnit }
+        height: Kirigami.Units.gridUnit * 1.9
+        spacing: Kirigami.Units.smallSpacing
+
+        SectionTitle {
+            visible: !quick.settingOpen && quick.more.length === 0
+            Layout.fillWidth: true
+            text: i18n("Quick settings")
+        }
+        SectionChip {
+            Layout.fillHeight: true
+            visible: !quick.settingOpen && quick.more.length > 0
+            text: i18n("Quick settings")
+            selected: quick.page === 0
+            onClicked: quick.page = 0
+        }
+        SectionChip {
+            Layout.fillHeight: true
+            visible: !quick.settingOpen && quick.more.length > 0
+            text: i18n("More settings")
+            selected: quick.page === 1
+            onClicked: quick.page = 1
+        }
+        PC3.ToolButton {
+            visible: quick.settingOpen
+            icon.name: "go-previous"
+            text: i18n("Back")
+            display: PC3.AbstractButton.IconOnly
+            onClicked: quick.back()
+            PC3.ToolTip { text: parent.text }
+        }
+        SectionTitle {
+            visible: quick.settingOpen
+            Layout.fillWidth: true
+            text: quick.pages.info[setting.current]?.[0] ?? ""
+        }
+        PC3.ToolButton {
+            readonly property var configureAction: setting.applet?.Plasmoid.internalAction("configure") ?? null
+            visible: quick.settingOpen && configureAction !== null && configureAction.enabled
+            icon.name: "configure"
+            text: i18n("Configure…")
+            display: PC3.AbstractButton.IconOnly
+            onClicked: { configureAction.trigger(); quick.done(); }
+            PC3.ToolTip { text: parent.text }
+        }
+        Item { visible: !quick.settingOpen && quick.more.length > 0; Layout.fillWidth: true }
+    }
+
+    Item {
+        id: body
+        anchors { left: parent.left; right: parent.right; top: header.bottom; bottom: parent.bottom; margins: Kirigami.Units.gridUnit; topMargin: Kirigami.Units.gridUnit * 0.75 }
+        implicitHeight: quick.page === 0 ? column.implicitHeight : quick.page === 1 ? list.implicitHeight : Kirigami.Units.gridUnit * 20
+        clip: true
+
+        // Deslizar con el panel táctil o el dedo cambia de pestaña.
+        DragHandler {
+            target: null
+            enabled: quick.page < 2 && quick.more.length > 0
+            acceptedDevices: PointerDevice.TouchScreen | PointerDevice.TouchPad
+            yAxis.enabled: false
+            onActiveChanged: {
+                if (!active && Math.abs(activeTranslation.x) > Kirigami.Units.gridUnit * 2) {
+                    quick.page = activeTranslation.x < 0 ? 1 : 0;
+                }
+            }
+        }
+
+        Item {
+            id: strip
+            readonly property real step: body.width + Kirigami.Units.gridUnit
+            height: body.height
+            x: -quick.page * step
+            Behavior on x {
+                enabled: quick.active && quick.animated
+                NumberAnimation { duration: 260; easing.type: Easing.OutCubic }
+            }
+
+            component Page: Item {
+                property int number
+                x: number * strip.step
+                width: body.width
+                height: body.height
+                // Las páginas fuera de la vista no reciben el foco del teclado.
+                enabled: quick.page === number
+                visible: enabled || (x + strip.x > -strip.step && x + strip.x < strip.step)
+            }
+
+            Page {
+                number: 0
+                ColumnLayout {
+                    id: column
+                    width: parent.width
+                    spacing: Kirigami.Units.gridUnit * 0.75
+
+                    GridLayout {
+                        visible: quick.cardsVisible
+                        Layout.fillWidth: true
+                        columns: 2
+                        uniformCellWidths: true
+                        columnSpacing: Kirigami.Units.gridUnit * 0.5
+                        rowSpacing: columnSpacing
+
+                        Repeater {
+                            model: Array.from(Plasmoid.configuration.quickCards)
+                            ToggleCard {
+                                required property string modelData
+                                backend: quick.controls.backends[modelData] ?? null
+                                hasPage: quick.installed.includes(quick.related[modelData])
+                                Layout.fillWidth: true
+                                onPageRequested: quick.openSetting(quick.related[modelData])
+                                onDone: quick.done()
+                            }
+                        }
+                    }
+                    Loader {
+                        id: media
+                        Layout.fillWidth: true
+                        visible: quick.mediaVisible
+                        active: Plasmoid.configuration.showMedia
+                        source: "controls/MediaCard.qml"
+                        Binding { target: media.item; property: "active"; value: quick.active && quick.page === 0; when: media.status === Loader.Ready }
+                        Connections {
+                            target: media.item
+                            ignoreUnknownSignals: true
+                            function onDone(): void { quick.done(); }
+                        }
+                    }
+                    Loader {
+                        id: volume
+                        Layout.fillWidth: true
+                        visible: quick.volumeVisible
+                        source: "controls/VolumeSlider.qml"
+                    }
+                    Loader {
+                        id: brightness
+                        Layout.fillWidth: true
+                        visible: quick.brightnessVisible
+                        source: "controls/BrightnessSliders.qml"
+                    }
+                }
+            }
+            Page {
+                number: 1
+                GridLayout {
+                    id: list
+                    width: parent.width
+                    columns: 2
+                    uniformCellWidths: true
+                    columnSpacing: Kirigami.Units.smallSpacing
+                    rowSpacing: 0
+                    Repeater {
+                        model: quick.more
+                        SettingTile {
+                            required property string modelData
+                            readonly property bool isMicrophone: modelData === "MicrophoneControl"
+                            Layout.fillWidth: true
+                            text: isMicrophone ? quick.microphone?.title ?? "" : quick.pages.info[modelData][0]
+                            iconName: isMicrophone ? quick.microphone?.iconName ?? "" : quick.pages.info[modelData][1]
+                            opensPage: !isMicrophone
+                            onClicked: isMicrophone ? quick.microphone.toggle() : quick.openSetting(modelData)
+                        }
+                    }
+                }
+            }
+            Page {
+                number: 2
+                SettingPage {
+                    id: setting
+                    anchors.fill: parent
+                    pages: quick.pages
+                    onDismissed: quick.done()
+                }
+            }
+        }
+    }
+}

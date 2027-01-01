@@ -1,0 +1,32 @@
+// SPDX-License-Identifier: LGPL-2.0-or-later
+// Un icono de la bandeja del panel, con su descripción al pasar el cursor.
+import QtQuick
+import QtQuick.Layouts
+import org.kde.kirigami as Kirigami
+import org.kde.plasma.core as PlasmaCore
+import org.kde.plasma.plasmoid
+
+PlasmaCore.ToolTipArea {
+    id: trayIcon
+
+    property bool vertical: false
+    property int iconSize: Kirigami.Units.iconSizes.smallMedium
+    property var source
+    property bool highlighted: false
+    readonly property int cell: iconSize + Plasmoid.configuration.traySpacing * 2
+
+    implicitWidth: cell
+    implicitHeight: cell
+    Layout.fillWidth: vertical
+    Layout.fillHeight: !vertical
+    textFormat: Text.PlainText
+
+    Kirigami.Icon {
+        anchors.centerIn: parent
+        width: trayIcon.iconSize
+        height: trayIcon.iconSize
+        roundToIconSize: false
+        source: trayIcon.source
+        active: trayIcon.highlighted
+    }
+}

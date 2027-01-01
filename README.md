@@ -1,0 +1,65 @@
+# System Panel
+
+Plasmoide para KDE Plasma 6 que abre un panel de control a pantalla completa: menú de aplicaciones, ajustes rápidos y monitor del sistema. Toma los colores, los iconos y la fuente del tema que tengas puesto.
+
+## Qué incluye
+
+- **Aplicaciones:** favoritas, categorías y búsqueda de aplicaciones, archivos, ajustes y cálculos. Clic derecho para agregar o quitar favoritas.
+- **Ajustes rápidos:** Wi-Fi, Bluetooth, No molestar, luz nocturna, mantener activo, perfil de energía, volumen y brillo. Clic derecho en una tarjeta abre su página en Preferencias del sistema, y la flecha abre el ajuste completo ahí mismo.
+- **Más ajustes:** la segunda pestaña de ajustes rápidos. Redes, sonido, pantalla, notificaciones, portapapeles, discos, cajas fuertes, KDE Connect y otros, con los mismos controles que la bandeja de KDE y sin salir de la ventana.
+- **Música:** portada, avance y controles de lo que suene en cualquier reproductor o navegador compatible con MPRIS.
+- **Monitor del sistema:** CPU con temperatura, memoria, discos, batería y tráfico de red del último minuto.
+- **Bandeja en el panel:** junto al icono salen los ajustes activos (No molestar, mantener activo, luz nocturna, perfil de energía, Bluetooth, batería, Wi-Fi y volumen) y los iconos de las aplicaciones abiertas. Los ajustes solo informan y un clic abre la ventana; en las aplicaciones, clic izquierdo las abre y clic derecho muestra su menú.
+- **Barra superior:** usuario, hora, fecha, Preferencias y el menú de energía y sesión.
+
+Cada control aparece solo si el equipo lo tiene. Los sensores se leen únicamente con el panel abierto.
+
+## Instalar
+
+```bash
+./instalar.sh
+```
+
+Guarda una copia de la versión anterior, conserva tu configuración y la carpeta `.git` si existe y reinicia Plasma. Para regresar a la versión anterior, usa `./volver.sh`.
+
+Si es la primera vez: clic derecho en el panel, **Añadir o gestionar elementos gráficos**, y busca *System Panel*.
+
+## Teclado
+
+| Tecla | Acción |
+|---|---|
+| Cualquier letra | Busca |
+| Flecha abajo | Pasa del buscador a la cuadrícula |
+| Intro | Abre lo seleccionado |
+| Escape | Cierra el menú o el ajuste abierto, luego la búsqueda y luego el panel |
+
+## Personalizar
+
+Clic derecho en el icono, **Configurar System Panel**:
+
+- **Ventana:** icono del panel, tamaño y columnas de las aplicaciones, lado de los ajustes, opacidad, esquinas, animaciones y qué sale en la barra superior.
+- **Ajustes rápidos:** qué botones, deslizadores y páginas de «Más ajustes» se ven y en qué orden, y si sale la música.
+- **Monitor del sistema:** qué medidores se ven y cada cuánto se actualizan.
+- **Iconos del panel:** tamaño, separación, orden de los ajustes y aplicaciones visibles.
+
+Cada página tiene **Restaurar valores**. El atajo de teclado se pone en la página de atajos.
+
+## Código
+
+| Archivo | Contenido |
+|---|---|
+| `contents/ui/main.qml` | Icono del panel y bandeja |
+| `contents/ui/Controls.qml` | Estado de los ajustes, compartido por la ventana y la bandeja |
+| `contents/ui/AppTray.qml`, `AppMenu.qml` | Iconos de aplicaciones abiertas y sus menús |
+| `contents/ui/Dashboard.qml` | Ventana completa y distribución |
+| `contents/ui/AppLauncher.qml` | Menú de aplicaciones |
+| `contents/ui/QuickSettings.qml` | Ajustes rápidos |
+| `contents/ui/KdePages.qml`, `SettingPage.qml` | Ajustes de KDE que se abren dentro de la ventana |
+| `contents/ui/controls/MediaCard.qml` | Reproductor de música |
+| `contents/ui/SystemMonitor.qml` | Monitor del sistema |
+| `contents/ui/Config*.qml` | Páginas de configuración |
+| `contents/ui/controls/` | Un archivo por control; si falta un componente de Plasma, solo desaparece ese control |
+| `po/` | Traducciones; `po/actualizar.sh` las regenera |
+| `prototipo/` | Prototipo HTML original |
+
+Requiere Plasma 6. Licencia LGPL-2.0-or-later.

@@ -1,0 +1,582 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the System Panel package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: System Panel\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-01 00:49+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+
+#: contents/config/config.qml:7
+msgid "Window"
+msgstr ""
+
+#: contents/config/config.qml:12 contents/ui/QuickSettings.qml:78
+#: contents/ui/QuickSettings.qml:83
+msgid "Quick settings"
+msgstr ""
+
+#: contents/config/config.qml:17 contents/ui/SystemMonitor.qml:62
+msgid "System monitor"
+msgstr ""
+
+#: contents/config/config.qml:22
+msgid "Panel icons"
+msgstr ""
+
+#: contents/ui/AppLauncher.qml:93
+msgid "Search applications, files and settings"
+msgstr ""
+
+#: contents/ui/AppLauncher.qml:129 contents/ui/ConfigGeneral.qml:46
+msgid "Favorites"
+msgstr ""
+
+#: contents/ui/AppLauncher.qml:136
+msgid "All"
+msgstr ""
+
+#: contents/ui/AppLauncher.qml:216
+msgid "No results for “%1”"
+msgstr ""
+
+#: contents/ui/AppLauncher.qml:216
+msgid "No favorites yet"
+msgstr ""
+
+#: contents/ui/AppLauncher.qml:217
+msgid "Right-click any application to add it here."
+msgstr ""
+
+#: contents/ui/AppLauncher.qml:246
+msgid "Remove from Favorites"
+msgstr ""
+
+#: contents/ui/AppLauncher.qml:246
+msgid "Add to Favorites"
+msgstr ""
+
+#: contents/ui/ConfigApps.qml:56
+msgid "%1 (closed)"
+msgstr ""
+
+#: contents/ui/ConfigApps.qml:61
+msgid "No running application has an icon."
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml:34
+msgid "Panel icon:"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml:36
+msgid "Choose…"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml:42 contents/ui/ConfigTray.qml:67
+msgid "Applications"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml:45
+msgid "When opened, show:"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml:46
+msgid "All applications"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml:51 contents/ui/ConfigTray.qml:22
+msgid "Icon size:"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml:55 contents/ui/ConfigTray.qml:24
+msgctxt "icon size"
+msgid "Small"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml:56 contents/ui/ConfigTray.qml:25
+msgctxt "icon size"
+msgid "Medium"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml:57 contents/ui/ConfigTray.qml:26
+msgctxt "icon size"
+msgid "Large"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml:58 contents/ui/ConfigTray.qml:27
+msgctxt "icon size"
+msgid "Very large"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml:65
+msgid "Columns:"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml:72
+msgid "Appearance"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml:75
+msgid "Settings and monitor:"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml:76
+msgid "On the right"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml:76
+msgid "On the left"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml:82
+#, javascript-format
+msgid "Background opacity: %1%"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml:91
+#, javascript-format
+msgid "Rounded corners: %1%"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml:100
+msgid "Use animations"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml:105
+msgid "Top bar"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml:107 contents/ui/ConfigMonitor.qml:17
+msgid "Show:"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml:107
+msgid "User"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml:108
+msgid "Time"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml:109
+msgid "Date"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml:110
+msgid "System Settings button"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml:111
+msgid "Power button"
+msgstr ""
+
+#: contents/ui/ConfigMonitor.qml:17 contents/ui/SystemMonitor.qml:88
+msgid "CPU"
+msgstr ""
+
+#: contents/ui/ConfigMonitor.qml:18 contents/ui/SystemMonitor.qml:98
+msgid "Memory"
+msgstr ""
+
+#: contents/ui/ConfigMonitor.qml:19 contents/ui/SystemMonitor.qml:109
+msgid "Disks"
+msgstr ""
+
+#: contents/ui/ConfigMonitor.qml:20 contents/ui/ConfigOrder.qml:25
+#: contents/ui/controls/BatteryStatus.qml:14
+msgid "Battery"
+msgstr ""
+
+#: contents/ui/ConfigMonitor.qml:21 contents/ui/NetworkGraph.qml:47
+msgid "Network"
+msgstr ""
+
+#: contents/ui/ConfigMonitor.qml:24
+msgid "Update every:"
+msgstr ""
+
+#: contents/ui/ConfigMonitor.qml:27
+msgid "%1 second"
+msgid_plural "%1 seconds"
+msgstr[0] ""
+msgstr[1] ""
+
+#: contents/ui/ConfigOrder.qml:19 contents/ui/controls/WifiControl.qml:9
+msgid "Wi-Fi"
+msgstr ""
+
+#: contents/ui/ConfigOrder.qml:20 contents/ui/KdePageNames.qml:8
+#: contents/ui/controls/BluetoothControl.qml:10
+msgid "Bluetooth"
+msgstr ""
+
+#: contents/ui/ConfigOrder.qml:21
+#: contents/ui/controls/DoNotDisturbControl.qml:12
+msgid "Do Not Disturb"
+msgstr ""
+
+#: contents/ui/ConfigOrder.qml:22 contents/ui/controls/NightLightControl.qml:13
+msgid "Night Light"
+msgstr ""
+
+#: contents/ui/ConfigOrder.qml:23 contents/ui/controls/AwakeControl.qml:14
+msgid "Keep Awake"
+msgstr ""
+
+#: contents/ui/ConfigOrder.qml:24
+#: contents/ui/controls/PowerProfileControl.qml:15
+msgid "Power Profile"
+msgstr ""
+
+#: contents/ui/ConfigOrder.qml:26 contents/ui/ConfigQuickSettings.qml:26
+#: contents/ui/controls/VolumeStatus.qml:14
+msgid "Volume"
+msgstr ""
+
+#: contents/ui/ConfigOrder.qml:27
+msgid "Microphone"
+msgstr ""
+
+#: contents/ui/ConfigOrder.qml:63
+msgid "Move %1 up"
+msgstr ""
+
+#: contents/ui/ConfigOrder.qml:72
+msgid "Move %1 down"
+msgstr ""
+
+#: contents/ui/ConfigPage.qml:16
+msgid "Restore defaults"
+msgstr ""
+
+#: contents/ui/ConfigQuickSettings.qml:19
+msgid "Buttons:"
+msgstr ""
+
+#: contents/ui/ConfigQuickSettings.qml:25
+msgid "Music:"
+msgstr ""
+
+#: contents/ui/ConfigQuickSettings.qml:25
+msgid "Show what is playing"
+msgstr ""
+
+#: contents/ui/ConfigQuickSettings.qml:26
+msgid "Sliders:"
+msgstr ""
+
+#: contents/ui/ConfigQuickSettings.qml:27
+#: contents/ui/controls/BrightnessSliders.qml:26
+msgid "Brightness"
+msgstr ""
+
+#: contents/ui/ConfigQuickSettings.qml:29
+msgid "More settings:"
+msgstr ""
+
+#: contents/ui/ConfigTray.qml:35
+msgid "Space between icons: %1 px"
+msgstr ""
+
+#: contents/ui/ConfigTray.qml:45
+msgid "Settings"
+msgstr ""
+
+#: contents/ui/ConfigTray.qml:49
+msgid "Show active settings"
+msgstr ""
+
+#: contents/ui/ConfigTray.qml:54
+msgid "Also show the ones that are off, dimmed"
+msgstr ""
+
+#: contents/ui/ConfigTray.qml:58
+msgid "Icons:"
+msgstr ""
+
+#: contents/ui/ConfigTray.qml:71
+msgid "Show icons of running applications"
+msgstr ""
+
+#: contents/ui/ConfigTray.qml:75
+msgid "Visible applications:"
+msgstr ""
+
+#: contents/ui/Gauge.qml:53 contents/ui/SliderRow.qml:50
+#: contents/ui/controls/BatteryStatus.qml:16
+#: contents/ui/controls/VolumeStatus.qml:15
+#, javascript-format
+msgid "%1%"
+msgstr ""
+
+#: contents/ui/KdePageNames.qml:7
+msgid "Networks"
+msgstr ""
+
+#: contents/ui/KdePageNames.qml:9
+msgid "Sound"
+msgstr ""
+
+#: contents/ui/KdePageNames.qml:10
+msgid "Brightness and color"
+msgstr ""
+
+#: contents/ui/KdePageNames.qml:11
+msgid "Display configuration"
+msgstr ""
+
+#: contents/ui/KdePageNames.qml:12
+msgid "Power and battery"
+msgstr ""
+
+#: contents/ui/KdePageNames.qml:13
+msgid "Notifications"
+msgstr ""
+
+#: contents/ui/KdePageNames.qml:14
+msgid "Clipboard"
+msgstr ""
+
+#: contents/ui/KdePageNames.qml:15
+msgid "Disks and devices"
+msgstr ""
+
+#: contents/ui/KdePageNames.qml:16
+msgid "Disk quota"
+msgstr ""
+
+#: contents/ui/KdePageNames.qml:17
+msgid "Vaults"
+msgstr ""
+
+#: contents/ui/KdePageNames.qml:18
+msgid "Input method"
+msgstr ""
+
+#: contents/ui/KdePageNames.qml:19
+msgid "Media player"
+msgstr ""
+
+#: contents/ui/KdePageNames.qml:20
+msgid "KDE Connect"
+msgstr ""
+
+#: contents/ui/NetworkGraph.qml:33
+msgctxt "Download/Upload, then a speed"
+msgid "%1 %2/s"
+msgstr ""
+
+#: contents/ui/NetworkGraph.qml:48
+msgid "Down"
+msgstr ""
+
+#: contents/ui/NetworkGraph.qml:49
+msgid "Up"
+msgstr ""
+
+#: contents/ui/QuickSettings.qml:90
+msgid "More settings"
+msgstr ""
+
+#: contents/ui/QuickSettings.qml:97
+msgid "Back"
+msgstr ""
+
+#: contents/ui/QuickSettings.qml:111
+msgid "Configure…"
+msgstr ""
+
+#: contents/ui/SystemMonitor.qml:91
+msgid "%1 °C"
+msgstr ""
+
+#: contents/ui/SystemMonitor.qml:101
+msgctxt "used of total"
+msgid "%1 of %2"
+msgstr ""
+
+#: contents/ui/SystemMonitor.qml:112
+msgid "%1 free of %2"
+msgstr ""
+
+#: contents/ui/ToggleCard.qml:92
+msgid "More options for %1"
+msgstr ""
+
+#: contents/ui/TopBar.qml:63
+msgid "System Settings"
+msgstr ""
+
+#: contents/ui/controls/AwakeControl.qml:15
+msgid "Screen stays on"
+msgstr ""
+
+#: contents/ui/controls/AwakeControl.qml:15
+#: contents/ui/controls/BluetoothControl.qml:13
+#: contents/ui/controls/DoNotDisturbControl.qml:13
+#: contents/ui/controls/WifiControl.qml:10
+msgid "Off"
+msgstr ""
+
+#: contents/ui/controls/AwakeControl.qml:38 contents/ui/main.qml:19
+msgid "System Panel"
+msgstr ""
+
+#: contents/ui/controls/AwakeControl.qml:38
+msgid "Keep Awake is on"
+msgstr ""
+
+#: contents/ui/controls/BatteryStatus.qml:18
+msgid "%1, full"
+msgstr ""
+
+#: contents/ui/controls/BatteryStatus.qml:22
+msgid "%1, full in %2 h"
+msgstr ""
+
+#: contents/ui/controls/BatteryStatus.qml:22
+msgid "%1, %2 h left"
+msgstr ""
+
+#: contents/ui/controls/BatteryStatus.qml:24
+msgid "%1, charging"
+msgstr ""
+
+#: contents/ui/controls/BluetoothControl.qml:16
+#: contents/ui/controls/DoNotDisturbControl.qml:13
+#: contents/ui/controls/NightLightControl.qml:14
+msgid "On"
+msgstr ""
+
+#: contents/ui/controls/BluetoothControl.qml:18
+msgid "%1 device"
+msgid_plural "%1 devices"
+msgstr[0] ""
+msgstr[1] ""
+
+#: contents/ui/controls/MediaCard.qml:155
+msgid "Not playing"
+msgstr ""
+
+#: contents/ui/controls/MediaCard.qml:178
+msgid "Switch player"
+msgstr ""
+
+#: contents/ui/controls/MediaCard.qml:238
+msgid "Position"
+msgstr ""
+
+#: contents/ui/controls/MediaCard.qml:282
+msgid "Shuffle"
+msgstr ""
+
+#: contents/ui/controls/MediaCard.qml:290
+msgid "Previous track"
+msgstr ""
+
+#: contents/ui/controls/MediaCard.qml:297
+msgid "Pause"
+msgstr ""
+
+#: contents/ui/controls/MediaCard.qml:297
+msgid "Play"
+msgstr ""
+
+#: contents/ui/controls/MediaCard.qml:322
+msgid "Next track"
+msgstr ""
+
+#: contents/ui/controls/MediaCard.qml:332
+msgid "Repeat track"
+msgstr ""
+
+#: contents/ui/controls/MediaCard.qml:332
+msgid "Repeat"
+msgstr ""
+
+#: contents/ui/controls/MicrophoneControl.qml:10
+msgid "Mute microphone"
+msgstr ""
+
+#: contents/ui/controls/MicrophoneControl.qml:10
+msgid "Unmute microphone"
+msgstr ""
+
+#: contents/ui/controls/NightLightControl.qml:14
+msgid "Not set up"
+msgstr ""
+
+#: contents/ui/controls/NightLightControl.qml:14
+msgid "Paused"
+msgstr ""
+
+#: contents/ui/controls/OpenMonitorButton.qml:9
+msgid "Open System Monitor"
+msgstr ""
+
+#: contents/ui/controls/PowerButton.qml:17
+msgid "Power and session"
+msgstr ""
+
+#: contents/ui/controls/PowerButton.qml:29
+msgid "Lock"
+msgstr ""
+
+#: contents/ui/controls/PowerButton.qml:30
+msgid "Sleep"
+msgstr ""
+
+#: contents/ui/controls/PowerButton.qml:31
+msgid "Log Out"
+msgstr ""
+
+#: contents/ui/controls/PowerButton.qml:32
+msgid "Restart"
+msgstr ""
+
+#: contents/ui/controls/PowerButton.qml:33
+msgid "Shut Down"
+msgstr ""
+
+#: contents/ui/controls/PowerProfileControl.qml:16
+msgid "Performance"
+msgstr ""
+
+#: contents/ui/controls/PowerProfileControl.qml:17
+msgid "Power Saver"
+msgstr ""
+
+#: contents/ui/controls/PowerProfileControl.qml:18
+msgid "Balanced"
+msgstr ""
+
+#: contents/ui/controls/VolumeSlider.qml:9
+msgid "Unmute"
+msgstr ""
+
+#: contents/ui/controls/VolumeSlider.qml:9
+msgid "Mute"
+msgstr ""
+
+#: contents/ui/controls/VolumeStatus.qml:15
+msgid "Muted"
+msgstr ""
+
+#: contents/ui/controls/WifiControl.qml:10
+msgid "Not connected"
+msgstr ""
+
+#: contents/ui/main.qml:20
+msgid "Applications, quick settings and system monitor"
+msgstr ""

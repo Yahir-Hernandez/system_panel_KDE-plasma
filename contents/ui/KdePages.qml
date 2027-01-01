@@ -1,0 +1,42 @@
+// SPDX-License-Identifier: LGPL-2.0-or-later
+//
+// Ajustes de KDE (redes, Bluetooth, pantalla...). Son los mismos elementos que
+// muestra la bandeja del sistema: el panel es un contenedor de Plasma, igual
+// que ella, y crea cada uno la primera vez que se abre.
+import QtQuick
+import org.kde.draganddrop as DragDrop
+import org.kde.plasma.plasmoid
+
+Item {
+    id: pages
+
+    required property ContainmentItem host
+
+    readonly property var info: names.info
+    KdePageNames { id: names }
+
+    signal added(string id)
+
+    visible: false
+
+    function find(id: string): Item {
+        const applet = Array.from(Plasmoid.applets).find(applet => applet.pluginName === id);
+        return applet ? host.itemFor(applet) : null;
+    }
+
+    // Plasma solo deja crear elementos desde QML como si se soltaran encima.
+    function create(id: string): void {
+        source.mimeData.setData("text/x-plasmoidservicename", id);
+        host.processMimeData(source.mimeData, 0, 0);
+    }
+
+    DragDrop.DragArea { id: source; enabled: false }
+
+    Connections {
+        target: Plasmoid
+        function onAppletAdded(applet: var): void {
+            // Su pieza visual termina de crearse después de esta señal.
+            Qt.callLater(() => pages.added(applet.pluginName));
+        }
+    }
+}
