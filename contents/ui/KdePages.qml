@@ -15,6 +15,19 @@ Item {
     readonly property var info: names.info
     KdePageNames { id: names }
 
+    // La ventana pequeña que abre cada icono del panel
+    readonly property var related: ({
+        WifiControl: "org.kde.plasma.networkmanagement",
+        BluetoothControl: "org.kde.plasma.bluetooth",
+        DoNotDisturbControl: "org.kde.plasma.notifications",
+        NightLightControl: "org.kde.plasma.brightness",
+        AwakeControl: "org.kde.plasma.battery",
+        PowerProfileControl: "org.kde.plasma.battery",
+        BatteryStatus: "org.kde.plasma.battery",
+        BrightnessStatus: "org.kde.plasma.brightness",
+        VolumeStatus: "org.kde.plasma.volume"
+    })
+
     signal added(string id)
     // El que está a la vista, en la ventana completa o en la pequeña
     property string shown: ""

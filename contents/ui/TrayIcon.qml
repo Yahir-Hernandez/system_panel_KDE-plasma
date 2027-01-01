@@ -15,6 +15,8 @@ PlasmaCore.ToolTipArea {
     property bool highlighted: false
     // Cantidad sobre el icono, por ejemplo avisos sin leer
     property int badge: 0
+    // Punto que indica que algo del icono está activo
+    property bool mark: false
     readonly property int cell: iconSize + Plasmoid.configuration.traySpacing * 2
 
     implicitWidth: cell
@@ -31,6 +33,14 @@ PlasmaCore.ToolTipArea {
         source: trayIcon.source
         active: trayIcon.highlighted
 
+        Rectangle {
+            anchors { right: parent.right; bottom: parent.bottom; margins: -height * 0.3 }
+            visible: trayIcon.mark
+            width: Math.max(6, Math.round(parent.height * 0.32))
+            height: width
+            radius: height / 2
+            color: Kirigami.Theme.highlightColor
+        }
         Rectangle {
             anchors { right: parent.right; top: parent.top; margins: -height * 0.25 }
             visible: trayIcon.badge > 0

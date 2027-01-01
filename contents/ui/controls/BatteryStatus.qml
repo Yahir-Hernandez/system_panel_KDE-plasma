@@ -6,6 +6,7 @@ import org.kde.plasma.private.battery
 Item {
     readonly property bool charging: battery.state === BatteryControlModel.Charging
     readonly property int percent: battery.percent
+    readonly property bool pluggedIn: battery.pluggedIn
     readonly property real remaining: Number(battery.smoothedRemainingMsec)
 
     readonly property bool available: battery.hasInternalBatteries
@@ -15,6 +16,8 @@ Item {
     property Item controls: null
     readonly property Item related: controls?.backends.AwakeControl ?? null
     readonly property string middleHint: related?.available ? related.middleHint : ""
+    readonly property bool mark: related?.active ?? false
+    readonly property string note: mark ? i18n("The computer stays awake") : ""
     function middleClick(): void {
         if (related?.available) {
             related.middleClick();
