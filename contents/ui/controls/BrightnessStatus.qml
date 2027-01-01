@@ -7,6 +7,15 @@ Item {
     readonly property bool available: control.isBrightnessAvailable && screens.count > 0
     readonly property bool active: available
     readonly property string iconName: "brightness-high-symbolic"
+    // Como en KDE, el clic central de este icono controla la luz nocturna.
+    property Item controls: null
+    readonly property Item related: controls?.backends.NightLightControl ?? null
+    readonly property string middleHint: related?.available ? related.middleHint : ""
+    function middleClick(): void {
+        if (related?.available) {
+            related.middleClick();
+        }
+    }
     readonly property string title: i18n("Brightness")
     readonly property string status: {
         const lines = [];

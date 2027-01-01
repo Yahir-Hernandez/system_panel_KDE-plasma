@@ -11,7 +11,7 @@
         "Id": "com.github.yahir.systempanel",
         "License": "LGPL-2.0-or-later",
         "Name": "System Panel",
-        "Version": "2.5.0",
+        "Version": "2.6.0",
         "Website": "https://github.com/Yahir-Hernandez/com.github.yahir.systempanel"
     },
     "X-Plasma-API-Minimum-Version": "6.0",

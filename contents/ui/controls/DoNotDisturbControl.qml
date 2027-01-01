@@ -12,6 +12,8 @@ Item {
     readonly property string title: i18n("Do Not Disturb")
     readonly property string status: active ? i18n("On") : i18n("Off")
     readonly property string kcm: "kcm_notifications"
+    readonly property string middleHint: active ? i18n("Middle-click to turn off Do Not Disturb") : i18n("Middle-click to turn on Do Not Disturb")
+    function middleClick(): void { toggle(); }
 
     function toggle(): void {
         if (active) {

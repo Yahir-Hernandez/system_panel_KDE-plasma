@@ -14,6 +14,9 @@ Item {
     readonly property string title: i18n("Volume")
     readonly property string status: muted ? i18n("Muted") : i18n("%1%", level)
     readonly property string wheelHint: i18n("Scroll to adjust volume")
+    readonly property string middleHint: muted ? i18n("Middle-click to unmute") : i18n("Middle-click to mute")
+
+    function middleClick(): void { GlobalService.globalMuteSinks(); }
 
     // Las acciones de las teclas de volumen: respetan el paso y el máximo
     // elegidos en Preferencias del sistema y muestran el mismo aviso.

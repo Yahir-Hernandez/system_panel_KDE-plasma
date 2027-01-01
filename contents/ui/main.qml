@@ -35,6 +35,7 @@ ContainmentItem {
             }
             dashboard = component.createObject(root, { applet: root, controls: controls, pages: pages, visualParent: root });
         }
+        popup.close();
         dashboard.toggle();
     }
 
@@ -52,6 +53,39 @@ ContainmentItem {
     Controls { id: controls }
     KdePages { id: pages; host: root }
 
+    // Portapapeles y notificaciones son los de KDE, en su propia ventana pequeña.
+    readonly property var trayItems: Plasmoid.configuration.showActiveSettings ? Array.from(Plasmoid.configuration.trayItems) : []
+    readonly property var kdeIcons: ({ [clipboard.name]: clipboard, [notifications.name]: notifications })
+    AppletStatus {
+        id: clipboard
+        name: "org.kde.plasma.clipboard"
+        pages: pages
+        wanted: root.trayItems.includes(name)
+        fallback: root.mainIcon
+        onOpenRequested: root.openPopup(name)
+    }
+    AppletStatus {
+        id: notifications
+        name: "org.kde.plasma.notifications"
+        pages: pages
+        wanted: root.trayItems.includes(name)
+        badge: applet?.unreadCount ?? 0
+        fallback: root.mainIcon
+        onOpenRequested: root.openPopup(name)
+        function middleClick(): void { controls.backends.DoNotDisturbControl?.toggle(); }
+    }
+    property Item iconRow: null
+    TrayPopup {
+        id: popup
+        pages: pages
+    }
+    function openPopup(name: string): void {
+        const icon = Array.from(iconRow?.children ?? []).find(item => item.modelData === name && item.visible);
+        if (icon && !(dashboard && dashboard.visible)) {
+            popup.open(name, icon);
+        }
+    }
+
     property Item mainIcon: null
     property bool mainIconHovered: false
     Loader {
@@ -61,7 +95,7 @@ ContainmentItem {
         // Desde un archivo aparte: si le falta algo al equipo, solo desaparece la isla.
         onWantedChanged: wanted ? setSource("Island.qml", { controls: controls, widget: root.mainIcon }) : setSource("")
         Binding { target: islandLoader.item; property: "widgetHovered"; value: root.mainIconHovered; when: islandLoader.item !== null }
-        Binding { target: islandLoader.item; property: "blocked"; value: root.dashboard !== null && root.dashboard.visible; when: islandLoader.item !== null }
+        Binding { target: islandLoader.item; property: "blocked"; value: popup.visible || (root.dashboard !== null && root.dashboard.visible); when: islandLoader.item !== null }
     }
 
     Component {
@@ -95,6 +129,7 @@ ContainmentItem {
 
             GridLayout {
                 id: tray
+                Component.onCompleted: root.iconRow = this
                 visible: parent.trayVisible
                 anchors { left: parent.left; top: parent.top }
                 width: parent.vertical ? parent.width : implicitWidth
@@ -117,22 +152,59 @@ ContainmentItem {
                 }
                 property Item appTray: null
 
-                // Informan, y un clic en cualquiera abre la ventana. La rueda sobre el
-                // volumen o el brillo los ajusta, como en la bandeja de KDE.
+                // Informan, y un clic abre la ventana, o la lista del portapapeles y las
+                // notificaciones. La rueda y el clic central hacen lo mismo que en KDE.
                 Repeater {
-                    model: Plasmoid.configuration.showActiveSettings ? Array.from(Plasmoid.configuration.trayItems) : []
+                    model: root.trayItems
                     TrayIcon {
+                        id: icon
                         required property string modelData
-                        readonly property Item backend: controls.backends[modelData] ?? null
+                        readonly property Item backend: controls.backends[modelData] ?? root.kdeIcons[modelData] ?? null
                         readonly property bool on: backend !== null && backend.active
-                        visible: backend !== null && backend.available && (on || Plasmoid.configuration.trayShowInactive)
-                        opacity: on ? 1 : 0.45
+                        readonly property bool opensPopup: root.kdeIcons[modelData] !== undefined
+                        // Apagado desde aquí con el clic central: se queda a la vista para volver a encenderlo.
+                        property bool kept: false
+                        // El icono de notificaciones ya indica No molestar.
+                        readonly property bool repeated: modelData === "DoNotDisturbControl" && root.trayItems.includes(notifications.name)
+                        visible: backend !== null && backend.available && !repeated && (on || kept || (backend.pinned ?? false) || Plasmoid.configuration.trayShowInactive)
+                        opacity: on || (backend?.pinned ?? false) ? 1 : 0.45
                         vertical: iconArea.vertical
                         iconSize: iconArea.iconSize
                         source: backend?.iconName ?? ""
                         mainText: backend?.title ?? ""
-                        subText: [backend?.status, backend?.wheelHint].filter(Boolean).join("\n")
+                        subText: [backend?.status, backend?.wheelHint, backend?.middleHint].filter(Boolean).join("\n")
 
+                        badge: backend?.badge ?? 0
+
+                        Component.onCompleted: if (opensPopup) backend.icon = icon
+                        Component.onDestruction: if (root.kdeIcons[modelData]?.icon === icon) root.kdeIcons[modelData].icon = null
+
+                        highlighted: opensPopup && (mouse.containsMouse || (popup.visible && popup.current === modelData))
+                        active: !(opensPopup && popup.visible)
+                        Accessible.role: Accessible.Button
+                        Accessible.name: mainText
+                        Accessible.onPressAction: opensPopup ? popup.open(modelData, icon) : root.toggleDashboard()
+
+                        MouseArea {
+                            id: mouse
+                            property bool wasOpen: false
+                            anchors.fill: parent
+                            hoverEnabled: icon.opensPopup
+                            acceptedButtons: (icon.opensPopup ? Qt.LeftButton : Qt.NoButton) | (icon.backend?.middleClick ? Qt.MiddleButton : Qt.NoButton)
+                            // Al hacer clic, la ventana pequeña ya pudo cerrarse sola.
+                            onPressed: wasOpen = popup.visible && popup.current === icon.modelData
+                            onClicked: event => {
+                                if (event.button === Qt.MiddleButton) {
+                                    icon.kept = true;
+                                    icon.backend.middleClick();
+                                } else if (wasOpen) {
+                                    popup.close();
+                                } else {
+                                    icon.hideImmediately();
+                                    popup.open(icon.modelData, icon);
+                                }
+                            }
+                        }
                         WheelHandler {
                             enabled: parent.backend?.wheelHint !== undefined
                             acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad

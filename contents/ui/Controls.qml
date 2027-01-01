@@ -20,7 +20,12 @@ Item {
         Loader {
             required property string modelData
             source: "controls/" + modelData + ".qml"
-            onLoaded: controls.backends = Object.assign({}, controls.backends, { [modelData]: item })
+            onLoaded: {
+                if ("controls" in item) {
+                    item.controls = controls;
+                }
+                controls.backends = Object.assign({}, controls.backends, { [modelData]: item });
+            }
         }
     }
 }

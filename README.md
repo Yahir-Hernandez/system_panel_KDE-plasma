@@ -9,7 +9,7 @@ Plasmoide para KDE Plasma 6 que abre un panel de control a pantalla completa: me
 - **Más ajustes:** la segunda pestaña de ajustes rápidos. Redes, sonido, pantalla, notificaciones, portapapeles, discos, cajas fuertes, KDE Connect y otros, con los mismos controles que la bandeja de KDE y sin salir de la ventana.
 - **Música:** portada, avance y controles de lo que suene en cualquier reproductor o navegador compatible con MPRIS.
 - **Monitor del sistema:** CPU con temperatura, memoria, discos, batería y tráfico de red del último minuto.
-- **Bandeja en el panel:** junto al icono salen los ajustes activos (No molestar, mantener activo, luz nocturna, perfil de energía, Bluetooth, batería, Wi-Fi, brillo y volumen) y los iconos de las aplicaciones abiertas. Un clic en los ajustes abre la ventana, y la rueda del ratón sobre el volumen o el brillo los sube y baja; en las aplicaciones, clic izquierdo las abre y clic derecho muestra su menú.
+- **Bandeja en el panel:** junto al icono salen el portapapeles, las notificaciones con su contador, los ajustes activos (No molestar, mantener activo, luz nocturna, perfil de energía, Bluetooth, batería, Wi-Fi, brillo y volumen) y los iconos de las aplicaciones abiertas. Un clic en el portapapeles o en las notificaciones abre su historial en una ventana pequeña; en los demás ajustes abre la ventana completa. La rueda del ratón sobre el volumen o el brillo los sube y baja, y el clic central hace lo mismo que en KDE: silenciar, modo avión, apagar el Bluetooth, No molestar, mantener activo (batería) y pausar la luz nocturna (brillo). Con esto puedes quitar la bandeja de KDE; en las aplicaciones, clic izquierdo las abre y clic derecho muestra su menú.
 - **Isla dinámica:** una ventana pequeña pegada al panel que avisa al cambiar de canción, de red Wi-Fi o de Bluetooth. Con el cursor encima, o sobre el icono de System Panel, crece y muestra los controles de música, Wi-Fi, Bluetooth y volumen. No sale con No molestar encendido.
 - **Barra superior:** usuario, hora, fecha, Preferencias y el menú de energía y sesión.
 
@@ -53,6 +53,7 @@ Cada página tiene **Restaurar valores**. El atajo de teclado se pone en la pág
 | `contents/ui/main.qml` | Icono del panel y bandeja |
 | `contents/ui/Controls.qml` | Estado de los ajustes, compartido por la ventana y la bandeja |
 | `contents/ui/AppTray.qml`, `AppMenu.qml` | Iconos de aplicaciones abiertas y sus menús |
+| `contents/ui/TrayPopup.qml` | Ventana pequeña del portapapeles y las notificaciones |
 | `contents/ui/Island.qml` | Isla dinámica |
 | `contents/ui/Dashboard.qml` | Ventana completa y distribución |
 | `contents/ui/AppLauncher.qml` | Menú de aplicaciones |
