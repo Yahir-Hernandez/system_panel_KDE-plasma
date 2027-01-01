@@ -16,7 +16,7 @@ ColumnLayout {
     signal edited(var selected)
 
     readonly property var names: Object.assign({
-        WifiControl: [i18n("Wi-Fi"), "network-wireless"],
+        WifiControl: [i18n("Wi-Fi"), "network-wireless-signal-excellent"],
         BluetoothControl: [i18n("Bluetooth"), "network-bluetooth"],
         DoNotDisturbControl: [i18n("Do Not Disturb"), "notifications-disabled"],
         NightLightControl: [i18n("Night Light"), "redshift-status-on"],

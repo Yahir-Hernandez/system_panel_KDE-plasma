@@ -12,8 +12,8 @@ PC3.AbstractButton {
     // Las que son un interruptor no abren una página.
     property bool opensPage: true
 
-    implicitHeight: Kirigami.Units.gridUnit * 2.5
-    padding: Kirigami.Units.gridUnit * 0.5
+    implicitHeight: Kirigami.Units.gridUnit * 2
+    padding: Kirigami.Units.gridUnit * 0.4
 
     background: Rectangle {
         radius: Kirigami.Units.gridUnit * 0.6 * Plasmoid.configuration.cornerRoundness / 100
@@ -32,8 +32,8 @@ PC3.AbstractButton {
             Layout.fillWidth: true
             text: tile.text
             elide: Text.ElideRight
-            maximumLineCount: 2
-            wrapMode: Text.Wrap
+            fontSizeMode: Text.HorizontalFit
+            minimumPointSize: Math.max(7, Kirigami.Theme.smallFont.pointSize * 0.85)
         }
         Kirigami.Icon {
             visible: tile.opensPage

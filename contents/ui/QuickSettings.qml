@@ -60,7 +60,8 @@ Panel {
         page = 0;
     }
 
-    implicitHeight: header.height + body.implicitHeight + Kirigami.Units.gridUnit * 2.75
+    readonly property real pad: Kirigami.Units.gridUnit * 0.75
+    implicitHeight: header.height + body.implicitHeight + pad * 3
     clip: true
 
     // Se carga con la primera apertura de la ventana, no con Plasma.
@@ -68,8 +69,8 @@ Panel {
 
     RowLayout {
         id: header
-        anchors { left: parent.left; right: parent.right; top: parent.top; margins: Kirigami.Units.gridUnit }
-        height: Kirigami.Units.gridUnit * 1.9
+        anchors { left: parent.left; right: parent.right; top: parent.top; margins: quick.pad }
+        height: Kirigami.Units.gridUnit * 1.7
         spacing: Kirigami.Units.smallSpacing
 
         SectionTitle {
@@ -118,8 +119,9 @@ Panel {
 
     Item {
         id: body
-        anchors { left: parent.left; right: parent.right; top: header.bottom; bottom: parent.bottom; margins: Kirigami.Units.gridUnit; topMargin: Kirigami.Units.gridUnit * 0.75 }
-        implicitHeight: quick.page === 0 ? column.implicitHeight : quick.page === 1 ? list.implicitHeight : Kirigami.Units.gridUnit * 20
+        anchors { left: parent.left; right: parent.right; top: header.bottom; bottom: parent.bottom; margins: quick.pad }
+        // Las dos pestañas miden lo mismo: nada salta al cambiar de una a otra.
+        implicitHeight: Math.max(column.implicitHeight, quick.more.length > 0 ? list.implicitHeight : 0)
         clip: true
 
         // Deslizar con el panel táctil o el dedo cambia de pestaña.
@@ -160,7 +162,7 @@ Panel {
                 ColumnLayout {
                     id: column
                     width: parent.width
-                    spacing: Kirigami.Units.gridUnit * 0.75
+                    spacing: Kirigami.Units.gridUnit * 0.5
 
                     GridLayout {
                         visible: quick.cardsVisible
@@ -195,17 +197,26 @@ Panel {
                             function onDone(): void { quick.done(); }
                         }
                     }
-                    Loader {
-                        id: volume
+                    GridLayout {
                         Layout.fillWidth: true
-                        visible: quick.volumeVisible
-                        source: "controls/VolumeSlider.qml"
-                    }
-                    Loader {
-                        id: brightness
-                        Layout.fillWidth: true
-                        visible: quick.brightnessVisible
-                        source: "controls/BrightnessSliders.qml"
+                        visible: quick.volumeVisible || quick.brightnessVisible
+                        // Volumen y brillo comparten renglón, salvo con varias pantallas.
+                        columns: quick.volumeVisible && quick.brightnessVisible && brightness.item.count === 1 ? 2 : 1
+                        uniformCellWidths: true
+                        columnSpacing: Kirigami.Units.gridUnit * 0.5
+                        rowSpacing: columnSpacing
+                        Loader {
+                            id: volume
+                            Layout.fillWidth: true
+                            visible: quick.volumeVisible
+                            source: "controls/VolumeSlider.qml"
+                        }
+                        Loader {
+                            id: brightness
+                            Layout.fillWidth: true
+                            visible: quick.brightnessVisible
+                            source: "controls/BrightnessSliders.qml"
+                        }
                     }
                 }
             }

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: System Panel\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 00:49+0000\n"
+"POT-Creation-Date: 2027-01-01 01:12+0000\n"
 "PO-Revision-Date: 2026-12-31 17:00-0600\n"
 "Last-Translator: Yahir Hernandez\n"
 "Language-Team: Spanish\n"
@@ -16,12 +16,12 @@ msgstr ""
 msgid "Window"
 msgstr "Ventana"
 
-#: contents/config/config.qml:12 contents/ui/QuickSettings.qml:78
-#: contents/ui/QuickSettings.qml:83
+#: contents/config/config.qml:12 contents/ui/QuickSettings.qml:79
+#: contents/ui/QuickSettings.qml:84
 msgid "Quick settings"
 msgstr "Ajustes rápidos"
 
-#: contents/config/config.qml:17 contents/ui/SystemMonitor.qml:62
+#: contents/config/config.qml:17 contents/ui/SystemMonitor.qml:73
 msgid "System monitor"
 msgstr "Monitor del sistema"
 
@@ -175,15 +175,15 @@ msgstr "Botón de Preferencias del sistema"
 msgid "Power button"
 msgstr "Botón de apagado"
 
-#: contents/ui/ConfigMonitor.qml:17 contents/ui/SystemMonitor.qml:88
+#: contents/ui/ConfigMonitor.qml:17 contents/ui/SystemMonitor.qml:106
 msgid "CPU"
 msgstr "CPU"
 
-#: contents/ui/ConfigMonitor.qml:18 contents/ui/SystemMonitor.qml:98
+#: contents/ui/ConfigMonitor.qml:18 contents/ui/SystemMonitor.qml:114
 msgid "Memory"
 msgstr "Memoria"
 
-#: contents/ui/ConfigMonitor.qml:19 contents/ui/SystemMonitor.qml:109
+#: contents/ui/ConfigMonitor.qml:19 contents/ui/SystemMonitor.qml:122
 msgid "Disks"
 msgstr "Discos"
 
@@ -192,7 +192,7 @@ msgstr "Discos"
 msgid "Battery"
 msgstr "Batería"
 
-#: contents/ui/ConfigMonitor.qml:21 contents/ui/NetworkGraph.qml:47
+#: contents/ui/ConfigMonitor.qml:21 contents/ui/NetworkGraph.qml:59
 msgid "Network"
 msgstr "Red"
 
@@ -206,7 +206,7 @@ msgid_plural "%1 seconds"
 msgstr[0] "%1 segundo"
 msgstr[1] "%1 segundos"
 
-#: contents/ui/ConfigOrder.qml:19 contents/ui/controls/WifiControl.qml:9
+#: contents/ui/ConfigOrder.qml:19 contents/ui/controls/WifiControl.qml:12
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
@@ -271,7 +271,7 @@ msgid "Sliders:"
 msgstr "Deslizadores:"
 
 #: contents/ui/ConfigQuickSettings.qml:27
-#: contents/ui/controls/BrightnessSliders.qml:26
+#: contents/ui/controls/BrightnessSliders.qml:27
 msgid "Brightness"
 msgstr "Brillo"
 
@@ -307,7 +307,7 @@ msgstr "Mostrar los iconos de aplicaciones abiertas"
 msgid "Visible applications:"
 msgstr "Aplicaciones visibles:"
 
-#: contents/ui/Gauge.qml:53 contents/ui/SliderRow.qml:50
+#: contents/ui/Gauge.qml:63 contents/ui/SliderRow.qml:41
 #: contents/ui/controls/BatteryStatus.qml:16
 #: contents/ui/controls/VolumeStatus.qml:15
 #, javascript-format
@@ -366,45 +366,45 @@ msgstr "Reproductor multimedia"
 msgid "KDE Connect"
 msgstr "KDE Connect"
 
-#: contents/ui/NetworkGraph.qml:33
+#: contents/ui/NetworkGraph.qml:38
 msgctxt "Download/Upload, then a speed"
 msgid "%1 %2/s"
 msgstr "%1 %2/s"
 
-#: contents/ui/NetworkGraph.qml:48
+#: contents/ui/NetworkGraph.qml:60
 msgid "Down"
 msgstr "Bajada"
 
-#: contents/ui/NetworkGraph.qml:49
+#: contents/ui/NetworkGraph.qml:61
 msgid "Up"
 msgstr "Subida"
 
-#: contents/ui/QuickSettings.qml:90
+#: contents/ui/QuickSettings.qml:91
 msgid "More settings"
 msgstr "Más ajustes"
 
-#: contents/ui/QuickSettings.qml:97
+#: contents/ui/QuickSettings.qml:98
 msgid "Back"
 msgstr "Volver"
 
-#: contents/ui/QuickSettings.qml:111
+#: contents/ui/QuickSettings.qml:112
 msgid "Configure…"
 msgstr "Configurar…"
 
-#: contents/ui/SystemMonitor.qml:91
+#: contents/ui/SystemMonitor.qml:109
 msgid "%1 °C"
 msgstr "%1 °C"
 
-#: contents/ui/SystemMonitor.qml:101
+#: contents/ui/SystemMonitor.qml:117
 msgctxt "used of total"
 msgid "%1 of %2"
 msgstr "%1 de %2"
 
-#: contents/ui/SystemMonitor.qml:112
-msgid "%1 free of %2"
-msgstr "%1 libres de %2"
+#: contents/ui/SystemMonitor.qml:125
+msgid "%1 free"
+msgstr "%1 libres"
 
-#: contents/ui/ToggleCard.qml:92
+#: contents/ui/ToggleCard.qml:99
 msgid "More options for %1"
 msgstr "Más opciones de %1"
 
@@ -419,7 +419,7 @@ msgstr "No se apaga la pantalla"
 #: contents/ui/controls/AwakeControl.qml:15
 #: contents/ui/controls/BluetoothControl.qml:13
 #: contents/ui/controls/DoNotDisturbControl.qml:13
-#: contents/ui/controls/WifiControl.qml:10
+#: contents/ui/controls/WifiControl.qml:13
 msgid "Off"
 msgstr "Apagado"
 
@@ -447,6 +447,22 @@ msgstr "%1, quedan %2 h"
 msgid "%1, charging"
 msgstr "%1, cargando"
 
+#: contents/ui/controls/BatteryStatus.qml:30
+msgid "Full"
+msgstr "Cargada"
+
+#: contents/ui/controls/BatteryStatus.qml:34
+msgid "Full in %1 h"
+msgstr "Completa en %1 h"
+
+#: contents/ui/controls/BatteryStatus.qml:34
+msgid "%1 h left"
+msgstr "Quedan %1 h"
+
+#: contents/ui/controls/BatteryStatus.qml:36
+msgid "Charging"
+msgstr "Cargando"
+
 #: contents/ui/controls/BluetoothControl.qml:16
 #: contents/ui/controls/DoNotDisturbControl.qml:13
 #: contents/ui/controls/NightLightControl.qml:14
@@ -459,45 +475,45 @@ msgid_plural "%1 devices"
 msgstr[0] "%1 dispositivo"
 msgstr[1] "%1 dispositivos"
 
-#: contents/ui/controls/MediaCard.qml:155
+#: contents/ui/controls/MediaCard.qml:193
 msgid "Not playing"
 msgstr "Sin reproducción"
 
-#: contents/ui/controls/MediaCard.qml:178
-msgid "Switch player"
-msgstr "Cambiar de reproductor"
-
-#: contents/ui/controls/MediaCard.qml:238
-msgid "Position"
-msgstr "Posición"
-
-#: contents/ui/controls/MediaCard.qml:282
-msgid "Shuffle"
-msgstr "Aleatorio"
-
-#: contents/ui/controls/MediaCard.qml:290
+#: contents/ui/controls/MediaCard.qml:216
 msgid "Previous track"
 msgstr "Pista anterior"
 
-#: contents/ui/controls/MediaCard.qml:297
+#: contents/ui/controls/MediaCard.qml:222
 msgid "Pause"
 msgstr "Pausar"
 
-#: contents/ui/controls/MediaCard.qml:297
+#: contents/ui/controls/MediaCard.qml:222
 msgid "Play"
 msgstr "Reproducir"
 
-#: contents/ui/controls/MediaCard.qml:322
+#: contents/ui/controls/MediaCard.qml:246
 msgid "Next track"
 msgstr "Pista siguiente"
 
-#: contents/ui/controls/MediaCard.qml:332
+#: contents/ui/controls/MediaCard.qml:267
+msgid "Shuffle"
+msgstr "Aleatorio"
+
+#: contents/ui/controls/MediaCard.qml:279
+msgid "Position"
+msgstr "Posición"
+
+#: contents/ui/controls/MediaCard.qml:310
 msgid "Repeat track"
 msgstr "Repetir pista"
 
-#: contents/ui/controls/MediaCard.qml:332
+#: contents/ui/controls/MediaCard.qml:310
 msgid "Repeat"
 msgstr "Repetir"
+
+#: contents/ui/controls/MediaCard.qml:318
+msgid "Switch player"
+msgstr "Cambiar de reproductor"
 
 #: contents/ui/controls/MicrophoneControl.qml:10
 msgid "Mute microphone"
@@ -567,7 +583,7 @@ msgstr "Silenciar"
 msgid "Muted"
 msgstr "Silenciado"
 
-#: contents/ui/controls/WifiControl.qml:10
+#: contents/ui/controls/WifiControl.qml:13
 msgid "Not connected"
 msgstr "Sin conexión"
 
