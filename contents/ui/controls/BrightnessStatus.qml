@@ -11,6 +11,8 @@ Item {
     property Item controls: null
     readonly property Item related: controls?.backends.NightLightControl ?? null
     readonly property string middleHint: related?.available ? related.middleHint : ""
+    readonly property bool mark: related?.inhibited ?? false
+    readonly property string note: mark ? i18n("Night Light suspended") : ""
     function middleClick(): void {
         if (related?.available) {
             related.middleClick();

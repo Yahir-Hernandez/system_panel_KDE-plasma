@@ -52,6 +52,11 @@
         <entry name="islandMusic" type="Bool"><default>true</default></entry>
         <entry name="islandWifi" type="Bool"><default>true</default></entry>
         <entry name="islandBluetooth" type="Bool"><default>true</default></entry>
+        <entry name="islandPower" type="Bool"><default>true</default></entry>
+        <entry name="islandBattery" type="Bool"><default>true</default></entry>
+        <entry name="islandBatteryLevel" type="Int"><default>20</default><min>5</min><max>50</max></entry>
+        <entry name="islandUsb" type="Bool"><default>true</default></entry>
+        <entry name="islandMicrophone" type="Bool"><default>true</default></entry>
         <entry name="islandSeconds" type="Int"><default>4</default><min>2</min><max>15</max></entry>
         <!-- Dónde salen los avisos: al centro del panel o junto al icono -->
         <entry name="islandCentered" type="Bool"><default>true</default></entry>

@@ -70,15 +70,6 @@ Panel {
         }
     }
 
-    Kicker.RunnerModel {
-        id: runnerModel
-        appletInterface: launcher.applet
-        favoritesModel: rootModel.favoritesModel
-        mergeResults: true
-        runners: ["krunner_services", "krunner_systemsettings", "calculator", "unitconverter", "krunner_placesrunner", "baloosearch"]
-        query: launcher.searching ? search.text : ""
-    }
-
     ColumnLayout {
         anchors.fill: parent
         anchors.margins: Kirigami.Units.gridUnit
@@ -93,9 +84,30 @@ Panel {
             placeholderText: i18n("Search applications, files and settings")
             font.pointSize: Kirigami.Theme.defaultFont.pointSize * 1.1
             clearButtonShown: true
-            onTextChanged: grid.currentIndex = launcher.searching ? 0 : -1
-            onAccepted: launcher.launch(Math.max(0, grid.currentIndex))
+            onTextChanged: grid.currentIndex = -1
+            onAccepted: launcher.searching ? results.launchCurrent() : launcher.launch(Math.max(0, grid.currentIndex))
+            Keys.onUpPressed: event => {
+                event.accepted = launcher.searching;
+                results.move(0, -1);
+            }
+            // Mientras no se elija otro resultado, las flechas mueven el cursor del texto.
+            Keys.onLeftPressed: event => {
+                event.accepted = launcher.searching && results.picked !== null;
+                if (event.accepted) {
+                    results.move(-1, 0);
+                }
+            }
+            Keys.onRightPressed: event => {
+                event.accepted = launcher.searching && results.picked !== null;
+                if (event.accepted) {
+                    results.move(1, 0);
+                }
+            }
             Keys.onDownPressed: {
+                if (launcher.searching) {
+                    results.move(0, 1);
+                    return;
+                }
                 grid.currentIndex = Math.max(0, grid.currentIndex);
                 grid.forceActiveFocus();
             }
@@ -160,6 +172,7 @@ Panel {
 
                 anchors.fill: parent
                 anchors.rightMargin: scrollBar.visible ? scrollBar.width : 0
+                visible: !launcher.searching
                 clip: true
                 boundsBehavior: Flickable.StopAtBounds
                 cellWidth: Math.floor(width / launcher.columns)
@@ -169,15 +182,12 @@ Panel {
                 highlightMoveDuration: 0
 
                 model: {
-                    if (launcher.searching) {
-                        return runnerModel.count > 0 ? runnerModel.modelForRow(0) : null;
-                    }
                     if (launcher.section < 0) {
                         return rootModel.favoritesModel;
                     }
                     return launcher.section < rootModel.count ? rootModel.modelForRow(launcher.section) : null;
                 }
-                onModelChanged: currentIndex = launcher.searching ? 0 : -1
+                onModelChanged: currentIndex = -1
 
                 Keys.onReturnPressed: launcher.launch(currentIndex)
                 Keys.onEnterPressed: launcher.launch(currentIndex)
@@ -196,22 +206,35 @@ Panel {
                     width: grid.cellWidth
                     height: grid.cellHeight
                     iconSize: launcher.iconSize
-                    current: GridView.isCurrentItem && (grid.activeFocus || launcher.searching)
+                    current: GridView.isCurrentItem && grid.activeFocus
                     onLaunched: launcher.launch(index)
-                    onMenuRequested: contextMenu.openFor(this)
+                    onMenuRequested: contextMenu.openFor(this, grid.model)
                 }
             }
 
             PC3.ScrollBar {
                 id: scrollBar
                 anchors { right: parent.right; top: parent.top; bottom: parent.bottom }
-                visible: size < 1
+                visible: size < 1 && !launcher.searching
+            }
+
+            SearchResults {
+                id: results
+                anchors.fill: parent
+                visible: launcher.searching
+                applet: launcher.applet
+                favoritesModel: rootModel.favoritesModel
+                query: launcher.searching ? search.text : ""
+                columns: launcher.columns
+                iconSize: launcher.iconSize
+                onDone: launcher.done()
+                onMenuRequested: (tile, source) => contextMenu.openFor(tile, source)
             }
 
             Kirigami.PlaceholderMessage {
                 anchors.centerIn: parent
                 width: parent.width * 0.6
-                visible: grid.count === 0 && !(launcher.searching && runnerModel.querying)
+                visible: launcher.searching ? results.empty && !results.querying : grid.count === 0
                 icon.name: launcher.searching ? "edit-none" : "bookmarks"
                 text: launcher.searching ? i18n("No results for “%1”", search.text.trim()) : i18n("No favorites yet")
                 explanation: launcher.searching ? "" : i18n("Right-click any application to add it here.")
@@ -225,11 +248,13 @@ Panel {
 
         property string favoriteId
         property int row: -1
+        property var source: null
         property var actions: []
         readonly property var favorites: rootModel.favoritesModel
         property bool isFavorite: false
 
-        function openFor(tile: Item): void {
+        function openFor(tile: Item, model: var): void {
+            source = model;
             row = tile.index;
             favoriteId = tile.favoriteId;
             isFavorite = favoriteId !== "" && favorites.isFavorite(favoriteId);
@@ -253,7 +278,7 @@ Panel {
                 text: modelData.text
                 icon.name: modelData.icon || ""
                 onTriggered: {
-                    if (grid.model.trigger(contextMenu.row, modelData.actionId, modelData.actionArgument)) {
+                    if (contextMenu.source.trigger(contextMenu.row, modelData.actionId, modelData.actionArgument)) {
                         launcher.done();
                     }
                 }

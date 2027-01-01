@@ -152,8 +152,8 @@ ContainmentItem {
                 }
                 property Item appTray: null
 
-                // Informan, y un clic abre la ventana, o la lista del portapapeles y las
-                // notificaciones. La rueda y el clic central hacen lo mismo que en KDE.
+                // Un clic abre la ventana pequeña de cada uno; la rueda y el clic central
+                // hacen lo mismo que en KDE.
                 Repeater {
                     model: root.trayItems
                     TrayIcon {
@@ -161,7 +161,8 @@ ContainmentItem {
                         required property string modelData
                         readonly property Item backend: controls.backends[modelData] ?? root.kdeIcons[modelData] ?? null
                         readonly property bool on: backend !== null && backend.active
-                        readonly property bool opensPopup: root.kdeIcons[modelData] !== undefined
+                        readonly property string page: root.kdeIcons[modelData] ? modelData : pages.related[modelData]
+                        readonly property bool open: popup.visible && popup.visualParent === icon
                         // Apagado desde aquí con el clic central: se queda a la vista para volver a encenderlo.
                         property bool kept: false
                         // El icono de notificaciones ya indica No molestar.
@@ -172,27 +173,28 @@ ContainmentItem {
                         iconSize: iconArea.iconSize
                         source: backend?.iconName ?? ""
                         mainText: backend?.title ?? ""
-                        subText: [backend?.status, backend?.wheelHint, backend?.middleHint].filter(Boolean).join("\n")
+                        subText: [backend?.status, backend?.note, backend?.wheelHint, backend?.middleHint].filter(Boolean).join("\n")
 
                         badge: backend?.badge ?? 0
+                        mark: backend?.mark ?? false
 
-                        Component.onCompleted: if (opensPopup) backend.icon = icon
+                        Component.onCompleted: if (root.kdeIcons[modelData]) root.kdeIcons[modelData].icon = icon
                         Component.onDestruction: if (root.kdeIcons[modelData]?.icon === icon) root.kdeIcons[modelData].icon = null
 
-                        highlighted: opensPopup && (mouse.containsMouse || (popup.visible && popup.current === modelData))
-                        active: !(opensPopup && popup.visible)
+                        highlighted: mouse.containsMouse || open
+                        active: !popup.visible
                         Accessible.role: Accessible.Button
                         Accessible.name: mainText
-                        Accessible.onPressAction: opensPopup ? popup.open(modelData, icon) : root.toggleDashboard()
+                        Accessible.onPressAction: popup.open(page, icon)
 
                         MouseArea {
                             id: mouse
                             property bool wasOpen: false
                             anchors.fill: parent
-                            hoverEnabled: icon.opensPopup
-                            acceptedButtons: (icon.opensPopup ? Qt.LeftButton : Qt.NoButton) | (icon.backend?.middleClick ? Qt.MiddleButton : Qt.NoButton)
+                            hoverEnabled: true
+                            acceptedButtons: Qt.LeftButton | (icon.backend?.middleClick ? Qt.MiddleButton : Qt.NoButton)
                             // Al hacer clic, la ventana pequeña ya pudo cerrarse sola.
-                            onPressed: wasOpen = popup.visible && popup.current === icon.modelData
+                            onPressed: wasOpen = icon.open
                             onClicked: event => {
                                 if (event.button === Qt.MiddleButton) {
                                     icon.kept = true;
@@ -201,7 +203,7 @@ ContainmentItem {
                                     popup.close();
                                 } else {
                                     icon.hideImmediately();
-                                    popup.open(icon.modelData, icon);
+                                    popup.open(icon.page, icon);
                                 }
                             }
                         }

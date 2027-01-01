@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: LGPL-2.0-or-later
 //
 // Isla dinámica: una ventana pequeña pegada al panel. Sale sola unos segundos
-// cuando cambia la música, el Wi-Fi o el Bluetooth («aviso»), y con el cursor
+// cuando cambia la música, la red, la batería o un USB («aviso»), y con el cursor
 // encima crece y muestra los controles («abierta»).
 import QtQuick
 import QtQuick.Layouts
@@ -29,10 +29,16 @@ PlasmaCore.Dialog {
     property string mode: "" // "", "notice" u "open"
     // Lo que se avisa: { kind, icon, title, detail, on }
     property var notice: ({ kind: "" })
+    // Los que esperan turno
+    property var queue: []
 
     function announce(what: var): void {
         const quiet = controls.backends.DoNotDisturbControl?.active ?? false;
         if (blocked || quiet || mode === "open") {
+            return;
+        }
+        if (mode === "notice" && notice.kind !== what.kind) {
+            queue = [...queue.filter(other => other.kind !== what.kind), what];
             return;
         }
         notice = what;
@@ -50,10 +56,12 @@ PlasmaCore.Dialog {
         if (mode === "") {
             place(false);
         }
+        queue = [];
         mode = "open";
     }
     function close(): void {
         leave.stop();
+        queue = [];
         mode = "";
     }
 
@@ -94,10 +102,16 @@ PlasmaCore.Dialog {
             const backend = controls.backends[name];
             return backend?.available ? [backend.active, backend.status].join("\n") : "";
         };
+        const battery = controls.backends.BatteryStatus?.available ? controls.backends.BatteryStatus : null;
         return {
             song: playing ? [player.track, player.artist].join("\n") : "",
             wifi: state("WifiControl"),
-            bluetooth: state("BluetoothControl")
+            bluetooth: state("BluetoothControl"),
+            power: battery ? String(battery.pluggedIn) : "",
+            // 0: bien, 1: baja, 2: a la mitad de lo que se considera baja
+            low: !battery || battery.pluggedIn || battery.percent > settings.islandBatteryLevel ? 0 : battery.percent > settings.islandBatteryLevel / 2 ? 1 : 2,
+            usb: controls.backends.UsbStatus?.devices ?? {},
+            microphone: Array.from(controls.backends.MicrophoneUse?.apps ?? [])
         };
     }
     function remember(): void {
@@ -190,14 +204,14 @@ PlasmaCore.Dialog {
                     implicitWidth: Kirigami.Units.gridUnit * 1.8
                     implicitHeight: implicitWidth
                     radius: island.notice.kind === "music" ? Kirigami.Units.gridUnit * 0.45 : width / 2
-                    color: island.notice.on ? Kirigami.Theme.highlightColor : Qt.alpha(Kirigami.Theme.textColor, 0.12)
+                    color: island.notice.alert ? Kirigami.Theme.negativeTextColor : island.notice.on ? Kirigami.Theme.highlightColor : Qt.alpha(Kirigami.Theme.textColor, 0.12)
                     Kirigami.Icon {
                         anchors.centerIn: parent
                         width: Kirigami.Units.iconSizes.small
                         height: width
                         source: island.notice.icon ?? ""
                         isMask: true
-                        color: island.notice.on ? Kirigami.Theme.highlightedTextColor : Kirigami.Theme.textColor
+                        color: island.notice.alert ? Kirigami.Theme.backgroundColor : island.notice.on ? Kirigami.Theme.highlightedTextColor : Kirigami.Theme.textColor
                     }
                     Kirigami.ShadowedImage {
                         anchors.fill: parent
@@ -291,7 +305,12 @@ PlasmaCore.Dialog {
             id: leave
             interval: island.mode === "open" ? 450 : Plasmoid.configuration.islandSeconds * 1000
             onTriggered: {
-                if (!hover.hovered && !island.widgetHovered) {
+                if (island.mode === "notice" && island.queue.length > 0) {
+                    const [next, ...rest] = island.queue;
+                    island.queue = rest;
+                    island.notice = next;
+                    restart();
+                } else if (!hover.hovered && !island.widgetHovered) {
                     island.close();
                 }
             }
@@ -309,11 +328,32 @@ PlasmaCore.Dialog {
                     const backend = island.controls.backends[name];
                     island.announce({ kind: kind, icon: backend.iconName, title: backend.title, detail: backend.status, on: backend.active });
                 };
-                if (island.settings.islandWifi && now.wifi && before.wifi && now.wifi !== before.wifi) {
+                const settings = island.settings;
+                const battery = island.controls.backends.BatteryStatus;
+                if (settings.islandBattery && now.low > before.low) {
+                    island.announce({ kind: "low", icon: "battery-caution-symbolic", title: i18n("Battery low"), detail: battery.status, on: true, alert: true });
+                }
+                if (settings.islandPower && now.power && before.power && now.power !== before.power) {
+                    island.announce({ kind: "power", icon: battery.iconName, title: battery.pluggedIn ? i18n("Charger connected") : i18n("Charger disconnected"), detail: battery.status, on: battery.pluggedIn });
+                }
+                if (settings.islandUsb) {
+                    const added = Object.keys(now.usb).find(path => !(path in before.usb));
+                    const removed = Object.keys(before.usb).find(path => !(path in now.usb));
+                    if (added || removed) {
+                        island.announce({ kind: "usb", icon: "drive-removable-media-usb-symbolic", title: added ? i18n("USB connected") : i18n("USB disconnected"), detail: added ? now.usb[added] : before.usb[removed], on: Boolean(added) });
+                    }
+                }
+                const recording = now.microphone.filter(app => !before.microphone.includes(app));
+                if (settings.islandMicrophone && recording.length > 0) {
+                    island.announce({ kind: "microphone", icon: "microphone-sensitivity-high-symbolic", title: i18n("Microphone in use"), detail: recording.join(", "), on: true });
+                }
+                if (settings.islandWifi && now.wifi && before.wifi && now.wifi !== before.wifi) {
                     status("wifi", "WifiControl");
-                } else if (island.settings.islandBluetooth && now.bluetooth && before.bluetooth && now.bluetooth !== before.bluetooth) {
+                }
+                if (settings.islandBluetooth && now.bluetooth && before.bluetooth && now.bluetooth !== before.bluetooth) {
                     status("bluetooth", "BluetoothControl");
-                } else if (island.settings.islandMusic && now.song.trim() && now.song !== before.song) {
+                }
+                if (settings.islandMusic && now.song.trim() && now.song !== before.song) {
                     island.announce({ kind: "music", icon: "emblem-music-symbolic", title: island.player.track || island.player.identity, detail: island.player.artist || island.player.identity, on: false });
                 }
             }
