@@ -6,16 +6,18 @@ import org.kde.kirigami as Kirigami
 ConfigPage {
     property alias cfg_showCpu: cpu.checked
     property alias cfg_showMemory: memory.checked
+    property alias cfg_showGpu: gpu.checked
     property alias cfg_showDisks: disks.checked
     property alias cfg_showBattery: battery.checked
     property alias cfg_showNetwork: network.checked
     property alias cfg_refreshInterval: refresh.value
 
-    keys: ["showCpu", "showMemory", "showDisks", "showBattery", "showNetwork", "refreshInterval"]
+    keys: ["showCpu", "showMemory", "showGpu", "showDisks", "showBattery", "showNetwork", "refreshInterval"]
 
     Kirigami.FormLayout {
         QQC2.CheckBox { id: cpu; Kirigami.FormData.label: i18n("Show:"); text: i18n("CPU") }
         QQC2.CheckBox { id: memory; text: i18n("Memory") }
+        QQC2.CheckBox { id: gpu; text: i18n("GPU, if the computer reports it") }
         QQC2.CheckBox { id: disks; text: i18n("Disks") }
         QQC2.CheckBox { id: battery; text: i18n("Battery") }
         QQC2.CheckBox { id: network; text: i18n("Network") }

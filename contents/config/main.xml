@@ -32,6 +32,7 @@
         <!-- Monitor del sistema; el intervalo va en segundos -->
         <entry name="showCpu" type="Bool"><default>true</default></entry>
         <entry name="showMemory" type="Bool"><default>true</default></entry>
+        <entry name="showGpu" type="Bool"><default>true</default></entry>
         <entry name="showDisks" type="Bool"><default>true</default></entry>
         <entry name="showBattery" type="Bool"><default>true</default></entry>
         <entry name="showNetwork" type="Bool"><default>true</default></entry>
