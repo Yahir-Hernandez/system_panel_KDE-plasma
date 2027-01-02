@@ -2,7 +2,7 @@
 
 KDE Plasma 6 widget that opens a full-screen control panel: application menu, quick settings and system monitor. It uses the colors, icons and font of your current theme.
 
-![System Panel full window](screenshots/window.jpg)
+![System Panel full window](screenshots/window.png)
 
 **Contents:** [Features](#features) · [Supported versions](#supported-versions) · [Components](#components) · [Install](#install) · [Update, roll back and remove](#update-roll-back-and-remove) · [Troubleshooting](#troubleshooting) · [Keyboard](#keyboard) · [Customize](#customize) · [Code](#code) · [Publish](#publish) · [License](#license)
 
@@ -19,7 +19,7 @@ KDE Plasma 6 widget that opens a full-screen control panel: application menu, qu
 
 Each control appears only if the computer has it. Sensors are read only while the panel is open.
 
-![Dynamic island above the panel](screenshots/island.jpg)
+![Dynamic island demo](screenshots/dynamic-island.gif)
 
 ## Supported versions
 
