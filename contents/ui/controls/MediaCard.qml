@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: LGPL-2.0-or-later
 //
-// Reproductor con el diseño del centro de control de macOS. Controla cualquier
-// aplicación que publique su reproducción por MPRIS, también los navegadores.
+// Player with the design of the macOS control center. Controls any
+// application that publishes its playback over MPRIS, browsers included.
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Shapes
@@ -22,7 +22,7 @@ Rectangle {
     readonly property bool hasTrack: Boolean(player) && player.playbackStatus > Mpris.PlaybackStatus.Stopped
     readonly property bool playing: hasTrack && player.playbackStatus === Mpris.PlaybackStatus.Playing
     readonly property bool animated: active && Plasmoid.configuration.showAnimations && Kirigami.Units.longDuration > 0
-    // MPRIS mide en microsegundos.
+    // MPRIS measures in microseconds.
     readonly property real length: hasTrack ? Number(player.length) / 1e6 : 0
     readonly property real position: hasTrack ? Number(player.position) / 1e6 : 0
     readonly property string art: hasTrack ? player.artUrl : ""
@@ -57,8 +57,8 @@ Rectangle {
         onTriggered: card.player.updatePosition()
     }
 
-    // Los colores de la portada, muy ampliados, tiñen la tarjeta. El velo del
-    // color de fondo del tema mantiene legible el texto.
+    // The cover's colors, greatly enlarged, tint the card. The veil in the
+    // theme's background color keeps the text readable.
     Kirigami.ShadowedImage {
         anchors.fill: parent
         visible: card.art !== ""
@@ -89,7 +89,7 @@ Rectangle {
         }
         PC3.ToolTip { text: button.text }
     }
-    // Triángulo con las puntas redondeadas
+    // Triangle with rounded corners
     component Triangle: Shape {
         id: triangle
         property bool backwards: false
@@ -147,7 +147,7 @@ Rectangle {
                     sourceSize: Qt.size(192, 192)
                     fillMode: Image.PreserveAspectCrop
                 }
-                // Barras que se mueven mientras suena, en una esquina de la portada
+                // Bars that move while playing, in a corner of the cover
                 Rectangle {
                     anchors { right: parent.right; bottom: parent.bottom; margins: 2 }
                     visible: card.playing
@@ -289,14 +289,14 @@ Rectangle {
                 contentItem: Item { Kirigami.Icon { anchors.centerIn: parent; width: Kirigami.Units.iconSizes.small; height: width; source: parent.parent.mode === Mpris.LoopStatus.Track ? "media-playlist-repeat-song" : "media-playlist-repeat"; isMask: true; color: Kirigami.Theme.textColor } }
                 onClicked: card.player.loopStatus = mode === Mpris.LoopStatus.None ? Mpris.LoopStatus.Playlist : mode === Mpris.LoopStatus.Playlist ? Mpris.LoopStatus.Track : Mpris.LoopStatus.None
             }
-            // La fila 0 de mpris es «el reproductor más reciente»; las demás, cada uno.
+            // Row 0 of mpris is "the most recent player"; the others, each one of them.
             RoundButton {
                 implicitWidth: Kirigami.Units.gridUnit * 1.5
                 visible: mpris.players > 1
                 text: i18n("Switch player")
                 contentItem: Item { Kirigami.Icon { anchors.centerIn: parent; width: Kirigami.Units.iconSizes.small; height: width; source: "exchange-positions-symbolic"; isMask: true; color: Kirigami.Theme.textColor } }
                 onClicked: {
-                    // La fila 0 repite uno de los demás: se salta el que ya se ve.
+                    // Row 0 repeats one of the others: the one already in view is skipped.
                     const before = card.player;
                     for (let i = 0; i < mpris.players && card.player === before; ++i) {
                         mpris.currentIndex = mpris.currentIndex % mpris.players + 1;

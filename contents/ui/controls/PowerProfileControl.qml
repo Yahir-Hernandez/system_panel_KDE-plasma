@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: LGPL-2.0-or-later
-// Cada clic pasa al siguiente perfil de energía disponible.
+// Each click moves to the next available power profile.
 import QtQuick
 import org.kde.plasma.workspace.dbus as DBus
 

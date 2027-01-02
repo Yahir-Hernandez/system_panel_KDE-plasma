@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: LGPL-2.0-or-later
-// Un deslizador por cada pantalla que permita cambiar el brillo.
+// One slider for each display that allows changing its brightness.
 import QtQuick
 import QtQuick.Layouts
 import ".."

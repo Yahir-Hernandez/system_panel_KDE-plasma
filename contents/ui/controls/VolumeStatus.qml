@@ -4,7 +4,7 @@ import org.kde.plasma.private.volume
 
 Item {
     readonly property var sink: PreferredDevice.sink
-    readonly property int normal: 65536 // 100 % en PulseAudio y PipeWire
+    readonly property int normal: 65536 // 100% in PulseAudio and PipeWire
     readonly property int level: sink ? Math.round(sink.volume / normal * 100) : 0
     readonly property bool muted: Boolean(sink) && sink.muted
 
@@ -18,14 +18,14 @@ Item {
 
     function middleClick(): void { GlobalService.globalMuteSinks(); }
 
-    // Las acciones de las teclas de volumen: respetan el paso y el máximo
-    // elegidos en Preferencias del sistema y muestran el mismo aviso.
+    // The actions of the volume keys: they respect the step and the maximum
+    // chosen in System Settings and show the same notice.
     property real pending: 0
     function wheel(delta: real, small: bool): void {
         if (pending * delta < 0) {
             pending = 0;
         }
-        // Un panel táctil manda muchos avances pequeños; 120 es una muesca.
+        // A touchpad sends many small steps; 120 is one notch.
         pending += delta;
         for (; pending >= 120; pending -= 120) {
             small ? GlobalService.volumeUpSmall() : GlobalService.volumeUp();

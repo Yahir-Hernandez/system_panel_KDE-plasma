@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: LGPL-2.0-or-later
 //
-// Botón de un control rápido: una cápsula con el icono en un círculo que se
-// ilumina al encenderse. La flecha abre el ajuste completo.
+// Button for a quick control: a capsule with the icon in a circle that
+// lights up when turned on. The arrow opens the full setting.
 import QtQuick
 import QtQuick.Layouts
 import org.kde.kcmutils as KCMUtils
@@ -35,7 +35,7 @@ PC3.AbstractButton {
         }
     }
 
-    // Clic derecho: su página en Preferencias del sistema
+    // Right click: its page in System Settings
     TapHandler {
         acceptedButtons: Qt.RightButton
         onTapped: {
@@ -90,7 +90,7 @@ PC3.AbstractButton {
                 elide: Text.ElideRight
             }
         }
-        // Abre el ajuste completo sin cambiar el estado del botón.
+        // Opens the full setting without changing the state of the button.
         PC3.AbstractButton {
             id: arrow
             visible: card.hasPage

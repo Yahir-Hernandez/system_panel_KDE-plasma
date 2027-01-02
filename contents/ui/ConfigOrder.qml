@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: LGPL-2.0-or-later
-// Lista para elegir qué controles se ven y en qué orden.
+// List to choose which controls are shown and in which order.
 import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
@@ -8,10 +8,10 @@ import org.kde.kirigami as Kirigami
 ColumnLayout {
     id: list
 
-    // Todos los controles posibles y los elegidos, en su orden
+    // All the possible controls and the chosen ones, in order
     required property list<string> choices
     property var selected: []
-    // Los elegidos primero; el resto al final.
+    // The chosen ones first; the rest at the end.
     readonly property list<string> rows: [...Array.from(selected).filter(id => choices.includes(id)), ...choices.filter(id => !Array.from(selected).includes(id))]
     signal edited(var selected)
 

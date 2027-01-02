@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: LGPL-2.0-or-later
 //
-// Isla dinámica: una ventana pequeña pegada al panel. Sale sola unos segundos
-// cuando cambia la música, la red, la batería o un USB («aviso»), y con el cursor
-// encima crece y muestra los controles («abierta»).
+// Dynamic island: a small window next to the panel. It appears by itself for a
+// few seconds when the music, the network, the battery or a USB drive changes
+// ("notice"), and grows to show the controls while hovered ("open").
 import QtQuick
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
@@ -16,9 +16,9 @@ PlasmaCore.Dialog {
 
     required property Controls controls
     required property Item widget
-    // El cursor está sobre el icono del panel.
+    // The cursor is over the panel icon.
     property bool widgetHovered: false
-    // La ventana completa ya muestra todo esto.
+    // The full window already shows all of this.
     property bool blocked: false
 
     readonly property var settings: Plasmoid.configuration
@@ -26,10 +26,10 @@ PlasmaCore.Dialog {
     readonly property var player: mpris.currentPlayer
     readonly property bool playing: Boolean(player) && player.playbackStatus === Mpris.PlaybackStatus.Playing
 
-    property string mode: "" // "", "notice" u "open"
-    // Lo que se avisa: { kind, icon, title, detail, on }
+    property string mode: "" // "", "notice" or "open"
+    // What is being announced: { kind, icon, title, detail, on }
     property var notice: ({ kind: "" })
-    // Los que esperan turno
+    // The ones waiting their turn
     property var queue: []
 
     function announce(what: var): void {
@@ -65,14 +65,14 @@ PlasmaCore.Dialog {
         mode = "";
     }
 
-    // Centro del panel, o encima del icono de System Panel
+    // Center of the panel, or above the System Panel icon
     property real anchorX: 0
     function place(centered: bool): void {
         const view = widget.Window.window;
         const parent = centered && view ? view.contentItem : widget;
         visualParent = parent;
-        // Dialog mueve la ventana para que quepa en la pantalla; la isla sigue
-        // apuntando a su lugar dentro de ella.
+        // Dialog moves the window so that it fits on the screen; the island keeps
+        // pointing at its place inside it.
         const left = widget.Screen.virtualX;
         const center = parent.mapToGlobal(parent.width / 2, 0).x;
         const x = Math.max(left, Math.min(left + widget.Screen.width - frame.width, center - frame.width / 2));
@@ -91,9 +91,9 @@ PlasmaCore.Dialog {
         }
     }
 
-    // --- Cambios que se avisan ---
+    // --- Changes that are announced ---
 
-    // Al iniciar sesión todo «cambia» de golpe; eso no se avisa.
+    // On login everything "changes" at once; that is not announced.
     property bool ready: false
 
     property var known: ({})
@@ -108,7 +108,7 @@ PlasmaCore.Dialog {
             wifi: state("WifiControl"),
             bluetooth: state("BluetoothControl"),
             power: battery ? String(battery.pluggedIn) : "",
-            // 0: bien, 1: baja, 2: a la mitad de lo que se considera baja
+            // 0: fine, 1: low, 2: at half of what is considered low
             low: !battery || battery.pluggedIn || battery.percent > settings.islandBatteryLevel ? 0 : battery.percent > settings.islandBatteryLevel / 2 ? 1 : 2,
             usb: controls.backends.UsbStatus?.devices ?? {},
             microphone: Array.from(controls.backends.MicrophoneUse?.apps ?? [])
@@ -116,14 +116,14 @@ PlasmaCore.Dialog {
     }
     function remember(): void {
         const now = snapshot();
-        // En pausa se recuerda la canción: reanudarla no es un cambio.
+        // The song is remembered while paused: resuming it is not a change.
         known = Object.assign(now, { song: now.song || (known.song ?? "") });
     }
     readonly property var watched: snapshot()
     onWatchedChanged: if (ready) settle.restart()
 
     location: Plasmoid.location
-    type: PlasmaCore.Dialog.Notification // debajo de las aplicaciones a pantalla completa
+    type: PlasmaCore.Dialog.Notification // below full-screen applications
     flags: Qt.WindowStaysOnTopHint | Qt.WindowDoesNotAcceptFocus
     backgroundHints: PlasmaCore.Dialog.NoBackground
     hideOnWindowDeactivate: false
@@ -140,7 +140,7 @@ PlasmaCore.Dialog {
         readonly property bool onTop: Plasmoid.location === PlasmaCore.Types.TopEdge
 
         width: openWidth + gap * 2
-        // Mientras solo avisa no tapa más de lo que se ve.
+        // While it only announces, it covers no more than what is seen.
         height: (tall ? openHeight : noticeHeight) + gap * 2
 
         Kirigami.Theme.inherit: false
@@ -189,7 +189,7 @@ PlasmaCore.Dialog {
                 onTapped: island.open()
             }
 
-            // Aviso
+            // Notice
             RowLayout {
                 id: row
                 anchors.centerIn: parent
@@ -251,7 +251,7 @@ PlasmaCore.Dialog {
                 }
             }
 
-            // Controles
+            // Controls
             ColumnLayout {
                 id: panel
                 anchors.horizontalCenter: parent.horizontalCenter
@@ -316,7 +316,7 @@ PlasmaCore.Dialog {
             }
         }
         Timer { interval: 6000; running: true; onTriggered: { island.remember(); island.ready = true; } }
-        // El título, el artista y la portada no llegan a la vez, ni la red y su nombre.
+        // The title, the artist and the cover do not arrive at once, nor do the network and its name.
         Timer {
             id: settle
             interval: 700

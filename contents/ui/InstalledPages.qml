@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: LGPL-2.0-or-later
-// Qué elementos de Plasma hay instalados, para no ofrecer los que faltan.
+// Which Plasma items are installed, so missing ones are not offered.
 import QtQuick
 import org.kde.plasma.private.shell as Shell
 

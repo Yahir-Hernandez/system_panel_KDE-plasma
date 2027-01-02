@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: LGPL-2.0-or-later
-// Un resultado de la búsqueda en forma de renglón: un archivo, una carpeta o un ajuste.
+// A search result shown as a row: a file, a folder or a setting.
 import QtQuick
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami

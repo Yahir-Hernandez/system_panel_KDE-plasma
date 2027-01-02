@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: LGPL-2.0-or-later
 //
-// Las aplicaciones que más consumen, con los mismos datos que el Monitor del
-// sistema de KDE, y un botón para cerrarlas.
+// The applications that use the most, with the same data as KDE's System
+// Monitor, and a button to close them.
 import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
@@ -14,18 +14,18 @@ import org.kde.plasma.plasmoid
 Item {
     id: topApps
 
-    // "usage", "memory" o "gpu_usage"
+    // "usage", "memory" or "gpu_usage"
     property string by: "usage"
     property bool active: false
     readonly property bool hasGpu: Array.from(model.availableAttributes).includes("gpu_usage")
 
-    // La aplicación por la que se pregunta antes de cerrarla
+    // The application being asked about before closing it
     property string asking: ""
     property var pids: ({})
-    // Cuándo se pidió cerrar cada una
+    // When each one was asked to close
     property var asked: ({})
     property string problem: ""
-    // Las primeras lecturas de la CPU aún no dicen nada: hasta entonces se ordena siempre.
+    // The first CPU readings mean nothing yet: until then the list is always sorted.
     property real settled: 0
     onActiveChanged: settled = Date.now() + 5000
 
@@ -35,7 +35,7 @@ Item {
         list.positionViewAtBeginning();
         read();
     }
-    // Devuelve false si no había nada que cancelar.
+    // Returns false if there was nothing to cancel.
     function cancel(): bool {
         const had = asking !== "";
         asking = "";
@@ -81,7 +81,7 @@ Item {
                 gpu: share("gpu_usage"),
                 bytes: (Number(get("memory")) || 0) * 1024,
                 video: columns.includes("gpu_memory") ? (Number(get("gpu_memory")) || 0) * 1024 : 0,
-                // Pasados unos segundos ya no se está cerrando: no responde.
+                // After a few seconds it is no longer closing: it is not responding.
                 phase: waiting < 5000 ? "closing" : waiting < 60000 ? "stuck" : ""
             });
         }
@@ -97,7 +97,7 @@ Item {
         const field = by === "gpu_usage" ? "gpu" : by;
         found.sort((a, b) => b[field] - a[field] || b.memory - a.memory);
 
-        // Con el cursor encima nadie cambia de lugar, para no cerrar otra por error.
+        // Nothing changes place while hovered, to avoid closing another one by mistake.
         const still = (hover.hovered && Date.now() > settled) || asking !== "";
         for (let i = rows.count - 1; i >= 0; --i) {
             if (!(rows.get(i).key in all)) {
@@ -128,7 +128,7 @@ Item {
         id: model
         enabled: topApps.active
         enabledAttributes: ["appName", "iconName", "menuId", "usage", "memory", ...(topApps.hasGpu ? ["gpu_usage", "gpu_memory"] : [])]
-        // Lo que no es una aplicación va junto en un solo renglón, como en KDE.
+        // Whatever is not an application goes together in a single row, as in KDE.
         cgroupMapping: ({
             "session.slice": "services",
             "background.slice": "services",
@@ -236,7 +236,7 @@ Item {
                         opacity: entry.phase === "closing" ? 0.5 : 1
                     }
 
-                    // Consumo
+                    // Usage
                     PC3.Label {
                         visible: !entry.asking && entry.phase === ""
                         text: {
@@ -262,7 +262,7 @@ Item {
                     PC3.ToolButton {
                         id: closeButton
                         visible: !entry.asking && entry.phase === ""
-                        // Siempre ocupa su lugar, para que las cifras no se muevan.
+                        // It always takes up its space, so the figures do not move.
                         enabled: topApps.closable(entry.key)
                         opacity: !enabled ? 0 : rowHover.hovered || visualFocus ? 1 : 0.35
                         icon.name: "window-close-symbolic"
@@ -272,7 +272,7 @@ Item {
                         PC3.ToolTip { text: parent.text }
                     }
 
-                    // Confirmación
+                    // Confirmation
                     PC3.Button {
                         visible: entry.asking
                         text: i18n("Close")

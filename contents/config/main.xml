@@ -5,14 +5,14 @@
       xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0 http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
     <kcfgfile name=""/>
     <group name="General">
-        <!-- Ventana -->
+        <!-- Window -->
         <entry name="panelIcon" type="String"><default>utilities-system-monitor</default></entry>
         <entry name="launcherColumns" type="Int"><default>6</default><min>3</min><max>10</max></entry>
         <entry name="launcherIconSize" type="Int"><default>64</default><min>32</min><max>96</max></entry>
-        <!-- Lo que se ve al abrir: favoritas o todas las aplicaciones -->
+        <!-- What is shown on opening: favorites or all applications -->
         <entry name="startWithAll" type="Bool"><default>false</default></entry>
         <entry name="sideOnLeft" type="Bool"><default>false</default></entry>
-        <!-- Opacidad del fondo y redondeo de las esquinas, en porcentaje -->
+        <!-- Background opacity and corner rounding, as a percentage -->
         <entry name="backgroundOpacity" type="Int"><default>85</default><min>30</min><max>100</max></entry>
         <entry name="cornerRoundness" type="Int"><default>100</default><min>0</min><max>200</max></entry>
         <entry name="showAnimations" type="Bool"><default>true</default></entry>
@@ -22,15 +22,15 @@
         <entry name="showSettingsButton" type="Bool"><default>true</default></entry>
         <entry name="showPowerButton" type="Bool"><default>true</default></entry>
 
-        <!-- Ajustes rápidos: los que se ven, en su orden -->
+        <!-- Quick settings: the ones shown, in order -->
         <entry name="quickCards" type="StringList"><default>WifiControl,BluetoothControl,DoNotDisturbControl,NightLightControl,AwakeControl,PowerProfileControl</default></entry>
         <entry name="showMedia" type="Bool"><default>true</default></entry>
-        <!-- Pestaña «Más ajustes»: elementos de Plasma, en su orden -->
+        <!-- "More settings" tab: Plasma items, in order -->
         <entry name="morePages" type="StringList"><default>org.kde.plasma.networkmanagement,org.kde.plasma.bluetooth,org.kde.plasma.volume,MicrophoneControl,org.kde.plasma.brightness,org.kde.kscreen,org.kde.plasma.battery,org.kde.plasma.notifications,org.kde.plasma.clipboard,org.kde.plasma.devicenotifier,org.kde.plasma.diskquota,org.kde.plasma.vault,org.kde.plasma.manage-inputmethod,org.kde.plasma.mediacontroller,org.kde.kdeconnect</default></entry>
         <entry name="showVolume" type="Bool"><default>true</default></entry>
         <entry name="showBrightness" type="Bool"><default>true</default></entry>
 
-        <!-- Monitor del sistema; el intervalo va en segundos -->
+        <!-- System monitor; the interval is in seconds -->
         <entry name="showCpu" type="Bool"><default>true</default></entry>
         <entry name="showMemory" type="Bool"><default>true</default></entry>
         <entry name="showGpu" type="Bool"><default>true</default></entry>
@@ -39,17 +39,17 @@
         <entry name="showNetwork" type="Bool"><default>true</default></entry>
         <entry name="refreshInterval" type="Int"><default>2</default><min>1</min><max>30</max></entry>
 
-        <!-- Bandeja junto al icono del panel -->
+        <!-- Tray next to the panel icon -->
         <entry name="showActiveSettings" type="Bool"><default>true</default></entry>
         <entry name="trayItems" type="StringList"><default>org.kde.plasma.clipboard,org.kde.plasma.notifications,DoNotDisturbControl,AwakeControl,NightLightControl,PowerProfileControl,BluetoothControl,BatteryStatus,WifiControl,BrightnessStatus,VolumeStatus</default></entry>
         <entry name="trayShowInactive" type="Bool"><default>false</default></entry>
         <entry name="showAppIcons" type="Bool"><default>true</default></entry>
         <entry name="hiddenApps" type="StringList"><default></default></entry>
         <entry name="trayIconSize" type="Int"><default>22</default><min>16</min><max>48</max></entry>
-        <!-- Margen a cada lado de un icono, en píxeles -->
+        <!-- Margin on each side of an icon, in pixels -->
         <entry name="traySpacing" type="Int"><default>4</default><min>0</min><max>12</max></entry>
 
-        <!-- Isla dinámica -->
+        <!-- Dynamic island -->
         <entry name="islandEnabled" type="Bool"><default>true</default></entry>
         <entry name="islandMusic" type="Bool"><default>true</default></entry>
         <entry name="islandWifi" type="Bool"><default>true</default></entry>
@@ -60,11 +60,11 @@
         <entry name="islandUsb" type="Bool"><default>true</default></entry>
         <entry name="islandMicrophone" type="Bool"><default>true</default></entry>
         <entry name="islandSeconds" type="Int"><default>4</default><min>2</min><max>15</max></entry>
-        <!-- Dónde salen los avisos: al centro del panel o junto al icono -->
+        <!-- Where notices appear: at the center of the panel or next to the icon -->
         <entry name="islandCentered" type="Bool"><default>true</default></entry>
         <entry name="islandOnHover" type="Bool"><default>true</default></entry>
 
-        <!-- Interno: ya se agregaron las favoritas iniciales -->
+        <!-- Internal: the initial favorites have already been added -->
         <entry name="favoritesSeeded" type="Bool"><default>false</default></entry>
     </group>
 </kcfg>

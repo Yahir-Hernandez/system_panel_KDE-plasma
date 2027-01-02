@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: LGPL-2.0-or-later
-// Ventana pequeña junto al panel con un elemento de KDE, como la de su bandeja.
+// Small window next to the panel with a KDE item, like the one in its tray.
 import QtQuick
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami

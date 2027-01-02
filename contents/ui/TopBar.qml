@@ -77,7 +77,7 @@ Item {
         }
     }
 
-    // Centrado en la ventana, no en el espacio que dejan los lados.
+    // Centered in the window, not in the space left by the sides.
     RowLayout {
         id: center
         anchors.centerIn: parent

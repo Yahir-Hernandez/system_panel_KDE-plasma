@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: LGPL-2.0-or-later
-// Una opción de la pestaña «Más ajustes».
+// An option in the "More settings" tab.
 import QtQuick
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
@@ -9,7 +9,7 @@ import org.kde.plasma.plasmoid
 PC3.AbstractButton {
     id: tile
     property string iconName
-    // Las que son un interruptor no abren una página.
+    // The ones that are a switch do not open a page.
     property bool opensPage: true
 
     implicitHeight: Kirigami.Units.gridUnit * 1.85

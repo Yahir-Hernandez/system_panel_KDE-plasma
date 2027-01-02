@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: LGPL-2.0-or-later
-// El resultado de una cuenta o de una conversión. Al elegirlo se copia.
+// The result of a calculation or a conversion. Picking it copies it.
 import QtQuick
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: LGPL-2.0-or-later
 //
-// Deslizador en forma de cápsula, con el icono y el porcentaje adentro.
+// Capsule-shaped slider, with the icon and the percentage inside.
 import QtQuick
 import QtQuick.Templates as T
 import org.kde.kirigami as Kirigami
@@ -14,7 +14,7 @@ T.Slider {
     property string iconToolTip
     property int level: 0
     property bool dimmed: false
-    // `moved` ya existe en Slider, sin el valor.
+    // `moved` already exists in Slider, without the value.
     signal changed(real value)
     signal iconClicked()
 
@@ -31,7 +31,7 @@ T.Slider {
     Accessible.name: label
     onMoved: changed(value)
 
-    // Mientras se arrastra manda el usuario; al soltar, el sistema.
+    // While dragging, the user is in charge; on release, the system.
     Binding on value {
         when: !row.pressed
         value: row.level
@@ -49,7 +49,7 @@ T.Slider {
             color: Kirigami.Theme.highlightColor
             opacity: row.dimmed ? 0.45 : 1
         }
-        // A la derecha; si el borde del relleno lo cortaría, pasa adentro de él.
+        // On the right; if the edge of the fill would cut it, it moves inside the fill.
         PC3.Label {
             id: percent
             readonly property real gap: Kirigami.Units.gridUnit * 0.6
@@ -81,7 +81,7 @@ T.Slider {
     }
     handle: Item {}
 
-    // El icono es un botón cuando tiene acción propia.
+    // The icon is a button when it has its own action.
     PC3.AbstractButton {
         width: row.height
         height: row.height

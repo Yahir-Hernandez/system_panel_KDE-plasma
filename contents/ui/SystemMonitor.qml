@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: LGPL-2.0-or-later
 //
-// Monitor del sistema. Lee los mismos sensores que el Monitor del sistema de
-// KDE, y solo mientras la ventana está abierta.
+// System monitor. Reads the same sensors as KDE's System Monitor, and
+// only while the window is open.
 import QtQuick
 import QtQuick.Layouts
 import org.kde.coreaddons as KCoreAddons
@@ -17,9 +17,9 @@ Panel {
     property int interval: 2000
     signal done()
 
-    // Detalle abierto: "usage", "memory", "gpu_usage" o nada
+    // Open detail: "usage", "memory", "gpu_usage" or nothing
     property string detail: ""
-    // Devuelve false si ya no hay a dónde volver.
+    // Returns false if there is nowhere left to go back to.
     function back(): bool {
         if (detail === "") {
             return false;
@@ -58,7 +58,7 @@ Panel {
     Reading { id: down; sensorId: "network/all/download"; enabled: monitor.active && monitor.show.showNetwork }
     Reading { id: up; sensorId: "network/all/upload"; enabled: monitor.active && monitor.show.showNetwork }
 
-    // Con dos tarjetas (integrada y dedicada) se muestra la que más trabaja.
+    // With two cards (integrated and dedicated) the busiest one is shown.
     component Gpu: QtObject {
         required property int number
         readonly property string path: "gpu/gpu" + number
@@ -75,16 +75,16 @@ Panel {
     readonly property real diskFraction: diskTotal.number > 0 ? diskUsed.number / diskTotal.number : 0
 
     readonly property real pad: Kirigami.Units.gridUnit * 0.75
-    // En pantallas muy bajas se quita el título y los medidores se achican.
+    // On very short screens the title is removed and the gauges shrink.
     property bool tight: false
     readonly property real tileHeight: Kirigami.Units.gridUnit * (tight ? 2.4 : 2.9)
     readonly property real headerHeight: tight ? 0 : Kirigami.Units.gridUnit * 1.7 + column.spacing
     readonly property int tiles: show.showCpu + show.showMemory + gpuVisible + disksVisible + batteryVisible
-    // Con un número impar, el último ocupa el renglón.
+    // With an odd number, the last one takes the whole row.
     readonly property string last: batteryVisible ? "battery" : disksVisible ? "disks" : gpuVisible ? "gpu" : show.showMemory ? "memory" : "cpu"
     function span(name: string): int { return tiles % 2 === 1 && last === name ? 2 : 1; }
     readonly property int rows: Math.ceil(tiles / 2)
-    // La gráfica de red solo sale si cabe sin empujar a lo demás.
+    // The network graph only appears if it fits without pushing the rest.
     property bool graphVisible: false
     function fit(): void { graphVisible = height - implicitHeight >= Kirigami.Units.gridUnit * 2; }
     onHeightChanged: Qt.callLater(fit)
@@ -232,7 +232,7 @@ Panel {
             running: monitor.active
             interval: monitor.interval
         }
-        // Lo que sobra queda abajo.
+        // Any leftover space stays at the bottom.
         Item {
             visible: !monitor.graphVisible && monitor.detail === ""
             Layout.fillHeight: true

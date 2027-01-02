@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: LGPL-2.0-or-later
-// Un icono de la bandeja del panel, con su descripción al pasar el cursor.
+// An icon in the panel tray, with its description on hover.
 import QtQuick
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
@@ -13,9 +13,9 @@ PlasmaCore.ToolTipArea {
     property int iconSize: Kirigami.Units.iconSizes.smallMedium
     property var source
     property bool highlighted: false
-    // Cantidad sobre el icono, por ejemplo avisos sin leer
+    // Count over the icon, for example unread notices
     property int badge: 0
-    // Punto que indica que algo del icono está activo
+    // Dot showing that something about the icon is active
     property bool mark: false
     readonly property int cell: iconSize + Plasmoid.configuration.traySpacing * 2
 

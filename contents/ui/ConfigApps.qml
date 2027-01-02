@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: LGPL-2.0-or-later
-// Aplicaciones abiertas ahora mismo, más las ocultas que estén cerradas.
+// Applications open right now, plus the hidden ones that are closed.
 import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts

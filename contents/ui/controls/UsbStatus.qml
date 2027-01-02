@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: LGPL-2.0-or-later
-// Memorias y discos conectados por USB, según UDisks.
+// Flash drives and disks connected over USB, according to UDisks.
 import QtQuick
 import org.kde.plasma.workspace.dbus as DBus
 
 Item {
     id: usb
 
-    // Ruta en UDisks: nombre
+    // UDisks path: name
     property var devices: ({})
     readonly property bool available: true
     readonly property bool active: Object.keys(devices).length > 0

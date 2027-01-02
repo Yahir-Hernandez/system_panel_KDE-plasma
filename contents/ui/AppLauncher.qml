@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: LGPL-2.0-or-later
 //
-// Menú de aplicaciones. Los datos salen de los mismos modelos que usa el menú
-// de Plasma: nombres traducidos, categorías, favoritas y búsqueda de KRunner.
+// Application menu. The data comes from the same models used by Plasma's
+// menu: translated names, categories, favorites and KRunner search.
 import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
@@ -15,12 +15,12 @@ Panel {
 
     required property Item applet
     property int columns: 6
-    // En ventanas angostas el icono nunca es más ancho que su columna.
+    // In narrow windows the icon is never wider than its column.
     readonly property int iconSize: Math.max(16, Math.min(Plasmoid.configuration.launcherIconSize, grid.cellWidth - Kirigami.Units.largeSpacing * 2))
     property alias searchField: search
     readonly property bool searching: search.text.trim() !== ""
 
-    // -1 son las favoritas; de 0 en adelante, las filas de rootModel
+    // -1 is the favorites; from 0 up, the rows of rootModel
     property int section: -1
     signal done()
 
@@ -90,7 +90,7 @@ Panel {
                 event.accepted = launcher.searching;
                 results.move(0, -1);
             }
-            // Mientras no se elija otro resultado, las flechas mueven el cursor del texto.
+            // Until another result is picked, the arrows move the text cursor.
             Keys.onLeftPressed: event => {
                 event.accepted = launcher.searching && results.picked !== null;
                 if (event.accepted) {
@@ -123,7 +123,7 @@ Panel {
             }
         }
 
-        // Categorías
+        // Categories
         ListView {
             id: sections
             Layout.fillWidth: true
@@ -146,7 +146,7 @@ Panel {
                 required property int index
                 required property var model
                 text: index === 0 ? i18n("All") : model.display ?? ""
-                // Los modelos de Plasma incluyen una fila separadora.
+                // Plasma's models include a separator row.
                 visible: text !== ""
                 width: visible ? implicitWidth : 0
                 selected: launcher.section === index

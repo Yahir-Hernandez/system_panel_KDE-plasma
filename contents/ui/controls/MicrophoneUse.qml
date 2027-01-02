@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: LGPL-2.0-or-later
-// Aplicaciones que están grabando con el micrófono.
+// Applications that are recording with the microphone.
 import QtQml
 import QtQuick
 import org.kde.plasma.private.volume
@@ -23,8 +23,8 @@ Item {
         for (let i = 0; i < streams.count; ++i) {
             const stream = streams.objectAt(i);
             const name = stream?.name ?? "";
-            // Plasma escucha el micrófono para dibujar su nivel.
-            // Y quien graba lo que suena no usa ninguno: su fuente no está en la lista.
+            // Plasma listens to the microphone to draw its level.
+            // And whoever records what is playing uses none: its source is not in the list.
             if (name !== "" && name !== "plasmashell" && microphones.has(stream.source) && !names.includes(name)) {
                 names.push(name);
             }

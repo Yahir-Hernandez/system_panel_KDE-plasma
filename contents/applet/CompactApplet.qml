@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: LGPL-2.0-or-later
-// Plasma envuelve con este archivo los ajustes de KDE que contiene el panel.
-// Aquí no hace falta el icono ni la ventana emergente: su contenido se muestra
-// en la sección de ajustes rápidos.
+// Plasma wraps the KDE settings contained in the panel with this file.
+// No icon or popup is needed here: their content is shown in the
+// quick settings section.
 import QtQuick
 import org.kde.plasma.plasmoid
 

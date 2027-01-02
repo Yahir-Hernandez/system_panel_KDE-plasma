@@ -17,7 +17,7 @@ Item {
     readonly property string kcm: "kcm_nightlight"
     readonly property string middleHint: !configured ? i18n("Middle-click to set up Night Light") : inhibited ? i18n("Middle-click to resume Night Light") : i18n("Middle-click to suspend Night Light")
     function middleClick(): void { toggle(); }
-    // Sin configurar, el botón abre Preferencias y la ventana debe quitarse.
+    // When not set up, the button opens System Settings and the window must go away.
     readonly property bool closesWindow: !configured
 
     function toggle(): void {
@@ -25,12 +25,12 @@ Item {
             KCMUtils.KCMLauncher.openSystemSettings(kcm);
             return;
         }
-        // La misma pausa que usa el ajuste de brillo de KDE. KWin muestra el aviso.
+        // The same pause used by KDE's brightness setting. KWin shows the notice.
         if (!inhibited || NightLightInhibitor.inhibited) {
             NightLightInhibitor.toggleInhibition();
             return;
         }
-        // La pausó el atajo de teclado de KWin: solo ese atajo la quita.
+        // KWin's keyboard shortcut paused it: only that shortcut can resume it.
         DBus.SessionBus.asyncCall({
             service: "org.kde.kglobalaccel",
             path: "/component/kwin",

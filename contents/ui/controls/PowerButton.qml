@@ -22,7 +22,7 @@ PC3.ToolButton {
 
     Sessions.SessionManagement { id: session }
 
-    // "request…" respeta la confirmación que tengas puesta en Preferencias.
+    // "request…" respects the confirmation chosen in System Settings.
     PC3.Menu {
         id: menu
         popupType: QQC2.Popup.Item

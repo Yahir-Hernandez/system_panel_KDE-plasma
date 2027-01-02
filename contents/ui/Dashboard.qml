@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: LGPL-2.0-or-later
 //
-// Ventana a pantalla completa. DashboardWindow es la misma ventana que usa el
-// tablero de aplicaciones de KDE: cubre la pantalla del panel, no aparece en la
-// barra de tareas y activa el desenfoque del fondo en X11 y en Wayland.
+// Full-screen window. DashboardWindow is the same window used by KDE's
+// application dashboard: it covers the panel's screen, stays out of the
+// taskbar and enables background blur on both X11 and Wayland.
 import QtQuick
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
@@ -19,14 +19,14 @@ Kicker.DashboardWindow {
     readonly property int gap: Kirigami.Units.gridUnit
     readonly property bool animated: Plasmoid.configuration.showAnimations && Kirigami.Units.longDuration > 0
 
-    // El fondo lo pinta un Rectangle: el color propio de la ventana no se
-    // multiplica por su transparencia y saldría quemado sobre el escritorio.
+    // A Rectangle paints the background: the window's own color is not
+    // multiplied by its transparency and would look burnt over the desktop.
     backgroundColor: "transparent"
-    // Con un ajuste abierto, lo que se escribe es para él (una contraseña, por ejemplo).
+    // With a setting open, typed text belongs to it (a password, for example).
     keyEventProxy: quick.settingOpen ? null : launcher.searchField
 
     onKeyEscapePressed: {
-        // Primero se cierra un menú abierto, luego la búsqueda y al final la ventana.
+        // An open menu is closed first, then the search and finally the window.
         if (launcher.closeMenu() || topBar.closeMenu()) {
             return;
         }
@@ -50,7 +50,7 @@ Kicker.DashboardWindow {
         }
     }
 
-    // Al pasar a otra ventana, el panel se quita solo.
+    // When switching to another window, the panel goes away on its own.
     onActiveChanged: {
         if (!active && visible) {
             close();
@@ -111,7 +111,7 @@ Kicker.DashboardWindow {
                     onDone: win.close()
                 }
 
-                // Solo en pantallas muy bajas se desplaza, en vez de cortarse.
+                // Only very short screens scroll, instead of cutting content off.
                 Flickable {
                     id: side
                     visible: quick.hasContent || systemMonitor.hasContent
@@ -130,7 +130,7 @@ Kicker.DashboardWindow {
 
                         QuickSettings {
                             id: quick
-                            // En pantallas bajas, la lista de aplicaciones necesita el alto.
+                            // On short screens, the application list needs the height.
                             visible: hasContent && !(systemMonitor.tight && systemMonitor.detail !== "")
                             Layout.fillHeight: settingOpen
                             controls: win.controls
@@ -141,11 +141,11 @@ Kicker.DashboardWindow {
                             onDone: win.close()
                         }
 
-                        // El monitor ocupa el alto que dejan los ajustes, así que los
-                        // dos se ven completos sin desplazarse.
+                        // The monitor takes the height left by the settings, so both
+                        // are fully visible without scrolling.
                         SystemMonitor {
                             id: systemMonitor
-                            // Un ajuste abierto necesita todo el alto de la columna.
+                            // An open setting needs the full height of the column.
                             visible: hasContent && !quick.settingOpen
                             Layout.fillWidth: true
                             Layout.fillHeight: true

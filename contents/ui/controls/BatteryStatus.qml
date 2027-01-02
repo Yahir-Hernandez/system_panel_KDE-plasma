@@ -12,7 +12,7 @@ Item {
     readonly property bool available: battery.hasInternalBatteries
     readonly property bool active: available
     readonly property string iconName: "battery-" + String(Math.round(percent / 10) * 10).padStart(3, "0") + (charging ? "-charging" : "")
-    // Como en KDE, el clic central de este icono controla la suspensión.
+    // As in KDE, middle-clicking this icon controls sleep.
     property Item controls: null
     readonly property Item related: controls?.backends.AwakeControl ?? null
     readonly property string middleHint: related?.available ? related.middleHint : ""
@@ -36,7 +36,7 @@ Item {
         return charging ? i18n("%1, charging", text) : text;
     }
 
-    // Lo mismo sin el porcentaje, para el medidor que ya lo muestra.
+    // The same without the percentage, for the gauge that already shows it.
     readonly property string detail: {
         if (battery.state === BatteryControlModel.FullyCharged) {
             return i18n("Full");

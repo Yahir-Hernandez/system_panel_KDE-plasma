@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: LGPL-2.0-or-later
-// Un medidor: el anillo con el porcentaje y, a su lado, el nombre y el detalle.
+// A gauge: the ring with the percentage and, next to it, the name and the detail.
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Shapes
@@ -14,7 +14,7 @@ Rectangle {
     property real fraction: 0
     property color arcColor: Kirigami.Theme.highlightColor
 
-    // Con detalle: al hacer clic abre algo más.
+    // With detail: clicking it opens something more.
     property bool opens: false
     signal clicked()
 
@@ -104,7 +104,7 @@ Rectangle {
             }
         }
         Kirigami.Icon {
-            // En un espacio angosto, el lugar es para el texto.
+            // In a narrow space, the room goes to the text.
             visible: gauge.opens && gauge.width > Kirigami.Units.gridUnit * 12
             Layout.preferredWidth: Kirigami.Units.iconSizes.small
             Layout.preferredHeight: Kirigami.Units.iconSizes.small

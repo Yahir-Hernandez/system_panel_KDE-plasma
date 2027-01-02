@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: LGPL-2.0-or-later
-// Nombre e icono de cada ajuste de KDE.
+// Name and icon of each KDE setting.
 import QtQml
 
 QtObject {

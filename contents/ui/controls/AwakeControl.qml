@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: LGPL-2.0-or-later
-// Modo presentación: ni se apaga la pantalla ni se suspende el equipo. Es el
-// mismo bloqueo que el de la batería de KDE, así que los dos van siempre a la par.
+// Presentation mode: the screen stays on and the computer does not sleep. It is
+// the same block as the one in KDE's battery item, so both always match.
 import QtQuick
 import org.kde.plasma.private.batterymonitor
 import org.kde.plasma.workspace.dbus as DBus
@@ -16,7 +16,7 @@ Item {
     readonly property string kcm: "kcm_powerdevilprofilesconfig"
 
     function middleClick(): void { toggle(); }
-    // KDE muestra el aviso en pantalla al cambiarlo.
+    // KDE shows the on-screen display when it changes.
     function toggle(): void { active ? inhibition.uninhibit() : inhibition.inhibit(i18n("Keep Awake is on")); }
 
     InhibitionControl {

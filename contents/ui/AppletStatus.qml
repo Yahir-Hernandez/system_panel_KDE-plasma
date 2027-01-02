@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: LGPL-2.0-or-later
 //
-// Estado de un elemento de KDE para su icono del panel. A diferencia de «Más
-// ajustes», se crea al iniciar: el de notificaciones es el que muestra los
-// avisos en pantalla, y el del portapapeles el que guarda el historial.
+// State of a KDE item for its panel icon. Unlike "More settings", it is
+// created at startup: the notifications item is the one that shows the
+// on-screen notices, and the clipboard item the one that keeps the history.
 import QtQuick
 import org.kde.plasma.plasmoid
 
@@ -15,8 +15,8 @@ Item {
     property int badge: 0
     property Item applet: null
 
-    // El elemento de KDE vive, sin verse, dentro de su icono: con esa posición
-    // decide en qué esquina salen los avisos. Sin icono, usa el principal.
+    // The KDE item lives, unseen, inside its icon: it uses that position to
+    // decide which corner notices appear in. Without an icon, it uses the main one.
     property Item icon: null
     property Item fallback: null
     readonly property Item place: icon ?? fallback
@@ -31,7 +31,7 @@ Item {
         }
     }
 
-    // KDE pide mostrar el elemento, por ejemplo desde un aviso.
+    // KDE asks to show the item, for example from a notice.
     signal openRequested()
 
     readonly property bool available: wanted && applet !== null
@@ -53,7 +53,7 @@ Item {
     }
 
     onWantedChanged: start.restart()
-    // Primero se restauran los elementos de la sesión anterior.
+    // Items from the previous session are restored first.
     Timer { id: start; interval: 800; running: true; onTriggered: status.load() }
 
     Connections {

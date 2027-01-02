@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: LGPL-2.0-or-later
 //
-// Sonido: por dónde suena y el volumen de cada aplicación.
+// Sound: where it plays and the volume of each application.
 import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
@@ -13,15 +13,15 @@ import ".."
 Flickable {
     id: page
 
-    readonly property int normal: 65536 // 100 % en PulseAudio y PipeWire
+    readonly property int normal: 65536 // 100% in PulseAudio and PipeWire
 
-    // Las salidas: cada dispositivo, o cada conector si tiene varios (en muchas
-    // laptops las bocinas y los audífonos son dos conectores del mismo).
+    // The outputs: each device, or each port if it has several (on many
+    // laptops the speakers and the headphones are two ports of the same device).
     readonly property var outputs: {
         const list = [];
         for (let i = 0; i < sinks.count; ++i) {
             const sink = sinks.objectAt(i)?.sink;
-            // Las virtuales (un ecualizador, por ejemplo) solo salen si están en uso.
+            // Virtual ones (an equalizer, for example) only appear if they are in use.
             if (!sink || (sink.virtualDevice && sink !== PreferredDevice.sink)) {
                 continue;
             }
@@ -56,8 +56,8 @@ Flickable {
         output.sink.default = true;
     }
 
-    // Cada aplicación una sola vez, aunque suene por varios lados (las pestañas
-    // de un navegador, por ejemplo).
+    // Each application only once, even if it plays through several streams
+    // (the tabs of a browser, for example).
     property var apps: ({})
     property list<string> names: []
     function group(): void {
@@ -75,7 +75,7 @@ Flickable {
             app.sounds.push(stream.sound);
         }
         apps = found;
-        // La lista solo se rehace si cambió: así no se suelta el control que se arrastra.
+        // The list is only rebuilt if it changed, so the slider being dragged is not released.
         const sorted = Object.keys(found).sort((a, b) => a.localeCompare(b));
         if (sorted.join("\n") !== names.join("\n")) {
             names = sorted;

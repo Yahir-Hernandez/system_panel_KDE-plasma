@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: LGPL-2.0-or-later
 //
-// Iconos de las aplicaciones abiertas. Usa el mismo modelo que la bandeja de
-// KDE, así que salen las mismas aplicaciones y con el mismo icono.
+// Icons of the open applications. Uses the same model as KDE's tray, so
+// the same applications appear, with the same icon.
 import QtQuick
 import QtQuick.Layouts
 import org.kde.plasma.plasmoid
@@ -29,7 +29,7 @@ GridLayout {
             id: app
 
             required property var model
-            // "servicio/ruta/del/objeto"
+            // "service/path/of/the/object"
             readonly property string address: model.DataEngineSource ?? ""
             readonly property string service: address.slice(0, address.indexOf("/"))
             readonly property string path: address.slice(address.indexOf("/"))
@@ -47,7 +47,7 @@ GridLayout {
             function activate(member: string, x: int, y: int): void {
                 const reply = call(member, [new DBus.int32(x), new DBus.int32(y)], "(ii)");
                 reply.finished.connect(() => {
-                    // Hay aplicaciones que solo tienen menú.
+                    // Some applications only have a menu.
                     if (reply.isError && member === "Activate") {
                         openMenu(x, y);
                     }
@@ -55,7 +55,7 @@ GridLayout {
                 });
             }
 
-            // Las aplicaciones marcan como pasivo el icono que no hace falta ver.
+            // Applications mark as passive an icon that does not need to be seen.
             visible: model.Status !== "Passive" && !Array.from(Plasmoid.configuration.hiddenApps).includes(model.itemId ?? "")
             vertical: tray.vertical
             iconSize: tray.iconSize

@@ -9,8 +9,8 @@ PC3.ToolButton {
     text: i18n("Open System Monitor")
     display: PC3.AbstractButton.IconOnly
     onClicked: {
-        // Sin la redirección, el monitor heredaría una tubería que se cierra enseguida
-        // y moriría al escribir su primer mensaje.
+        // Without the redirection, the monitor would inherit a pipe that closes right away
+        // and would die when writing its first message.
         shell.connectSource("kstart --application org.kde.plasma-systemmonitor >/dev/null 2>&1");
         done();
     }

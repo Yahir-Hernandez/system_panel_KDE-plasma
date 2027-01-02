@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: LGPL-2.0-or-later
 //
-// Los controles existen una sola vez y los comparten las tarjetas de la ventana
-// y los iconos del panel, así ambos muestran siempre el mismo estado.
+// Each control exists only once and is shared by the window's cards and the
+// panel icons, so both always show the same state.
 import QtQuick
 import org.kde.plasma.workspace.dbus as DBus
 
@@ -14,7 +14,7 @@ Item {
 
     visible: false
 
-    // El aviso en pantalla de KDE, el mismo que sale al cambiar el volumen
+    // KDE's on-screen display, the same one that appears when changing the volume
     function osd(icon: string, text: string): void {
         DBus.SessionBus.asyncCall({
             service: "org.kde.plasmashell", path: "/org/kde/osdService", iface: "org.kde.osdService",
@@ -22,8 +22,8 @@ Item {
         });
     }
 
-    // Cada control se carga desde su propio archivo: si un componente de Plasma
-    // falta en el equipo, solo desaparece ese control.
+    // Each control is loaded from its own file: if a Plasma component is
+    // missing on the computer, only that control disappears.
     Repeater {
         model: controls.names
         Loader {

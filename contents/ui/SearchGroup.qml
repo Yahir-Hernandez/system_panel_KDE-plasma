@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: LGPL-2.0-or-later
-// Resultados de un solo buscador de KRunner, con su título.
+// Results from a single KRunner runner, with its title.
 import QtQuick
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
@@ -8,13 +8,13 @@ import org.kde.plasma.private.kicker as Kicker
 ColumnLayout {
     id: group
 
-    // Item: con su tipo, Qt 6.9 ve una dependencia circular y no abre la ventana.
+    // Item: with its real type, Qt 6.9 sees a cyclic dependency and the window does not open.
     required property Item results
     required property string runner
     property string title
     property int limit: 6
     property int columns: 2
-    // Apagado, no muestra nada aunque encuentre algo
+    // When off, it shows nothing even if it finds something
     property bool wanted: true
     property Component delegate
     readonly property var matches: model.count > 0 ? model.modelForRow(0) : null
@@ -31,8 +31,8 @@ ColumnLayout {
     visible: count > 0
     spacing: Kirigami.Units.smallSpacing
 
-    // Uno por buscador: con los resultados juntos no se sabría de dónde viene
-    // cada uno, y sin separar, uno que no esté instalado los mostraría todos.
+    // One per runner: with the results together there would be no telling where each
+    // one comes from, and without this, a runner that is not installed would show them all.
     Kicker.RunnerModel {
         id: model
         appletInterface: group.results.applet

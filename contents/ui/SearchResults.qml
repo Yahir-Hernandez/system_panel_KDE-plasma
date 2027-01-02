@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: LGPL-2.0-or-later
 //
-// Resultados de la búsqueda, por secciones: la cuenta, las aplicaciones, las
-// páginas de Preferencias del sistema, los archivos y las carpetas.
+// Search results, by section: the calculation, the applications, the
+// System Settings pages, the files and the folders.
 import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
@@ -18,14 +18,14 @@ Flickable {
     property string query
     property int columns: 6
     property int iconSize: 64
-    // Deja sitio a la barra de desplazamiento
+    // Leaves room for the scroll bar
     readonly property real columnWidth: width - Kirigami.Units.gridUnit
 
     readonly property list<SearchGroup> groups: [answer, units, apps, settings, files, recent, places]
     readonly property bool empty: Array.from(groups).every(group => group.count === 0)
     readonly property bool querying: Array.from(groups).some(group => group.querying)
 
-    // El elegido con las flechas; si no se ha movido, el primero de la lista.
+    // The one picked with the arrows; if it has not moved, the first in the list.
     property Item picked: null
     property Item first: null
     readonly property Item current: picked ?? first
@@ -46,7 +46,7 @@ Flickable {
     function update(): void { first = items()[0] ?? null; }
     function launchCurrent(): void { current?.launched(); }
 
-    // Pasa al más cercano en esa dirección.
+    // Moves to the nearest one in that direction.
     function move(dx: int, dy: int): void {
         if (!current) {
             return;
@@ -100,7 +100,7 @@ Flickable {
         visible: index < group.limit
         current: results.current === this
         onLaunched: {
-            // Su acción es copiar; elegirlo sin más solo lo escribiría en el buscador.
+            // Its action is to copy; merely running it would only type it in the search field.
             const copy = Array.from(model.actionList ?? [])[0];
             if (copy) {
                 group.matches.trigger(index, copy.actionId, copy.actionArgument);
@@ -176,7 +176,7 @@ Flickable {
             results: results
             runner: "krunner_recentdocuments"
             title: i18n("Recent files")
-            // Solo si el índice de archivos no encontró nada, para no repetirlos.
+            // Only if the file index found nothing, so they are not repeated.
             wanted: files.count === 0
             delegate: Row { group: recent }
         }
@@ -211,7 +211,7 @@ Flickable {
         }
     }
 
-    // El servicio que lleva el índice de archivos
+    // The service that maintains the file index
     DBus.DBusServiceWatcher {
         id: baloo
         busType: DBus.BusType.Session

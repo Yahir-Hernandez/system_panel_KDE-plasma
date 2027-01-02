@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: LGPL-2.0-or-later
-// Botones de la cabecera de un elemento de KDE: los suyos, como borrar el
-// historial, y el de configurarlo.
+// Header buttons of a KDE item: its own, such as clearing the
+// history, and the one that configures it.
 import QtQuick
 import QtQuick.Layouts
 import org.kde.plasma.components as PC3

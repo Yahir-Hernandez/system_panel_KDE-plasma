@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: LGPL-2.0-or-later
-// Barras que se mueven mientras suena la música.
+// Bars that move while music is playing.
 import QtQuick
 
 Row {

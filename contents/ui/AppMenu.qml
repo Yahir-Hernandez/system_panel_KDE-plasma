@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: LGPL-2.0-or-later
 //
-// Menú de una aplicación de la bandeja. La aplicación lo publica por D-Bus
-// (com.canonical.dbusmenu) y aquí se dibuja con el menú nativo de Plasma.
+// Menu of a tray application. The application publishes it over D-Bus
+// (com.canonical.dbusmenu) and it is drawn here with Plasma's native menu.
 import QtQuick
 import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.extras as PlasmaExtras
@@ -26,7 +26,7 @@ Item {
         });
     }
 
-    // fallback se llama si la aplicación no publica un menú.
+    // fallback is called if the application does not publish a menu.
     function open(icon: Item, service: string, path: string, fallback: var): void {
         request({
             service: service, path: path, iface: "org.freedesktop.DBus.Properties",
@@ -41,7 +41,7 @@ Item {
                 service: service, path: menuPath, iface: "com.canonical.dbusmenu",
                 member: member, arguments: args, signature: signature
             }, done);
-            // La aplicación actualiza su menú antes de que se lea; no todas lo implementan.
+            // The application updates its menu before it is read; not all of them implement this.
             menuCall("AboutToShow", [new DBus.int32(0)], "(i)", () => {
                 menuCall("GetLayout", [new DBus.int32(0), new DBus.int32(-1), []], "(iias)", layout => {
                     const entries = layout?.[1]?.[2] ?? [];
@@ -69,7 +69,7 @@ Item {
         current.openRelative();
     }
 
-    // Cada entrada es [id, propiedades, hijos].
+    // Each entry is [id, properties, children].
     function fill(menu: var, entries: var, clicked: var): void {
         for (const [id, properties, children] of entries) {
             const text = name => String(properties[name] ?? "");
@@ -79,7 +79,7 @@ Item {
             }
             const item = itemComponent.createObject(menu, {
                 separator: text("type") === "separator",
-                // En D-Bus la letra de acceso se marca con "_"; en Qt, con "&".
+                // On D-Bus the access key is marked with "_"; in Qt, with "&".
                 text: text("label").replace(/&/g, "&&").replace(/_(.)/g, (match, letter) => letter === "_" ? "_" : "&" + letter),
                 enabled: flag("enabled"),
                 checkable: text("toggle-type") !== "",

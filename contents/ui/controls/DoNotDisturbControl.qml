@@ -19,7 +19,7 @@ Item {
         if (active) {
             settings.notificationsInhibitedUntil = undefined;
         } else {
-            // Igual que Plasma: "hasta que lo apague" es una fecha dentro de un año.
+            // Same as Plasma: "until turned off" is a date one year from now.
             const until = new Date();
             until.setFullYear(until.getFullYear() + 1);
             settings.notificationsInhibitedUntil = until;

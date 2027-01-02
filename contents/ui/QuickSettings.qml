@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: LGPL-2.0-or-later
 //
-// Ajustes rápidos. La sección tiene tres páginas que se deslizan: los botones,
-// «Más ajustes» y el ajuste de KDE que esté abierto.
+// Quick settings. The section has three sliding pages: the buttons,
+// "More settings" and the KDE setting that is open.
 import QtQuick
 import QtQuick.Layouts
 import org.kde.kcmutils as KCMUtils
@@ -18,13 +18,13 @@ Panel {
     signal done()
 
     property int page: 0
-    // Página a la que regresa el botón de volver
+    // Page the back button returns to
     property int origin: 1
     readonly property bool settingOpen: page === 2
-    // La página de sonido es propia; las demás son de KDE.
+    // The sound page is our own; the others are KDE's.
     property bool soundOpen: false
 
-    // Ajuste de KDE que corresponde a cada botón
+    // KDE setting that corresponds to each button
     readonly property var related: ({
         WifiControl: "org.kde.plasma.networkmanagement",
         BluetoothControl: "org.kde.plasma.bluetooth",
@@ -55,7 +55,7 @@ Panel {
         setting.close();
         soundOpen = true;
     }
-    // Devuelve false si ya no hay a dónde volver.
+    // Returns false if there is nowhere left to go back to.
     function back(): bool {
         if (page === 0) {
             return false;
@@ -74,7 +74,7 @@ Panel {
     implicitHeight: header.height + body.implicitHeight + pad * 3
     clip: true
 
-    // Se carga con la primera apertura de la ventana, no con Plasma.
+    // Loaded when the window is first opened, not with Plasma.
     Loader { id: installedLoader; source: "InstalledPages.qml"; visible: false }
 
     RowLayout {
@@ -137,11 +137,11 @@ Panel {
     Item {
         id: body
         anchors { left: parent.left; right: parent.right; top: header.bottom; bottom: parent.bottom; margins: quick.pad }
-        // Las dos pestañas miden lo mismo: nada salta al cambiar de una a otra.
+        // Both tabs have the same size: nothing jumps when switching between them.
         implicitHeight: Math.max(column.implicitHeight, quick.more.length > 0 ? list.implicitHeight : 0)
         clip: true
 
-        // Deslizar con el panel táctil o el dedo cambia de pestaña.
+        // Swiping on the touchpad or with a finger switches tabs.
         DragHandler {
             target: null
             enabled: quick.page < 2 && quick.more.length > 0
@@ -169,7 +169,7 @@ Panel {
                 x: number * strip.step
                 width: body.width
                 height: body.height
-                // Las páginas fuera de la vista no reciben el foco del teclado.
+                // Pages out of view do not receive keyboard focus.
                 enabled: quick.page === number
                 visible: enabled || (x + strip.x > -strip.step && x + strip.x < strip.step)
             }
@@ -217,7 +217,7 @@ Panel {
                     GridLayout {
                         Layout.fillWidth: true
                         visible: quick.volumeVisible || quick.brightnessVisible
-                        // Volumen y brillo comparten renglón, salvo con varias pantallas.
+                        // Volume and brightness share a row, except with several displays.
                         columns: quick.volumeVisible && quick.brightnessVisible && brightness.item.count === 1 ? 2 : 1
                         uniformCellWidths: true
                         columnSpacing: Kirigami.Units.gridUnit * 0.5

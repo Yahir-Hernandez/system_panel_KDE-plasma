@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: LGPL-2.0-or-later
-// Muestra dentro de la ventana el contenido de un ajuste de KDE.
+// Shows the content of a KDE setting inside the window.
 import QtQuick
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
@@ -13,10 +13,10 @@ Item {
     required property KdePages pages
     property string current: ""
     property Item applet: null
-    // Algunos ajustes, como el método de entrada, son solo un botón y guardan
-    // sus opciones en el menú del clic derecho: aquí se muestran como lista.
+    // Some settings, such as the input method, are just a button and keep
+    // their options in the right-click menu: here they are shown as a list.
     readonly property bool isButton: applet?.fullRepresentationItem instanceof Kirigami.Icon
-    // El ajuste se cerró solo, por ejemplo al abrir una aplicación.
+    // The setting closed itself, for example when opening an application.
     signal dismissed()
 
     clip: true
@@ -62,7 +62,7 @@ Item {
         content.parent = holder;
         content.anchors.fill = holder;
         content.visible = true;
-        // La cabecera del ajuste se integra en la sección, sin su propio fondo.
+        // The setting's header blends into the section, without its own background.
         for (const bar of [content.header, content.footer]) {
             if (bar instanceof PlasmaExtras.PlasmoidHeading && bar.background) {
                 bar.background.visible = false;

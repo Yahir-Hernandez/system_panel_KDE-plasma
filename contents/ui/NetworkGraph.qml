@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: LGPL-2.0-or-later
-// Último minuto de tráfico: descarga en el color de acento, subida en el del texto.
+// Last minute of traffic: download in the accent color, upload in the text color.
 import QtQuick
 import QtQuick.Layouts
 import org.kde.coreaddons as KCoreAddons
@@ -64,7 +64,7 @@ Rectangle {
             lineWidth: 1.5
             fillOpacity: 0.15
             interpolate: true
-            // Con la red en reposo, unos bytes sueltos no deben parecer un pico.
+            // With the network idle, a few stray bytes should not look like a spike.
             yRange { from: 0; minimum: 10240; automatic: true }
             xRange { from: 0; to: network.samples; automatic: false }
             colorSource: Charts.ArraySource { array: [Kirigami.Theme.highlightColor, Kirigami.Theme.textColor] }
